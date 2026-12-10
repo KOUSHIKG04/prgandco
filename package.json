@@ -1,0 +1,52 @@
+{
+  "name": "prgandco",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "node scripts/build-content.mjs --dev",
+    "prebuild": "node scripts/build-content.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "pretypecheck": "node scripts/build-content.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "pretest": "node scripts/build-content.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-html": "^16.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "prettier": "^3.10.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  },
+  "overrides": {
+    "terser": "^5.51.3"
+  }
+}
