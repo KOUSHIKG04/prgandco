@@ -2,7 +2,7 @@
  * Decorative line elevation of a colonnade: plain geometry, no imagery of
  * people or premises. Hidden from assistive technology.
  */
-export function ArchitecturalMark({ className = "" }: { className?: string }) {
+export function ArchitecturalMark({ className = "", accent = true }: { className?: string; accent?: boolean }) {
   const columns = [60, 132, 204, 276, 348, 420];
   return (
     <svg
@@ -15,7 +15,7 @@ export function ArchitecturalMark({ className = "" }: { className?: string }) {
       {/* Cornice and entablature */}
       <path className="arch-line" d="M20 40 H460 M32 54 H448 M32 70 H448" stroke="currentColor" strokeWidth="1" />
       {/* Gold architrave accent */}
-      <path className="arch-line arch-accent" d="M32 86 H448" stroke="var(--color-gold)" strokeWidth="1.25" />
+      {accent && <path className="arch-line arch-accent" d="M32 86 H448" stroke="var(--color-gold)" strokeWidth="1.25" />}
       {/* Columns: shaft lines with capital and base */}
       {columns.map((x) => (
         <g key={x}>
