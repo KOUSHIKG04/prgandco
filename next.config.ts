@@ -27,7 +27,7 @@ const editorCsp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.github.com",
+  "connect-src 'self' https://api.github.com https://raw.githubusercontent.com",
   "form-action 'self' https://github.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -62,6 +62,9 @@ const nextConfig: NextConfig = {
   // cacheComponents / partialPrefetching are intentionally off: this is a
   // statically generated content site. See docs/ARCHITECTURE.md (Decision 2).
   poweredByHeader: false,
+  // Keystatic's GitHub mode moves the local editor from localhost to 127.0.0.1
+  // (GitHub's OAuth callback for local sign-in uses that address).
+  allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
     rules: {
       "*.css": {
