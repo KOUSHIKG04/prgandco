@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "vaastu": {
+      "commit": "a169dc0176bd549c990d2254e584cc6d51427471",
+      "computedHash": "288050ce80b95d39d0b91800c5b2dfeb6d69ac34a472ebe771219b45aec4b0b3",
+      "skillPath": "skills/vaastu/SKILL.md",
+      "source": "KOUSHIKG04/scalable-architecture-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
