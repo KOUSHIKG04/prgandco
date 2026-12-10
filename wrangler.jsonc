@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "prgandco-website",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  }
+  // Environment flags are NOT set here. Pages are prerendered, so SITE_URL,
+  // SITE_INDEXABLE, SHOW_DRAFTS and CONTACT_FORM_ENABLED must be set as *build*
+  // variables; CONTACT_FORM_ENABLED and the RESEND_* values are also needed at
+  // runtime (RESEND_API_KEY as an encrypted secret). See README, "Deployment".
+}
