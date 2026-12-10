@@ -1,0 +1,72 @@
+import { notFound } from "next/navigation";
+import { PageLayout } from "@/components/PageLayout";
+import { site } from "@/config/site";
+import { getPage } from "@/features/pages/pages";
+import { renderMarkdown } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+
+export function generateMetadata() {
+  const page = getPage("about");
+  return pageMetadata({
+    title: page?.title ?? "About",
+    description: page?.description ?? "",
+    path: "/about",
+    noindex: page?.status !== "published",
+  });
+}
+
+export default function AboutPage() {
+  const page = getPage("about");
+  if (!page) notFound();
+
+  const facts = [
+    { label: "Registered name", value: site.registeredName },
+    { label: "Firm Registration No. (ICAI)", value: site.frn },
+    { label: "Established", value: site.establishedYear?.toString() ?? null },
+    { label: "Office", value: site.contact.address },
+  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+
+  return (
+    <PageLayout title={page.title} crumbs={[{ label: "About" }]} draft={page.status === "draft"}>
+      <div className="grid gap-14 lg:grid-cols-[1fr_20rem]">
+        <div className="prose-firm" dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body) }} />
+
+        {facts.length > 0 && (
+          <aside aria-labelledby="firm-details" className="self-start border-t border-gold pt-6">
+            <h2 id="firm-details" className="text-lg">
+              Firm details
+            </h2>
+            <dl className="mt-4 space-y-4 text-sm">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-slate">{f.label}</dt>
+                  <dd className="mt-0.5 whitespace-pre-line text-charcoal">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
+      </div>
+
+      {site.people.length > 0 && (
+        <section aria-labelledby="people" className="mt-16 border-t border-rule pt-12">
+          <h2 id="people" className="text-[1.75rem]">
+            {site.people.length === 1 ? "Proprietor" : "Partners"}
+          </h2>
+          <ul className="mt-8 grid gap-10 md:grid-cols-2">
+            {site.people.map((p) => (
+              <li key={p.name}>
+                <h3 className="text-xl">{p.name}</h3>
+                <p className="mt-1 text-sm text-gold-deep">
+                  {[p.role, p.qualifications].filter(Boolean).join(" · ")}
+                </p>
+                {p.membershipNo && <p className="mt-1 text-sm text-slate">Membership No. {p.membershipNo}</p>}
+                {p.bio && <p className="mt-4 max-w-[60ch] leading-relaxed">{p.bio}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </PageLayout>
+  );
+}

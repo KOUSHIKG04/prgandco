@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { DraftBadge } from "@/components/DraftBadge";
+import { formatDate } from "@/lib/format";
+import { categoryLabel, type Article } from "./insights";
+
+/** One article in a ruled editorial list. */
+export function ArticleCard({ article, headingLevel = 2 }: { article: Article; headingLevel?: 2 | 3 }) {
+  const Heading = `h${headingLevel}` as const;
+  return (
+    <article className="group relative grid gap-3 border-t border-rule py-7 md:grid-cols-[11rem_1fr] md:gap-8">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate md:flex-col md:items-start">
+        {article.publishedAt ? (
+          <time dateTime={article.publishedAt.toISOString()}>{formatDate(article.publishedAt)}</time>
+        ) : (
+          <span>Not yet dated</span>
+        )}
+        <span className="text-gold-deep">{categoryLabel(article.category)}</span>
+      </div>
+      <div>
+        {article.status === "draft" && <DraftBadge className="mb-3" />}
+        <Heading className="text-xl leading-snug md:text-[1.375rem]">
+          <Link
+            href={`/insights/${article.slug}`}
+            className="decoration-gold underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+          >
+            {article.title}
+          </Link>
+        </Heading>
+        <p className="mt-2 max-w-[65ch] leading-relaxed text-slate">{article.summary}</p>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #10243d;
+  --color-navy-soft: #2a3d55;
+  --color-charcoal: #263238;
+  --color-slate: #4a5866; /* secondary text: 7.0:1 on white */
+  --color-mist: #f2f4f7;
+  --color-rule: #d9dee5;
+  --color-gold: #b49a65; /* decorative only: rules, marks */
+  --color-gold-deep: #7a6337; /* gold for text: 5.6:1 on white */
+
+  /* Libre Baskerville is reserved for the firm wordmark (logo) only. */
+  --font-wordmark: var(--font-baskerville), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-sans font-semibold text-navy;
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+
+  ::selection {
+    background: var(--color-navy);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The page's one motion moment: the hero linework draws in once. */
+.arch-mark .arch-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 0;
+  animation: arch-draw 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.arch-mark .arch-accent {
+  animation-delay: 0.6s;
+}
+.arch-mark .arch-faint {
+  opacity: 0.45;
+}
+@keyframes arch-draw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Underlined text link with a quiet hover. */
+  .link {
+    @apply text-navy underline decoration-gold decoration-1 underline-offset-4 transition-colors hover:decoration-navy;
+  }
+
+  /* Article and page body copy rendered from Markdown. */
+  .prose-firm {
+    @apply max-w-[68ch] text-[1.0625rem] leading-[1.75] text-charcoal;
+  }
+  .prose-firm > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-firm h2 {
+    @apply mt-[2.2em] text-2xl leading-snug;
+  }
+  .prose-firm h3 {
+    @apply mt-[1.8em] text-xl leading-snug;
+  }
+  .prose-firm a {
+    @apply text-navy underline decoration-gold underline-offset-4 hover:decoration-navy;
+  }
+  .prose-firm ul,
+  .prose-firm ol {
+    @apply pl-5;
+  }
+  .prose-firm ul {
+    list-style: disc;
+  }
+  .prose-firm ol {
+    list-style: decimal;
+  }
+  .prose-firm li + li {
+    margin-top: 0.4em;
+  }
+  .prose-firm li::marker {
+    color: var(--color-gold-deep);
+  }
+  .prose-firm blockquote {
+    @apply border-l border-gold bg-mist px-5 py-4 text-[0.975rem];
+  }
+  .prose-firm strong {
+    @apply font-semibold text-navy;
+  }
+  .prose-firm table {
+    @apply w-full border-collapse text-sm;
+  }
+  .prose-firm th,
+  .prose-firm td {
+    @apply border-b border-rule px-3 py-2 text-left align-top;
+  }
+}
