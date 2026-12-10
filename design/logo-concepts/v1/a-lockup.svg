@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" role="img" aria-labelledby="t"><title id="t">Concept A, Double Rule: lockup</title>
+<g transform="translate(24 0)">
+<g fill="none" stroke="#000" stroke-width="20" stroke-linecap="butt">
+<path d="M10 30 V150"/><path d="M10 40 H50 A30 30 0 0 1 50 100 H10"/>
+<path d="M124 30 V150"/><path d="M124 40 H164 A30 30 0 0 1 164 100 H124"/><path d="M162 100 L206 150"/>
+<path d="M332.4 54.6 A50 50 0 1 0 347 90 H305"/>
+</g>
+<text x="384" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="118" fill="#000">&amp; Co.</text>
+<rect x="0" y="174" width="712" height="7" fill="#000"/><rect x="0" y="190" width="712" height="7" fill="#000"/>
+<text x="0" y="236" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing="7.5" fill="#000">CHARTERED ACCOUNTANTS</text>
+</g>
+</svg>
