@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   --color-navy: #10243d;
@@ -9,6 +13,7 @@
   --color-rule: #d9dee5;
   --color-gold: #b49a65; /* decorative only: rules, marks */
   --color-gold-deep: #7a6337; /* gold for text: 5.6:1 on white */
+  --color-gold-soft: #f3eee3; /* pale gold surface for tags and accent tiles */
 
   /* Libre Baskerville is reserved for the firm wordmark (logo) only. */
   --font-wordmark: var(--font-baskerville), Georgia, "Times New Roman", serif;
@@ -19,10 +24,11 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
+    @apply font-sans;
   }
 
   body {
-    @apply bg-white font-sans text-charcoal antialiased;
+    @apply font-sans antialiased bg-background text-foreground;
     font-feature-settings: "cv11", "ss01";
   }
 
@@ -59,6 +65,12 @@
       scroll-behavior: auto !important;
     }
   }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* The page's one motion moment: the hero linework draws in once. */
@@ -80,6 +92,11 @@
 }
 
 @layer components {
+  /* Small uppercase label, used for tags and eyebrows. */
+  .eyebrow {
+    @apply text-[0.6875rem] font-medium uppercase tracking-[0.16em];
+  }
+
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
   }
@@ -134,4 +151,110 @@
   .prose-firm td {
     @apply border-b border-rule px-3 py-2 text-left align-top;
   }
+}
+
+/* shadcn/ui semantic tokens, mapped to the brand palette above. */
+@theme inline {
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-kgcraft-background: var(--kgcraft-background);
+  --color-kgcraft-foreground: var(--kgcraft-foreground);
+  --color-kgcraft-primary: var(--kgcraft-primary);
+  --color-kgcraft-primary-foreground: var(--kgcraft-primary-foreground);
+  --color-kgcraft-secondary: var(--kgcraft-secondary);
+  --color-kgcraft-secondary-foreground: var(--kgcraft-secondary-foreground);
+  --color-kgcraft-accent: var(--kgcraft-accent);
+  --color-kgcraft-accent-foreground: var(--kgcraft-accent-foreground);
+  --color-kgcraft-muted-foreground: var(--kgcraft-muted-foreground);
+  --color-kgcraft-border: var(--kgcraft-border);
+  --color-kgcraft-input: var(--kgcraft-input);
+  --color-kgcraft-ring: var(--kgcraft-ring);
+  --color-kgcraft-destructive: var(--kgcraft-destructive);
+}
+
+/* Light only: the site has no dark mode. */
+:root {
+  --background: #ffffff;
+  --foreground: #263238; /* charcoal */
+  --card: #ffffff;
+  --card-foreground: #263238;
+  --popover: #ffffff;
+  --popover-foreground: #263238;
+  --primary: #10243d; /* navy */
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f7; /* mist */
+  --secondary-foreground: #10243d;
+  --muted: #f2f4f7;
+  --muted-foreground: #4a5866; /* slate */
+  --accent: #f2f4f7;
+  --accent-foreground: #10243d;
+  --destructive: #9b2c2c;
+  --border: #d9dee5; /* rule */
+  --input: #8a95a3; /* 3:1 on white, for form control borders */
+  --ring: #10243d;
+  --chart-1: #10243d;
+  --chart-2: #2a3d55;
+  --chart-3: #4a5866;
+  --chart-4: #b49a65;
+  --chart-5: #7a6337;
+  --radius: 0rem; /* square corners, as in the existing design */
+  --sidebar: #f2f4f7;
+  --sidebar-foreground: #263238;
+  --sidebar-primary: #10243d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #10243d;
+  --sidebar-border: #d9dee5;
+  --sidebar-ring: #10243d;
+  /* kgcraft button: same brand tokens as shadcn. */
+  --kgcraft-background: var(--background);
+  --kgcraft-foreground: var(--foreground);
+  --kgcraft-primary: var(--primary);
+  --kgcraft-primary-foreground: var(--primary-foreground);
+  --kgcraft-secondary: var(--secondary);
+  --kgcraft-secondary-foreground: var(--secondary-foreground);
+  --kgcraft-accent: var(--accent);
+  --kgcraft-accent-foreground: var(--accent-foreground);
+  --kgcraft-muted-foreground: var(--muted-foreground);
+  --kgcraft-border: var(--border);
+  --kgcraft-input: var(--input);
+  --kgcraft-ring: var(--ring);
+  --kgcraft-destructive: var(--destructive);
 }
