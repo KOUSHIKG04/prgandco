@@ -50,6 +50,21 @@ describe("loadCollection", () => {
     expect(a.author).toBeNull();
   });
 
+  it("treats blank fields saved by the Keystatic editor as empty", () => {
+    const [a] = loadCollection("insights", articleSchema, [
+      entry({ ...draftArticle, author: "", publishedAt: "", applicableYear: "", seo: { title: "", description: "" } }),
+    ]);
+    expect(a.author).toBeNull();
+    expect(a.publishedAt).toBeNull();
+    expect(a.applicableYear).toBeNull();
+    expect(a.seo.title).toBeUndefined();
+  });
+
+  it("refuses to publish an article whose author was left blank", () => {
+    const published = { ...draftArticle, status: "published", author: "", publishedAt: "2026-12-01", lastReviewedAt: "2026-12-01" };
+    expect(() => loadCollection("insights", articleSchema, [entry(published)])).toThrow(/author/);
+  });
+
   it("names the file when frontmatter is invalid", () => {
     expect(() => loadCollection("insights", articleSchema, [entry({ ...draftArticle, category: "x" })])).toThrow(
       /content\/insights\/an-article\.md/,

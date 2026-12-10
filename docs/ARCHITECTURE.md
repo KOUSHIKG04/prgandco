@@ -19,7 +19,7 @@ Contact form ─▶ features/contact/actions.ts (server) ─▶ validate, spam c
 - `config/site.ts` is the single source of firm facts.
 
 ## Decisions
-1. **Markdown in git, no CMS service.** Free, versioned, reviewable; a Git-based CMS can be added later on the same files. *Revisit if* non-technical staff publish often.
+1. **Markdown in git, edited through Keystatic.** Content stays in versioned, reviewable Markdown files. Keystatic (open source, no hosted service) adds an editing screen for non-technical staff on top of the same files; in GitHub mode each save is a commit, so Cloudflare rebuilds the static site. Only Insights articles are editable there for now. The editor is off in any production build that is not in GitHub mode, because local mode has no login. Public pages live in the `(site)` route group so the editor renders without the site layout.
 2. **Cache Components off; classic static generation.** With Cache Components, a dynamic route must prerender at least one page, but at launch there may be zero published articles. Static generation with `dynamicParams = false` is simpler and lets unknown URLs return 404. *Revisit if* personalised or frequently changing content appears.
 3. **Content compiled to JSON at build time.** Cloudflare Workers has no filesystem, and the worker can render the layout per request, so runtime `fs` calls failed in testing. The build script removes runtime file access on any host.
 4. **Cloudflare Workers via OpenNext, static-assets cache.** No revalidation is needed, so no R2/KV is required. The free plan allows commercial use.

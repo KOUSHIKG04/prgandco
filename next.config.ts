@@ -12,10 +12,32 @@ const csp = [
   "font-src 'self'",
   "connect-src 'self'",
   "form-action 'self'",
+  // Contact page map embed only.
+  "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",
 ].join("; ");
+
+// The Keystatic editor (/keystatic) talks to GitHub from the browser in GitHub mode
+// and shows GitHub avatars and uploaded images.
+const editorCsp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.github.com",
+  "form-action 'self' https://github.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+
+const editorHeaders = [
+  { key: "Content-Security-Policy", value: editorCsp },
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+];
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
@@ -49,7 +71,13 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Later entries override earlier ones for the same header key.
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/keystatic/:path*", headers: editorHeaders },
+      { source: "/keystatic", headers: editorHeaders },
+      { source: "/api/keystatic/:path*", headers: editorHeaders },
+    ];
   },
 };
 

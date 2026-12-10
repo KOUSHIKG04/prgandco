@@ -1,17 +1,16 @@
 import { z } from "zod";
 import { isVisible, loadCollection, statusSchema } from "@/lib/content";
 
-export const categories = [
-  { slug: "audit-assurance", label: "Audit & Assurance" },
-  { slug: "internal-audit-risk", label: "Internal Audit & Risk" },
-  { slug: "taxation-gst", label: "Taxation & GST" },
-  { slug: "corporate-llp", label: "Corporate & LLP" },
-  { slug: "business-advisory", label: "Business Advisory" },
-] as const;
+import { categories, type CategorySlug } from "./categories";
 
-export type CategorySlug = (typeof categories)[number]["slug"];
+export { categories, type CategorySlug };
 
 const categorySlugs = categories.map((c) => c.slug) as [CategorySlug, ...CategorySlug[]];
+
+/** Keystatic saves an emptied text field as "". */
+const optionalText = z.preprocess((v) => (v === "" ? null : v), z.string().nullable().default(null));
+const optionalDate = z.preprocess((v) => (v === "" ? null : v), z.coerce.date().nullable().default(null));
+const seoText = z.preprocess((v) => (v === "" || v === null ? undefined : v), z.string().optional());
 
 export const articleSchema = z
   .object({
@@ -20,14 +19,14 @@ export const articleSchema = z
     category: z.enum(categorySlugs),
     status: statusSchema,
     /** Approved author name. Required before publishing. */
-    author: z.string().nullable().default(null),
-    publishedAt: z.coerce.date().nullable().default(null),
-    lastReviewedAt: z.coerce.date().nullable().default(null),
+    author: optionalText,
+    publishedAt: optionalDate,
+    lastReviewedAt: optionalDate,
     /** e.g. "FY 2025-26 / AY 2026-27" where the content is year-specific. */
-    applicableYear: z.string().nullable().default(null),
+    applicableYear: optionalText,
     references: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     seo: z
-      .object({ title: z.string().optional(), description: z.string().optional() })
+      .object({ title: seoText, description: seoText })
       .default({}),
   })
   .superRefine((a, ctx) => {

@@ -3,10 +3,6 @@ title: "Admission and Retirement of LLP Partners"
 summary: "The steps and filings involved when partners join or leave an LLP."
 category: corporate-llp
 status: draft
-author: null
-publishedAt: null
-lastReviewedAt: null
-applicableYear: null
 references: []
 ---
 

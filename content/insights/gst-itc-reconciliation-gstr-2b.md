@@ -3,10 +3,6 @@ title: "GST ITC Reconciliation and GSTR-2B"
 summary: "An explanation of reconciling input tax credit in the books with GSTR-2B."
 category: taxation-gst
 status: draft
-author: null
-publishedAt: null
-lastReviewedAt: null
-applicableYear: null
 references: []
 ---
 

@@ -21,7 +21,10 @@ Copy `.env.example` to `.env.local` first. Locally `SHOW_DRAFTS=true` shows draf
 ## Structure
 
 ```
-app/                 Routes only (thin): pages, sitemap.ts, robots.ts
+app/                 Routes only (thin)
+  (site)/            Public pages, wrapped in the header and footer by (site)/layout.tsx
+  keystatic/         Keystatic editing screen; api/keystatic is its server route
+keystatic.config.ts  What the editor can edit (Insights articles) and where it saves
 components/          Site-wide UI: Header, Footer, PageLayout, Breadcrumb, navigation
 features/
   insights/          Article schema, loader, ArticleCard, CategoryFilter
@@ -47,7 +50,25 @@ All content is Markdown with a header block. Files are checked when the site bui
 - **About / Privacy / Disclaimer:** `content/pages/*.md`.
 - **Drafts** (`status: draft`) never appear on a production build and are never indexed. A section with nothing published is hidden from the menu.
 
-Workflow: edit the file → `npm run dev` to check → commit and push → Cloudflare rebuilds. For a non-technical editor later, a Git-based CMS (Keystatic or Decap) can be added on top of these files without moving content.
+Workflow: edit the file → `npm run dev` to check → commit and push → Cloudflare rebuilds.
+
+### Editing articles with Keystatic (no code)
+
+Insights articles can be written and edited at **`/keystatic`**: a form for the title, summary, category, status, author, dates and references, and a word-processor-style editor for the article. Keystatic saves ordinary Markdown files in `content/insights/`, so nothing else changes.
+
+- **On this computer:** `npm run dev`, then open http://localhost:3000/keystatic. Saving writes the file directly; the site preview updates within seconds.
+- **On the live site (GitHub mode):** each save is a commit to GitHub, and Cloudflare rebuilds and publishes in a few minutes. Editors sign in with a GitHub account that has access to the repository.
+- **Review before publishing:** in the editor, create a branch (it is named `content/…`), write there, and open a pull request for a partner to approve. Merging it publishes. Saving on `main` publishes straight away.
+- A draft never appears publicly. Publishing also needs Author, Published on and Last reviewed on; otherwise the build stops and names the article.
+- Images added in the editor are stored in `public/images/insights/`.
+
+One-time GitHub mode setup (needs the repository owner):
+1. Locally, set `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` in `.env.local`, run `npm run dev` and open `/keystatic`. Follow "Create GitHub App": it creates the app on GitHub and writes `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` to `.env.local`. Never commit that file.
+2. On GitHub, install the app on this repository only. In the app settings, add the live site's callback URL: `https://<domain>/api/keystatic/github/oauth/callback`.
+3. On Cloudflare, add `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` as build variables, and the client ID, client secret and `KEYSTATIC_SECRET` as encrypted runtime secrets. Connect the project to GitHub so every push rebuilds the site.
+4. Give each editor a GitHub account with write access to the repository.
+
+Without `NEXT_PUBLIC_KEYSTATIC_STORAGE=github`, a production build switches the editor off (`/keystatic` returns 404), because local mode has no login.
 
 ## Environment variables
 

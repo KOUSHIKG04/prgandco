@@ -3,10 +3,6 @@ title: "Internal Audit vs Statutory Audit"
 summary: "The differences in purpose, scope, reporting and independence between internal and statutory audit."
 category: audit-assurance
 status: draft
-author: null
-publishedAt: null
-lastReviewedAt: null
-applicableYear: null
 references: []
 ---
 

@@ -3,10 +3,6 @@ title: "Private Limited Company vs LLP"
 summary: "A comparison of the two business structures on formation, compliance and governance."
 category: corporate-llp
 status: draft
-author: null
-publishedAt: null
-lastReviewedAt: null
-applicableYear: null
 references: []
 ---
 

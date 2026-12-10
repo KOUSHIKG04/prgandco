@@ -1,13 +1,14 @@
 # Handover: open items before public launch
 
 ## Missing firm details (`config/site.ts`)
-Registered name · FRN · establishment year · office address · email · phone · office hours · map link · proprietor/partner names, roles, qualifications, membership numbers (only if approved) · photographs (not supported yet; add only owner-provided, licensed images) · vacancies.
+Confirmed and on the site: firm name (PRG & Co Chartered Accountants), office address, email, two phone numbers, partner (Pratheek RG). Still missing: FRN · establishment year · office hours · map link · partner qualifications and membership number (only if approved) · photographs (not supported yet; add only owner-provided, licensed images) · vacancies.
 
 ## Draft content needing the proprietor's approval
 - Tagline "Precision. Integrity. Perspective." (`site.tagline.approved`)
-- Hero copy and the home-page firm paragraph (`app/page.tsx`)
+- Hero copy, the home-page firm paragraph, the "practice in Bengaluru" heading and the ICAI statement (`app/page.tsx`)
+- Home-page "How an engagement begins" steps (`site.engagementSteps.approved`; hidden on the public site until approved)
 - All 6 service pages (`content/services/`), including scope, deliverables and the section 144 independence wording
-- About page, Disclaimer, Privacy notice (privacy has [bracketed] items to fill: hosting, email provider, retention, contact person; check against the DPDP Act, 2023 and rules in force)
+- About page, Disclaimer, Privacy notice (privacy has [bracketed] items to fill: hosting, email provider, retention; check against the DPDP Act, 2023 and rules in force)
 - 8 article placeholders (`content/insights/`): bodies to be written, technically reviewed and dated
 - Useful links list
 
@@ -23,6 +24,7 @@ Registered name · FRN · establishment year · office address · email · phone
 | Cloudflare Access | Protect preview until launch | ₹0 up to 50 users |
 | Domain (.in) | Address | about ₹700–1,500/yr; check renewal price |
 | Resend (or SMTP) | Contact form email | Free tier; needs approval |
+| Keystatic (GitHub mode) | Article editor at /keystatic | Free (open source); needs a GitHub App on the firm's repository and a GitHub account per editor |
 | Business email (Zoho/Google, optional) | Mailbox | ₹0 forwarding to ~₹1,500+/user/yr |
 
 ## Verification status (9 Dec 2026)

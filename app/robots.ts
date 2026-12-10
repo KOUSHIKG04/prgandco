@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: { userAgent: "*", allow: "/", disallow: ["/keystatic", "/api/"] },
     sitemap: env.siteUrl ? `${env.siteUrl}/sitemap.xml` : undefined,
   };
 }

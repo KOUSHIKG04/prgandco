@@ -3,10 +3,6 @@ title: "Cross-Border Business Structuring: US LLC and Indian Sister Entities"
 summary: "Points to consider when operating related entities in the United States and India."
 category: business-advisory
 status: draft
-author: null
-publishedAt: null
-lastReviewedAt: null
-applicableYear: null
 references: []
 ---
 
