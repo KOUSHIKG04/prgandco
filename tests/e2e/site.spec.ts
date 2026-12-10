@@ -70,17 +70,19 @@ test("mobile menu opens, navigates and closes with Escape", async ({ page }) => 
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Open menu" });
+  const menu = page.getByRole("dialog", { name: "Menu" });
   await toggle.click();
-  await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+  await expect(menu).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(menu).toBeHidden();
   await expect(toggle).toBeFocused();
 
   await toggle.click();
-  await page.locator("nav[aria-label='Main'] [id] a", { hasText: "Careers" }).click();
+  await menu.getByRole("link", { name: "Careers" }).click();
   await expect(page).toHaveURL(/\/careers$/);
   await expect(page.getByRole("heading", { level: 1, name: "Careers" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
+  await expect(menu).toBeHidden();
 });
 
 test("keyboard users can skip to content and reach the navigation", async ({ page }) => {

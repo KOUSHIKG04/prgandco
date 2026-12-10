@@ -2,6 +2,11 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef } from "react";
+import { Button } from "@/components/ui/kgcraft-button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldDescription, FieldError, FieldLabel, FieldSet } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { submitEnquiry } from "./actions";
 import type { EnquiryField, EnquiryState } from "./schema";
 
@@ -30,6 +35,7 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
   const errors = state.status === "invalid" ? state.errors : {};
   const message = statusMessages[state.status];
   const success = state.status === "sent";
+  const disabled = !enabled || pending;
 
   return (
     <form
@@ -51,28 +57,21 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
         </p>
       )}
 
-      <fieldset disabled={!enabled || pending} className="space-y-6 disabled:opacity-70">
+      <FieldSet disabled={disabled}>
         <legend className="sr-only">General enquiry</legend>
 
-        <Field name="name" label="Name" autoComplete="name" required error={errors.name} />
-        <Field name="email" label="Email" type="email" autoComplete="email" required error={errors.email} />
-        <Field
-          name="phone"
-          label="Phone"
-          type="tel"
-          autoComplete="tel"
-          optional
-          error={errors.phone}
-        />
+        <TextField name="name" label="Name" autoComplete="name" required error={errors.name} />
+        <TextField name="email" label="Email" type="email" autoComplete="email" required error={errors.email} />
+        <TextField name="phone" label="Phone" type="tel" autoComplete="tel" optional error={errors.phone} />
 
-        <div>
-          <label htmlFor="message" className="block text-sm font-medium text-navy">
+        <Field data-invalid={errors.message ? true : undefined}>
+          <FieldLabel htmlFor="message" className="text-navy">
             Message
-          </label>
-          <p id="message-hint" className="mt-1 text-sm text-slate">
+          </FieldLabel>
+          <FieldDescription id="message-hint">
             Please do not include PAN, Aadhaar, bank details, passwords or other sensitive information.
-          </p>
-          <textarea
+          </FieldDescription>
+          <Textarea
             id="message"
             name="message"
             rows={6}
@@ -80,32 +79,34 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
             maxLength={2000}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={`message-hint${errors.message ? " message-error" : ""}`}
-            className={inputClass(!!errors.message)}
+            className="min-h-40"
           />
-          {errors.message && <FieldError id="message-error" text={errors.message} />}
-        </div>
+          {errors.message && <FieldError id="message-error" role={undefined}>{errors.message}</FieldError>}
+        </Field>
 
-        <div>
-          <div className="flex items-start gap-3">
-            <input
-              id="consent"
-              name="consent"
-              type="checkbox"
-              required
-              aria-invalid={errors.consent ? true : undefined}
-              aria-describedby={errors.consent ? "consent-error" : undefined}
-              className="mt-1 size-4 shrink-0 accent-navy"
-            />
-            <label htmlFor="consent" className="text-sm leading-relaxed text-charcoal">
+        <Field orientation="horizontal" data-invalid={errors.consent ? true : undefined} className="items-start">
+          <Checkbox
+            id="consent"
+            name="consent"
+            value="on"
+            required
+            disabled={disabled}
+            aria-labelledby="consent-label"
+            aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={errors.consent ? "consent-error" : undefined}
+            className="mt-1"
+          />
+          <div className="flex flex-col gap-2">
+            <FieldLabel id="consent-label" htmlFor="consent" className="block font-normal leading-relaxed text-charcoal">
               I have read the{" "}
               <Link href="/privacy" className="link">
                 privacy notice
               </Link>{" "}
               and agree that the details above may be used to respond to this enquiry.
-            </label>
+            </FieldLabel>
+            {errors.consent && <FieldError id="consent-error" role={undefined}>{errors.consent}</FieldError>}
           </div>
-          {errors.consent && <FieldError id="consent-error" text={errors.consent} />}
-        </div>
+        </Field>
 
         {/* Spam prevention: hidden from people, often filled by bots. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -114,40 +115,21 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
         </div>
         <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
 
-        <button
-          type="submit"
-          className="inline-flex min-h-12 items-center bg-navy px-7 text-sm font-medium tracking-wide text-white transition-colors hover:bg-navy-soft disabled:cursor-not-allowed disabled:bg-slate"
-        >
-          {pending ? "Sending…" : "Send message"}
-        </button>
-      </fieldset>
+        <div>
+          <Button type="submit" variant="primary" size="lg" className="h-12 px-7 tracking-wide">
+            {pending ? "Sending…" : "Send message"}
+          </Button>
+        </div>
+      </FieldSet>
 
       <div aria-live="polite" role="status" className="mt-6 min-h-6 text-sm">
-        {message && (
-          <p className={success ? "text-navy" : "text-[#9b2c2c]"}>
-            {message}
-          </p>
-        )}
+        {message && <p className={success ? "text-primary" : "text-destructive"}>{message}</p>}
       </div>
     </form>
   );
 }
 
-function inputClass(invalid: boolean) {
-  return `mt-2 block w-full border bg-white px-3.5 py-3 text-base text-charcoal transition-colors focus:border-navy focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:bg-mist ${
-    invalid ? "border-[#9b2c2c]" : "border-[#8a95a3]"
-  }`;
-}
-
-function FieldError({ id, text }: { id: string; text: string }) {
-  return (
-    <p id={id} className="mt-2 text-sm text-[#9b2c2c]">
-      {text}
-    </p>
-  );
-}
-
-function Field({
+function TextField({
   name,
   label,
   type = "text",
@@ -165,11 +147,11 @@ function Field({
   error?: string;
 }) {
   return (
-    <div>
-      <label htmlFor={name} className="block text-sm font-medium text-navy">
-        {label} {optional && <span className="font-normal text-slate">(optional)</span>}
-      </label>
-      <input
+    <Field data-invalid={error ? true : undefined}>
+      <FieldLabel htmlFor={name} className="text-navy">
+        {label} {optional && <span className="font-normal text-muted-foreground">(optional)</span>}
+      </FieldLabel>
+      <Input
         id={name}
         name={name}
         type={type}
@@ -177,9 +159,9 @@ function Field({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={inputClass(!!error)}
+        className="h-12 px-3.5"
       />
-      {error && <FieldError id={`${name}-error`} text={error} />}
-    </div>
+      {error && <FieldError id={`${name}-error`} role={undefined}>{error}</FieldError>}
+    </Field>
   );
 }

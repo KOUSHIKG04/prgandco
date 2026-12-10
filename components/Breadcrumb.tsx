@@ -1,5 +1,13 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import {
+  Breadcrumb as BreadcrumbRoot,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 export type Crumb = { label: string; href?: string };
 
@@ -7,26 +15,28 @@ export type Crumb = { label: string; href?: string };
 export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
   const all: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs];
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate">
+    <BreadcrumbRoot aria-label="Breadcrumb">
+      <BreadcrumbList className="gap-1.5 text-slate sm:gap-1.5">
         {all.map((c, i) => {
           const last = i === all.length - 1;
           return (
-            <li key={`${c.label}-${i}`} className="flex items-center gap-1.5">
-              {last || !c.href ? (
-                <span aria-current={last ? "page" : undefined} className={last ? "text-charcoal" : undefined}>
-                  {c.label}
-                </span>
-              ) : (
-                <Link href={c.href} className="hover:text-navy hover:underline">
-                  {c.label}
-                </Link>
-              )}
-              {!last && <ChevronRight aria-hidden size={14} strokeWidth={1.5} className="text-gold" />}
-            </li>
+            <Fragment key={`${c.label}-${i}`}>
+              <BreadcrumbItem>
+                {last ? (
+                  <BreadcrumbPage className="text-charcoal">{c.label}</BreadcrumbPage>
+                ) : c.href ? (
+                  <BreadcrumbLink render={<Link href={c.href} />} className="hover:text-navy hover:underline">
+                    {c.label}
+                  </BreadcrumbLink>
+                ) : (
+                  <span>{c.label}</span>
+                )}
+              </BreadcrumbItem>
+              {!last && <BreadcrumbSeparator className="text-gold" />}
+            </Fragment>
           );
         })}
-      </ol>
-    </nav>
+      </BreadcrumbList>
+    </BreadcrumbRoot>
   );
 }
