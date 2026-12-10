@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { isVisible, loadCollection, renderMarkdown, type RawEntry } from "@/lib/content";
+import { articleSchema, getArticles } from "@/features/insights/insights";
+import { getServices } from "@/features/services/services";
+
+const draftArticle = {
+  title: "A draft article",
+  summary: "A summary that is long enough.",
+  category: "taxation-gst",
+  status: "draft",
+};
+
+const entry = (data: unknown, slug = "an-article"): RawEntry => ({
+  file: `content/insights/${slug}.md`,
+  slug,
+  data,
+  body: "Body",
+});
+
+describe("visibility", () => {
+  it("shows published content always and drafts only in preview", () => {
+    expect(isVisible("published", false)).toBe(true);
+    expect(isVisible("draft", false)).toBe(false);
+    expect(isVisible("draft", true)).toBe(true);
+  });
+
+  it("hides every seeded draft from a production build", () => {
+    expect(getArticles(false)).toEqual([]);
+    expect(getServices(false)).toEqual([]);
+  });
+
+  it("includes the seeded drafts in a preview build", () => {
+    expect(getArticles(true)).toHaveLength(8);
+    expect(getServices(true).map((s) => s.slug)).toEqual([
+      "audit-assurance",
+      "internal-audit-risk",
+      "taxation-gst",
+      "business-advisory",
+      "corporate-llp",
+      "accounting-mis",
+    ]);
+  });
+});
+
+describe("loadCollection", () => {
+  it("returns validated data with slug and body", () => {
+    const [a] = loadCollection("insights", articleSchema, [entry(draftArticle)]);
+    expect(a.slug).toBe("an-article");
+    expect(a.body).toBe("Body");
+    expect(a.author).toBeNull();
+  });
+
+  it("names the file when frontmatter is invalid", () => {
+    expect(() => loadCollection("insights", articleSchema, [entry({ ...draftArticle, category: "x" })])).toThrow(
+      /content\/insights\/an-article\.md/,
+    );
+  });
+
+  it("rejects file names that are not lowercase-with-hyphens", () => {
+    expect(() => loadCollection("insights", articleSchema, [entry(draftArticle, "Bad_Name")])).toThrow(/file name/);
+  });
+
+  it("requires author and dates before an article can be published", () => {
+    expect(() =>
+      loadCollection("insights", articleSchema, [entry({ ...draftArticle, status: "published" })]),
+    ).toThrow(/author is required to publish/);
+
+    const [a] = loadCollection("insights", articleSchema, [
+      entry({
+        ...draftArticle,
+        status: "published",
+        author: "Approved Author",
+        publishedAt: "2026-04-01",
+        lastReviewedAt: "2026-04-15",
+      }),
+    ]);
+    expect(a.publishedAt).toBeInstanceOf(Date);
+  });
+});
+
+describe("renderMarkdown", () => {
+  it("renders Markdown and strips raw HTML", () => {
+    const html = renderMarkdown("## Heading\n\n<script>alert(1)</script>\n\n- item");
+    expect(html).toContain("<h2>Heading</h2>");
+    expect(html).toContain("<li>item</li>");
+    expect(html).not.toContain("<script>");
+  });
+});
