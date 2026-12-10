@@ -22,7 +22,13 @@ export type Vacancy = {
   howToApply: string;
 };
 
-export type UsefulLink = { label: string; url: string; description: string };
+export type UsefulLink = {
+  label: string;
+  /** Short name for compact lists (home page portal row). */
+  short: string;
+  url: string;
+  description: string;
+};
 
 export const site = {
   name: "PRG & Co.",
@@ -34,21 +40,54 @@ export const site = {
   heroCopy:
     "A Chartered Accountancy practice providing professional services in accordance with applicable statutory and ethical requirements.",
 
-  registeredName: null as string | null,
+  /**
+   * Draft copy for the home page "How an engagement begins" section.
+   * Shown only once `approved` is true, or in draft preview.
+   */
+  engagementSteps: {
+    approved: false,
+    items: [
+      {
+        title: "Initial enquiry",
+        text: "Write to or call the office with a brief description of the matter. Please do not send documents at this stage.",
+      },
+      {
+        title: "Acceptance checks",
+        text: "Independence and other professional requirements are reviewed before an engagement is accepted.",
+      },
+      {
+        title: "Engagement letter",
+        text: "Scope, responsibilities and fees are agreed in writing before any work begins.",
+      },
+    ],
+  },
+
+  registeredName: "PRG & Co Chartered Accountants" as string | null,
   frn: null as string | null, // Firm Registration Number (ICAI)
   establishedYear: null as number | null,
 
   contact: {
-    email: null as string | null,
-    phone: null as string | null,
-    address: null as string | null,
-    /** Optional link to a map. Plain link only, no embedded map (avoids third-party tracking). */
-    mapUrl: null as string | null,
+    email: "prgandco2110@gmail.com" as string | null,
+    /** Shown in this order; each becomes a tap-to-call link. */
+    phones: ["+91 78999 14152", "+91 77600 10039"] as string[],
+    address: "#75/B, 31st Cross,\nRajajinagar 2nd Block,\nBangalore – 560010" as string | null,
+    /** Google Maps listing for the office (tracking parameters removed). */
+    mapUrl:
+      "https://www.google.com/maps/place/PRG+%26+Co/@12.9941556,77.5497105,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3d1ef6079b0b:0x70dface62b235f92!8m2!3d12.9941556!4d77.5522854!16s%2Fg%2F11zz__9my5" as
+        | string
+        | null,
+    /**
+     * Embedded map on the Contact page (Google Maps, no API key). Loads from google.com,
+     * so it is allowed in the CSP frame-src and disclosed in the privacy notice.
+     */
+    mapEmbedUrl: "https://maps.google.com/maps?q=12.9941556,77.5522854&z=17&hl=en&output=embed" as string | null,
     officeHours: null as string | null,
   },
 
   /** Approved proprietor/partner profiles only. */
-  people: [] as Person[],
+  people: [
+    { name: "Pratheek RG", role: "Partner", qualifications: null, membershipNo: null, bio: null },
+  ] as Person[],
 
   /** Approved vacancies only. Empty list shows a neutral "no current vacancies" notice. */
   vacancies: [] as Vacancy[],
@@ -57,26 +96,31 @@ export const site = {
   usefulLinks: [
     {
       label: "The Institute of Chartered Accountants of India",
+      short: "ICAI",
       url: "https://www.icai.org/",
       description: "Statutory body regulating the profession of Chartered Accountancy in India.",
     },
     {
       label: "Income Tax Department — e-Filing portal",
+      short: "Income Tax",
       url: "https://www.incometax.gov.in/",
       description: "Official portal for income tax returns, forms and services.",
     },
     {
       label: "Goods and Services Tax portal",
+      short: "GST",
       url: "https://www.gst.gov.in/",
       description: "Official portal for GST registration, returns and payments.",
     },
     {
       label: "Ministry of Corporate Affairs",
+      short: "MCA",
       url: "https://www.mca.gov.in/",
       description: "Official portal for company and LLP filings and records.",
     },
     {
       label: "Central Board of Indirect Taxes and Customs",
+      short: "CBIC",
       url: "https://www.cbic.gov.in/",
       description: "Official source for GST and customs notifications and circulars.",
     },

@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   const { contact } = site;
-  const hasDetails = contact.email || contact.phone || contact.address;
+  const hasDetails = contact.email || contact.phones.length > 0 || contact.address;
 
   return (
     <PageLayout title="Contact" crumbs={[{ label: "Contact" }]}>
@@ -42,11 +42,13 @@ export default function ContactPage() {
                   </a>
                 </Detail>
               )}
-              {contact.phone && (
+              {contact.phones.length > 0 && (
                 <Detail icon={<Phone aria-hidden size={18} strokeWidth={1.5} />} label="Phone">
-                  <a className="link" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
-                    {contact.phone}
-                  </a>
+                  {contact.phones.map((phone) => (
+                    <a key={phone} className="link block" href={`tel:${phone.replace(/\s/g, "")}`}>
+                      {phone}
+                    </a>
+                  ))}
                 </Detail>
               )}
               {contact.officeHours && (
@@ -59,6 +61,14 @@ export default function ContactPage() {
             <p className="mt-5 text-sm leading-relaxed text-slate">
               Contact details will be published here once confirmed.
             </p>
+          )}
+          {contact.mapEmbedUrl && (
+            <iframe
+              src={contact.mapEmbedUrl}
+              title={`Map showing the office of ${site.name}`}
+              loading="lazy"
+              className="mt-8 aspect-square w-full border border-rule"
+            />
           )}
         </section>
 

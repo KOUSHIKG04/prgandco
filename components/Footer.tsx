@@ -4,7 +4,7 @@ import { legalNav, mainNav } from "./site-navigation";
 
 export function Footer() {
   const { contact } = site;
-  const hasContact = contact.email || contact.phone || contact.address;
+  const hasContact = contact.email || contact.phones.length > 0 || contact.address;
 
   return (
     <footer className="mt-auto bg-navy text-white/80">
@@ -14,20 +14,10 @@ export function Footer() {
           <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-gold">
             {site.descriptor}
           </p>
-          {(site.registeredName || site.frn) && (
-            <dl className="mt-5 space-y-1 text-sm">
-              {site.registeredName && (
-                <div>
-                  <dt className="sr-only">Registered name</dt>
-                  <dd>{site.registeredName}</dd>
-                </div>
-              )}
-              {site.frn && (
-                <div className="flex gap-2">
-                  <dt>Firm Registration No.</dt>
-                  <dd>{site.frn}</dd>
-                </div>
-              )}
+          {site.frn && (
+            <dl className="mt-5 flex gap-2 text-sm">
+              <dt>Firm Registration No.</dt>
+              <dd>{site.frn}</dd>
             </dl>
           )}
           {hasContact && (
@@ -40,13 +30,13 @@ export function Footer() {
                   </a>
                 </p>
               )}
-              {contact.phone && (
-                <p>
-                  <a className="underline decoration-gold underline-offset-4 hover:text-white" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
-                    {contact.phone}
+              {contact.phones.map((phone) => (
+                <p key={phone}>
+                  <a className="underline decoration-gold underline-offset-4 hover:text-white" href={`tel:${phone.replace(/\s/g, "")}`}>
+                    {phone}
                   </a>
                 </p>
-              )}
+              ))}
             </address>
           )}
         </div>

@@ -51,7 +51,7 @@ export default function AboutPage() {
       {site.people.length > 0 && (
         <section aria-labelledby="people" className="mt-16 border-t border-rule pt-12">
           <h2 id="people" className="text-[1.75rem]">
-            {site.people.length === 1 ? "Proprietor" : "Partners"}
+            {site.people.length === 1 ? site.people[0].role : "Partners"}
           </h2>
           <ul className="mt-8 grid gap-10 md:grid-cols-2">
             {site.people.map((p) => (
