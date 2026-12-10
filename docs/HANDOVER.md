@@ -1,0 +1,32 @@
+# Handover: open items before public launch
+
+## Missing firm details (`config/site.ts`)
+Registered name · FRN · establishment year · office address · email · phone · office hours · map link · proprietor/partner names, roles, qualifications, membership numbers (only if approved) · photographs (not supported yet; add only owner-provided, licensed images) · vacancies.
+
+## Draft content needing the proprietor's approval
+- Tagline "Precision. Integrity. Perspective." (`site.tagline.approved`)
+- Hero copy and the home-page firm paragraph (`app/page.tsx`)
+- All 6 service pages (`content/services/`), including scope, deliverables and the section 144 independence wording
+- About page, Disclaimer, Privacy notice (privacy has [bracketed] items to fill: hosting, email provider, retention, contact person; check against the DPDP Act, 2023 and rules in force)
+- 8 article placeholders (`content/insights/`): bodies to be written, technically reviewed and dated
+- Useful links list
+
+## Ethics and compliance checks (ICAI)
+- Verify current website, advertisement, logo and social-media clauses (Code of Ethics, 13th edition from 01-04-2026; Council guidelines) against the official text.
+- Confirm service descriptions are factual and permitted; confirm the services list matches what the firm is competent and authorised to provide.
+- Logo: the concepts in `design/logo-concepts/` are previews only. Confirm ICAI rules on firm logos/monograms before adopting one; a trademark search is also recommended.
+
+## External integrations (none connected)
+| Item | Purpose | Cost |
+|---|---|---|
+| Cloudflare Workers (free plan) | Hosting, SSL, DNS | ₹0 |
+| Cloudflare Access | Protect preview until launch | ₹0 up to 50 users |
+| Domain (.in) | Address | about ₹700–1,500/yr; check renewal price |
+| Resend (or SMTP) | Contact form email | Free tier; needs approval |
+| Business email (Zoho/Google, optional) | Mailbox | ₹0 forwarding to ~₹1,500+/user/yr |
+
+## Verification status (9 Dec 2026)
+- Lint, type check: pass. Unit tests: 17/17 pass.
+- `next build` and the Cloudflare (OpenNext) build: pass; all routes returned 200 and unknown routes 404 on the local Workers runtime; security headers and `noindex` confirmed.
+- Manual browser check: home at 1440 and 360 px, mobile menu (open, Escape, focus return, navigation), no horizontal overflow on 11 pages at 360 px, contact form disabled state.
+- **Not yet run to completion:** the Playwright suite (all 5 widths, axe accessibility, link check). The first run timed out on the slow local Workers runtime, and timeouts have since been raised. The font change (Inter) came after the last build. **Run `npm run check`, `npm run preview` and `npm run test:e2e` before deploying.** Lighthouse scores have not been measured.

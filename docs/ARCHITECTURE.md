@@ -1,0 +1,33 @@
+# Architecture
+
+Framed with the project's `vaastu` skill (Design mode): the simplest structure that meets the brief, with explicit ownership.
+
+## Shape
+One Next.js application, statically generated. The only server code is the contact-form server action. No database, CMS service, analytics or third-party scripts.
+
+```
+content/*.md ──build-content.mjs──▶ generated/content.json ──zod──▶ features/* ──▶ app/ routes (static HTML)
+config/site.ts ────────────────────────────────────────────────▶ components / pages
+Contact form ─▶ features/contact/actions.ts (server) ─▶ validate, spam check, rate limit ─▶ Resend (when enabled)
+```
+
+## Ownership and dependency rules
+- `app/` routes are thin: they load data from a feature and render it.
+- `features/<name>` owns its schema, loader and components. Features do not import each other.
+- `components/` holds site-wide UI only; `components/site-navigation.ts` composes features to build menus.
+- `lib/` is the lowest layer (env, content helpers, SEO, formatting) and imports no feature.
+- `config/site.ts` is the single source of firm facts.
+
+## Decisions
+1. **Markdown in git, no CMS service.** Free, versioned, reviewable; a Git-based CMS can be added later on the same files. *Revisit if* non-technical staff publish often.
+2. **Cache Components off; classic static generation.** With Cache Components, a dynamic route must prerender at least one page, but at launch there may be zero published articles. Static generation with `dynamicParams = false` is simpler and lets unknown URLs return 404. *Revisit if* personalised or frequently changing content appears.
+3. **Content compiled to JSON at build time.** Cloudflare Workers has no filesystem, and the worker can render the layout per request, so runtime `fs` calls failed in testing. The build script removes runtime file access on any host.
+4. **Cloudflare Workers via OpenNext, static-assets cache.** No revalidation is needed, so no R2/KV is required. The free plan allows commercial use.
+5. **Draft visibility is a build flag.** `SHOW_DRAFTS=true` for private review; it forces `noindex`. Production shows only `status: published`.
+6. **Contact delivery is honest.** Disabled by default; with no provider configured it reports failure, never success.
+7. **Typography.** Inter for all text; Libre Baskerville only for the "PRG & Co." wordmark.
+
+## Known limits
+- In-memory rate limit is per Worker instance (add a WAF rule before enabling the form).
+- The form needs JavaScript (the spam timing field is set in the browser); without JS submissions are rejected with a clear message.
+- CSP allows inline scripts, because Next.js static pages need them without nonces.
