@@ -4,7 +4,7 @@ import { legalNav, mainNav } from "./site-navigation";
 
 export function Footer() {
   const { contact } = site;
-  const hasContact = contact.email || contact.phones.length > 0 || contact.address;
+  const hasContact = contact.email || contact.phones.length > 0 || contact.address || contact.linkedin;
 
   return (
     <footer className="mt-auto bg-navy text-white/80">
@@ -37,6 +37,18 @@ export function Footer() {
                   </a>
                 </p>
               ))}
+              {contact.linkedin && (
+                <p>
+                  <a
+                    className="underline decoration-gold underline-offset-4 hover:text-white"
+                    href={contact.linkedin}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </p>
+              )}
             </address>
           )}
         </div>

@@ -2,7 +2,17 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Building2, Receipt, ScanSearch, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Building2,
+  Receipt,
+  ScanSearch,
+  ShieldCheck,
+  TrendingUp,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 export type ServiceCard = { slug: string; title: string; summary: string };
 
@@ -13,6 +23,7 @@ const icons: Record<string, LucideIcon> = {
   "corporate-llp": Building2,
   "business-advisory": TrendingUp,
   "accounting-mis": BookOpen,
+  "payroll-employment": Users,
 };
 
 /** Horizontally scrolling service cards with a scroll-progress rule underneath. */

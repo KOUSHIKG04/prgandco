@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, Link2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { PageLayout } from "@/components/PageLayout";
 import { site } from "@/config/site";
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   const { contact } = site;
-  const hasDetails = contact.email || contact.phones.length > 0 || contact.address;
+  const hasDetails = contact.email || contact.phones.length > 0 || contact.address || contact.linkedin;
 
   return (
     <PageLayout title="Contact" crumbs={[{ label: "Contact" }]}>
@@ -54,6 +54,13 @@ export default function ContactPage() {
               {contact.officeHours && (
                 <Detail icon={<Clock aria-hidden size={18} strokeWidth={1.5} />} label="Office hours">
                   {contact.officeHours}
+                </Detail>
+              )}
+              {contact.linkedin && (
+                <Detail icon={<Link2 aria-hidden size={18} strokeWidth={1.5} />} label="LinkedIn">
+                  <a className="link" href={contact.linkedin} rel="noopener noreferrer" target="_blank">
+                    {contact.linkedin.replace(/^https:\/\/(www\.)?/, "")}<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </Detail>
               )}
             </ul>

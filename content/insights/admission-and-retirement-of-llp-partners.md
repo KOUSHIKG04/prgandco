@@ -6,7 +6,7 @@ status: published
 author: Pratheek R G
 publishedAt: 2026-12-10
 lastReviewedAt: 2026-12-10
-applicableYear: 'FY 2025-26 '
+applicableYear: FY 2025-26
 references: []
 seo: {}
 ---
@@ -29,9 +29,3 @@ Admitting or retiring partners in a Limited Liability Partnership (LLP) in India
 - **Supplementary LLP Agreement:** Draft and execute a Supplementary LLP Agreement (or an Admission-Cum-Retirement Agreement if both happen together) on stamp paper as applicable in your state. [[1](https://affluence.net.in/when-to-execute-an-admission-cum-retirement-agreement-vs-separate-agreements-for-admission-and-retirement-in-an-llp/), [2](https://www.caclubindia.com/forum/llp-admission-cum-retirement-supplementary-agreement-408628.asp), [3](https://taxguru.in/corporate-law/procedural-aspects-admission-retirement-partners-llp.html)]
 - **Form 3 & Form 4:** File **Form 4** (notice of change in partners) and **Form 3** (information with regard to LLP agreement and changes) on the MCA portal within **30 days** from the effective date of admission or retirement. [[1](https://taxguru.in/corporate-law/procedural-aspects-admission-retirement-partners-llp.html), [2](https://buildwright.co.in/documents/llp-partner-admission-retirement-letter), [3](https://ssglawfirm.in/tag/llp-admission-retirement/)]
 - **Post-Change Updates:** Update bank mandates, GST/tax registrations, and business licenses if partner signing authority or structure changes. [[1](https://ssglawfirm.in/tag/llp-admission-retirement/)]
-
-If you share a bit more context, I can tailor this to your exact setup:
-
-- **Admission only, retirement only, or both** at the same time
-- **State where the LLP is registered** (for stamp duty norms)
-- **Whether a designated partner** is joining or leaving

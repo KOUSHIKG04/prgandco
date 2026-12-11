@@ -22,7 +22,7 @@ Read next, in this order:
 - pricing, discounts, offers or calls to action like "Get a free consultation"
 - stock photos of people
 
-**Never invent firm facts.** Every firm detail lives in `config/site.ts`, and `null` means "not provided, hide it". If something is unknown (FRN, hours, qualifications, membership number), leave it `null` and say so. Do not guess.
+**Never invent firm facts.** Every firm detail lives in `config/site.ts`, and `null` means "not provided, hide it". If something is unknown (establishment year, hours, qualifications, membership number), leave it `null` and say so. Do not guess.
 
 **Draft copy stays marked as draft.** Text written by an AI that the firm has not approved carries an `approved: false` flag or `status: draft`, and shows a "Draft" badge in preview. Only the owner changes it to approved.
 
@@ -63,7 +63,7 @@ Read next, in this order:
 
 | Change | File |
 |---|---|
-| Firm details, people, phone numbers, map, useful links | `config/site.ts` |
+| Firm details, people, phone numbers, map, LinkedIn, useful links | `config/site.ts` |
 | Service pages | `content/services/*.md` |
 | Articles | `content/insights/*.md` (or `/keystatic`) |
 | About, Privacy, Disclaimer text | `content/pages/*.md` |
@@ -83,6 +83,7 @@ Public pages are in the `app/(site)/` route group, which adds the header and foo
 - **Keystatic writes empty fields as `""` and cannot read `null`.** The article schema turns `""` into empty values. Do not put `null` in article front matter.
 - **Keystatic in GitHub mode moves the local editor from `localhost` to `127.0.0.1`.** That is why `allowedDevOrigins: ["127.0.0.1"]` is in `next.config.ts`. Without it the editor page is blank.
 - **The editor has its own CSP** (`editorCsp` in `next.config.ts`). In GitHub mode the browser talks to `api.github.com` and downloads files from `raw.githubusercontent.com`. If the editor shows "Failed to fetch" or empty list columns, check the browser console for a CSP block first. Keystatic hides these errors.
+- **In GitHub mode, a Keystatic save is a commit on GitHub `main`, not a local file change.** Vercel rebuilds from it; run `git pull` to see it locally, and pull before committing local work. Articles pasted in from AI chats can carry leftover chat text: check published articles. The "empty string passed to href" console warning in the editor comes from inside Keystatic (development only) and is harmless.
 - Keystatic's request for Google Fonts is blocked on purpose (no third-party requests). The editor falls back to a system font.
 - **The Keystatic GitHub App secrets are in `.env`** (written by Keystatic's setup screen). `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` is in `.env.local`. Without GitHub mode, a production build switches the editor off (404) on purpose, because local mode has no login.
 - **Base UI checkbox:** the `id` moves to a hidden input, so label it with `aria-labelledby`.

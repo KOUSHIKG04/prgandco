@@ -24,20 +24,25 @@ describe("visibility", () => {
     expect(isVisible("draft", true)).toBe(true);
   });
 
-  it("hides every seeded draft from a production build", () => {
-    expect(getArticles(false)).toEqual([]);
-    expect(getServices(false)).toEqual([]);
+  it("shows only published articles in a production build", () => {
+    const visible = getArticles(false);
+    expect(visible.every((a) => a.status === "published")).toBe(true);
+    expect(visible.length).toBeLessThan(getArticles(true).length);
   });
 
   it("includes the seeded drafts in a preview build", () => {
     expect(getArticles(true)).toHaveLength(8);
-    expect(getServices(true).map((s) => s.slug)).toEqual([
+  });
+
+  it("publishes the seven practice areas in the firm's order", () => {
+    expect(getServices(false).map((s) => s.slug)).toEqual([
       "audit-assurance",
       "internal-audit-risk",
       "taxation-gst",
       "business-advisory",
-      "corporate-llp",
       "accounting-mis",
+      "corporate-llp",
+      "payroll-employment",
     ]);
   });
 });

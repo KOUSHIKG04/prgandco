@@ -46,7 +46,7 @@ All content is Markdown with a header block. Files are checked when the site bui
 
 - **Firm details:** edit `config/site.ts`. Leave a value `null` until confirmed; it then appears automatically.
 - **Articles:** `content/insights/<slug>.md`. File name = URL (lowercase-with-hyphens). Required fields: `title`, `summary`, `category` (`audit-assurance`, `internal-audit-risk`, `taxation-gst`, `corporate-llp`, `business-advisory`), `status`. To publish, set `status: published` **and** `author`, `publishedAt`, `lastReviewedAt` (YYYY-MM-DD). Optional: `applicableYear`, `references` (list of `label` + `url`), `seo`.
-- **Services:** `content/services/<slug>.md` with `title`, `summary`, `order`, `status`, `scope`, `deliverables`; the body is the applicability note.
+- **Services:** `content/services/<slug>.md` with `title`, `summary`, `order`, `status`, `scope`, optional `deliverables`; an optional body adds a service-specific applicability note.
 - **About / Privacy / Disclaimer:** `content/pages/*.md`.
 - **Drafts** (`status: draft`) never appear on a production build and are never indexed. A section with nothing published is hidden from the menu.
 

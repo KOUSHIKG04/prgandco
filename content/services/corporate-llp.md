@@ -1,16 +1,14 @@
 ---
-title: Corporate & LLP Compliance
-summary: Assistance with incorporation, ongoing filings and changes in the constitution of companies and LLPs.
-order: 5
-status: draft
+title: Corporate & LLP Advisory
+summary: Professional support throughout the business lifecycle, from entity formation to ownership restructuring and regulatory compliance.
+order: 6
+status: published
 scope:
-  - Incorporation assistance for companies and LLPs
-  - Admission, retirement and reconstitution of LLP partners
-  - ROC and annual filing assistance
-  - Restructuring and closure assistance, as applicable
-deliverables:
-  - Prepared forms, resolutions and supporting documents for filing
-  - Compliance checklists for annual filings
+  - Company and LLP incorporation
+  - Business constitution and ownership structuring
+  - LLP agreements and partner reconstitution
+  - Corporate governance and secretarial compliance
+  - Annual and event-based ROC filings
+  - Share allotments, transfers and ESOP compliance
+  - FEMA-related corporate filings
 ---
-
-Certain filings must be certified or submitted by professionals authorised under the relevant law. The firm acts within the scope permitted to Chartered Accountants in practice.

@@ -62,6 +62,11 @@ export default function AboutPage() {
                 </p>
                 {p.membershipNo && <p className="mt-1 text-sm text-slate">Membership No. {p.membershipNo}</p>}
                 {p.bio && <p className="mt-4 max-w-[60ch] leading-relaxed">{p.bio}</p>}
+                {p.linkedin && (
+                  <a className="link mt-3 inline-block text-sm" href={p.linkedin} rel="noopener noreferrer" target="_blank">
+                    LinkedIn profile<span className="sr-only"> of {p.name} (opens in a new tab)</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

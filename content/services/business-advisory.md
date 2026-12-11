@@ -1,19 +1,14 @@
 ---
-title: Business & Financial Advisory
-summary: Financial analysis and planning support for business decisions.
+title: Strategic Finance & Transaction Advisory
+summary: Financial insights to support business growth, transaction decisions and long-term financial planning.
 order: 4
-status: draft
+status: published
 scope:
-  - Business structuring
-  - Budgeting and financial forecasts
-  - Working capital review
-  - Profitability analysis
-  - Feasibility studies
-  - Management reporting
-deliverables:
-  - Financial models, budgets and forecasts
-  - Written reports with analysis and recommendations
-  - Management reporting formats
+  - Financial due diligence – buy-side and sell-side
+  - Transaction structuring and valuation support
+  - Virtual CFO and strategic finance services
+  - Budgeting, forecasting and scenario analysis
+  - Board and investor reporting
+  - Profitability, pricing and costing analysis
+  - Unit economics and business performance evaluation
 ---
-
-Advisory engagements are subject to the same independence considerations as other services. Where the firm is the statutory auditor of an entity, only those advisory services permitted by law and the ICAI Code of Ethics are provided.

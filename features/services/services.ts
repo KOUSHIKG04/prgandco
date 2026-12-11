@@ -26,4 +26,4 @@ export function getService(slug: string) {
 
 /** Shown on the directory and every service page. */
 export const independenceNote =
-  "Engagement acceptance is subject to applicable law, including section 144 of the Companies Act, 2013 where relevant, and the independence requirements of the Institute of Chartered Accountants of India. Certain services cannot be provided to a client for whom the firm is the statutory auditor.";
+  "All engagements are subject to applicable professional eligibility, independence requirements and statutory provisions.";

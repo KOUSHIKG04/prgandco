@@ -16,9 +16,9 @@ export default function ServicesPage() {
 
   return (
     <PageLayout
-      title="Services"
+      title="Our areas of practice"
       crumbs={[{ label: "Services" }]}
-      intro="The areas in which the firm practises. Each page describes the scope of work and typical deliverables."
+      intro="The areas in which the firm practises. Each page describes the scope of work."
     >
       <ServiceDirectory services={services} />
       <p className="mt-12 max-w-[72ch] text-sm leading-relaxed text-slate">{independenceNote}</p>

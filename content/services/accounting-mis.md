@@ -1,19 +1,13 @@
 ---
-title: Accounting & MIS
-summary: Maintenance of books of account, preparation of financial statements and management information systems.
-order: 6
-status: draft
+title: Accounting & Financial Operations
+summary: Structured accounting and reporting solutions that support financial discipline and informed decision-making.
+order: 5
+status: published
 scope:
-  - Bookkeeping
-  - Preparation of financial statements
-  - Advisory on accounting standards
-  - Management information system (MIS) design and reporting
-  - Accounting process development
-deliverables:
-  - Books of account and ledgers
-  - Financial statements in the applicable format
-  - Periodic MIS reports
-  - Accounting process documentation
+  - Accounting and bookkeeping
+  - MIS and management reporting
+  - Financial statement preparation
+  - Periodic statutory compliance
+  - Year-end closure and audit coordination
+  - Compliance monitoring and reporting dashboards
 ---
-
-Accounting and bookkeeping services are not provided to entities for which the firm is the statutory auditor, where prohibited by section 144 of the Companies Act, 2013 or the ICAI Code of Ethics.

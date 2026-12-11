@@ -12,6 +12,8 @@ export type Person = {
   /** ICAI membership number — publish only if the proprietor approves. */
   membershipNo: string | null;
   bio: string | null;
+  /** Public LinkedIn profile, linked from the About page. */
+  linkedin: string | null;
 };
 
 export type Vacancy = {
@@ -63,7 +65,7 @@ export const site = {
   },
 
   registeredName: "PRG & Co Chartered Accountants" as string | null,
-  frn: null as string | null, // Firm Registration Number (ICAI)
+  frn: "031879S" as string | null, // Firm Registration Number (ICAI)
   establishedYear: null as number | null,
 
   contact: {
@@ -82,11 +84,20 @@ export const site = {
      */
     mapEmbedUrl: "https://maps.google.com/maps?q=12.9941556,77.5522854&z=17&hl=en&output=embed" as string | null,
     officeHours: null as string | null,
+    /** The firm's LinkedIn page, linked from the footer and the Contact page. */
+    linkedin: "https://www.linkedin.com/company/prgandco" as string | null,
   },
 
   /** Approved proprietor/partner profiles only. */
   people: [
-    { name: "Pratheek RG", role: "Partner", qualifications: null, membershipNo: null, bio: null },
+    {
+      name: "Pratheek RG",
+      role: "Partner",
+      qualifications: null,
+      membershipNo: null,
+      bio: null,
+      linkedin: "https://www.linkedin.com/in/pratheek-r-g/",
+    },
   ] as Person[],
 
   /** Approved vacancies only. Empty list shows a neutral "no current vacancies" notice. */
