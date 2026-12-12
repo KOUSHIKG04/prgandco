@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/kgcraft-button";
+import { ShimmerText } from "@/components/ui/kgcraft-shimmer-text";
 
 /** Scroll distance per revealed line, in viewport heights. */
 const STEP_VH = 40;
@@ -32,12 +33,12 @@ export function ScrollHero({
   name: string;
   descriptor: string;
   tagline: ReactNode;
-  copy: string;
+  copy?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const belowRef = useRef<HTMLDivElement>(null);
-  const steps = tagline ? 3 : 2;
+  const steps = 1 + (tagline ? 1 : 0) + (copy ? 1 : 0);
 
   const step = useSyncExternalStore(
     (onChange) => {
@@ -154,8 +155,16 @@ export function ScrollHero({
           ref={groupRef}
           className="relative w-full transition-transform duration-700 ease-out motion-reduce:static"
         >
-          <h1 className="text-h1 leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
-            <span className={gradient}>{name}</span>
+          <h1 className="font-wordmark text-h1 leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
+            {/* Shimmers on load; stops (plain gradient) from the first scroll. */}
+            {step === 0 ? (
+              <ShimmerText
+                text={name}
+                className="bg-[linear-gradient(110deg,var(--color-ink)_35%,#6f7c82_50%,var(--color-ink)_65%)]"
+              />
+            ) : (
+              <span className={gradient}>{name}</span>
+            )}
             <span className="sr-only"> {descriptor}.</span>
           </h1>
           <div
@@ -167,6 +176,13 @@ export function ScrollHero({
               className={`text-h1 leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
             >
               {descriptor}.
+              {/* Hand-drawn ledger doodle (design/doodles/ledger.svg) */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/doodles/ledger.svg"
+                alt=""
+                className="ml-[0.12em] inline-block h-[0.95em] w-auto align-[-0.12em]"
+              />
             </p>
             {tagline && (
               <p
@@ -175,11 +191,13 @@ export function ScrollHero({
                 {tagline}
               </p>
             )}
-            <p
-              className={`mx-auto mt-5 max-w-[48ch] text-lg leading-relaxed text-slate md:text-xl ${reveal(steps)}`}
-            >
-              {copy}
-            </p>
+            {copy && (
+              <p
+                className={`mx-auto mt-5 max-w-[48ch] text-lg leading-relaxed text-slate md:text-xl ${reveal(steps)}`}
+              >
+                {copy}
+              </p>
+            )}
           </div>
         </div>
 
