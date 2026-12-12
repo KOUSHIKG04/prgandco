@@ -14,7 +14,11 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   const { contact } = site;
-  const hasDetails = contact.email || contact.phones.length > 0 || contact.address || contact.linkedin;
+  const hasDetails =
+    contact.email ||
+    contact.phones.length > 0 ||
+    contact.address ||
+    contact.linkedin;
 
   return (
     <PageLayout title="Contact" crumbs={[{ label: "Contact" }]}>
@@ -24,42 +28,73 @@ export default function ContactPage() {
             Office
           </h2>
           {hasDetails ? (
-            <ul className="mt-5 space-y-5 text-[0.9375rem]">
+            <ul className="mt-5 space-y-5 text-ui">
               {contact.address && (
-                <Detail icon={<MapPin aria-hidden size={18} strokeWidth={1.5} />} label="Address">
+                <Detail
+                  icon={<MapPin aria-hidden size={18} strokeWidth={1.5} />}
+                  label="Address"
+                >
                   <span className="whitespace-pre-line">{contact.address}</span>
                   {contact.mapUrl && (
-                    <a href={contact.mapUrl} className="link mt-1 block text-sm" rel="noopener noreferrer" target="_blank">
-                      View on map<span className="sr-only"> (opens in a new tab)</span>
+                    <a
+                      href={contact.mapUrl}
+                      className="link mt-1 block text-sm"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      View on map
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   )}
                 </Detail>
               )}
               {contact.email && (
-                <Detail icon={<Mail aria-hidden size={18} strokeWidth={1.5} />} label="Email">
+                <Detail
+                  icon={<Mail aria-hidden size={18} strokeWidth={1.5} />}
+                  label="Email"
+                >
                   <a className="link" href={`mailto:${contact.email}`}>
                     {contact.email}
                   </a>
                 </Detail>
               )}
               {contact.phones.length > 0 && (
-                <Detail icon={<Phone aria-hidden size={18} strokeWidth={1.5} />} label="Phone">
+                <Detail
+                  icon={<Phone aria-hidden size={18} strokeWidth={1.5} />}
+                  label="Phone"
+                >
                   {contact.phones.map((phone) => (
-                    <a key={phone} className="link block" href={`tel:${phone.replace(/\s/g, "")}`}>
+                    <a
+                      key={phone}
+                      className="link block"
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                    >
                       {phone}
                     </a>
                   ))}
                 </Detail>
               )}
               {contact.officeHours && (
-                <Detail icon={<Clock aria-hidden size={18} strokeWidth={1.5} />} label="Office hours">
+                <Detail
+                  icon={<Clock aria-hidden size={18} strokeWidth={1.5} />}
+                  label="Office hours"
+                >
                   {contact.officeHours}
                 </Detail>
               )}
               {contact.linkedin && (
-                <Detail icon={<Link2 aria-hidden size={18} strokeWidth={1.5} />} label="LinkedIn">
-                  <a className="link" href={contact.linkedin} rel="noopener noreferrer" target="_blank">
-                    {contact.linkedin.replace(/^https:\/\/(www\.)?/, "")}<span className="sr-only"> (opens in a new tab)</span>
+                <Detail
+                  icon={<Link2 aria-hidden size={18} strokeWidth={1.5} />}
+                  label="LinkedIn"
+                >
+                  <a
+                    className="link"
+                    href={contact.linkedin}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {contact.linkedin.replace(/^https:\/\/(www\.)?/, "")}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </Detail>
               )}
@@ -84,8 +119,9 @@ export default function ContactPage() {
             General enquiry
           </h2>
           <p className="mb-8 mt-3 max-w-[60ch] text-sm leading-relaxed text-slate">
-            Use this form for general enquiries only. Sending a message does not create an engagement; engagements
-            are subject to the firm&apos;s acceptance procedures.
+            Use this form for general enquiries only. Sending a message does not
+            create an engagement; engagements are subject to the firm&apos;s
+            acceptance procedures.
           </p>
           <EnquiryForm enabled={env.contactFormEnabled} />
         </section>
@@ -94,12 +130,20 @@ export default function ContactPage() {
   );
 }
 
-function Detail({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+function Detail({
+  icon,
+  label,
+  children,
+}: {
+  icon: ReactNode;
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <li className="flex gap-3">
-      <span className="mt-0.5 text-gold-deep">{icon}</span>
+      <span className="mt-0.5 text-teal-deep">{icon}</span>
       <div>
-        <p className="text-xs uppercase tracking-[0.12em] text-slate">{label}</p>
+        <p className="text-label text-slate">{label}</p>
         <div className="mt-1 text-charcoal">{children}</div>
       </div>
     </li>

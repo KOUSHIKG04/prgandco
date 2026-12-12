@@ -8,14 +8,17 @@ import { env } from "@/lib/env";
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!env.indexable || !env.siteUrl) return [];
   const base = env.siteUrl;
-  const published = <T extends { status: string }>(items: T[]) => items.filter((i) => i.status === "published");
+  const published = <T extends { status: string }>(items: T[]) =>
+    items.filter((i) => i.status === "published");
 
   const paths = [
     "/",
     "/careers",
     "/contact",
     "/useful-links",
-    ...(["about", "privacy", "disclaimer"] as const).filter((s) => getPage(s)?.status === "published").map((s) => `/${s}`),
+    ...(["about", "privacy", "disclaimer"] as const)
+      .filter((s) => getPage(s)?.status === "published")
+      .map((s) => `/${s}`),
     ...(published(getServices()).length ? ["/services"] : []),
     ...published(getServices()).map((s) => `/services/${s.slug}`),
     ...(published(getArticles()).length ? ["/insights"] : []),

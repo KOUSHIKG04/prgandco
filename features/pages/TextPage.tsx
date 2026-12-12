@@ -25,9 +25,16 @@ export function TextPage({ slug }: { slug: PageSlug }) {
       title={page.title}
       crumbs={[{ label: page.title }]}
       draft={page.status === "draft"}
-      intro={page.lastUpdated ? `Last updated ${formatDate(page.lastUpdated)}` : undefined}
+      intro={
+        page.lastUpdated
+          ? `Last updated ${formatDate(page.lastUpdated)}`
+          : undefined
+      }
     >
-      <div className="prose-firm" dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body) }} />
+      <div
+        className="prose-firm"
+        dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body) }}
+      />
     </PageLayout>
   );
 }

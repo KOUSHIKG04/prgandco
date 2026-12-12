@@ -6,7 +6,13 @@
  * Replace the store with Cloudflare KV or a WAF rate-limiting rule before
  * enabling the form in production (see README, "Contact form").
  */
-export function createRateLimiter({ limit, windowMs }: { limit: number; windowMs: number }) {
+export function createRateLimiter({
+  limit,
+  windowMs,
+}: {
+  limit: number;
+  windowMs: number;
+}) {
   const hits = new Map<string, { count: number; resetAt: number }>();
 
   return function allow(key: string, now: number = Date.now()): boolean {

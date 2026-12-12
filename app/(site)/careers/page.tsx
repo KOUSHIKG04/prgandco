@@ -15,10 +15,11 @@ export default function CareersPage() {
   return (
     <PageLayout title="Careers" crumbs={[{ label: "Careers" }]}>
       {vacancies.length === 0 ? (
-        <div className="max-w-[60ch] border-t border-gold pt-8">
+        <div className="max-w-[60ch] border-t border-teal pt-8">
           <h2 className="text-2xl">No current vacancies</h2>
           <p className="mt-4 leading-relaxed text-charcoal">
-            There are no open positions at present. Any vacancy will be listed on this page.
+            There are no open positions at present. Any vacancy will be listed
+            on this page.
           </p>
           {site.contact.email ? (
             <p className="mt-4 leading-relaxed text-charcoal">
@@ -35,8 +36,10 @@ export default function CareersPage() {
           {vacancies.map((v) => (
             <li key={v.title} className="border-b border-rule py-8">
               <h2 className="text-2xl">{v.title}</h2>
-              <p className="mt-1 text-sm text-gold-deep">{v.location}</p>
-              <p className="mt-4 max-w-[65ch] leading-relaxed">{v.description}</p>
+              <p className="mt-1 text-sm text-teal-deep">{v.location}</p>
+              <p className="mt-4 max-w-[65ch] leading-relaxed">
+                {v.description}
+              </p>
               <p className="mt-4 text-sm text-slate">{v.howToApply}</p>
             </li>
           ))}

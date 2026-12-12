@@ -1,8 +1,17 @@
 import { deliverEnquiry, type DeliveryResult } from "./deliver";
 import { createRateLimiter } from "./rate-limit";
-import { enquirySchema, MIN_FILL_MS, type Enquiry, type EnquiryField, type EnquiryState } from "./schema";
+import {
+  enquirySchema,
+  MIN_FILL_MS,
+  type Enquiry,
+  type EnquiryField,
+  type EnquiryState,
+} from "./schema";
 
-const defaultLimiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
+const defaultLimiter = createRateLimiter({
+  limit: 5,
+  windowMs: 10 * 60 * 1000,
+});
 
 type Deps = {
   enabled: boolean;
@@ -13,15 +22,28 @@ type Deps = {
 };
 
 /** Server-side handling of one form submission. Pure apart from the injected dependencies. */
-export async function handleEnquiry(formData: FormData, deps: Deps): Promise<EnquiryState> {
-  const { enabled, ip, now = Date.now(), allow = defaultLimiter, deliver = deliverEnquiry } = deps;
+export async function handleEnquiry(
+  formData: FormData,
+  deps: Deps,
+): Promise<EnquiryState> {
+  const {
+    enabled,
+    ip,
+    now = Date.now(),
+    allow = defaultLimiter,
+    deliver = deliverEnquiry,
+  } = deps;
 
   if (!enabled) return { status: "disabled" };
 
   // Spam checks: a hidden field people never fill, and a minimum fill time.
   const honeypot = formData.get("website");
   const startedAt = Number(formData.get("startedAt"));
-  if ((typeof honeypot === "string" && honeypot !== "") || !startedAt || now - startedAt < MIN_FILL_MS) {
+  if (
+    (typeof honeypot === "string" && honeypot !== "") ||
+    !startedAt ||
+    now - startedAt < MIN_FILL_MS
+  ) {
     return { status: "rejected" };
   }
 

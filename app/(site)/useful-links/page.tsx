@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Useful Links",
-  description: "Official government and regulatory portals for tax and corporate compliance in India.",
+  description:
+    "Official government and regulatory portals for tax and corporate compliance in India.",
   path: "/useful-links",
 });
 
@@ -23,10 +24,15 @@ export default function UsefulLinksPage() {
               href={l.url}
               rel="noopener noreferrer"
               target="_blank"
-              className="inline-flex items-center gap-2 text-lg font-medium text-navy underline decoration-gold underline-offset-4 hover:decoration-navy"
+              className="inline-flex items-center gap-2 text-lg font-medium text-ink underline decoration-teal underline-offset-4 hover:decoration-ink"
             >
               {l.label}
-              <ExternalLink aria-hidden size={15} strokeWidth={1.5} className="text-gold-deep" />
+              <ExternalLink
+                aria-hidden
+                size={15}
+                strokeWidth={1.5}
+                className="text-teal-deep"
+              />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
             <p className="mt-1.5 text-sm text-slate">{l.description}</p>
