@@ -22,7 +22,7 @@ export default function ServicesPage() {
       intro="The areas in which the firm practises. Open an area to see the scope of work."
     >
       <ServiceAccordion services={services} />
-      <p className="mt-12 max-w-[72ch] text-sm leading-relaxed text-slate">
+      <p className="mt-12 text-sm leading-relaxed text-slate">
         {independenceNote}
       </p>
     </PageLayout>

@@ -31,7 +31,7 @@ export function ServiceAccordion({ services }: { services: Service[] }) {
               <AccordionItem
                 key={s.slug}
                 value={s.slug}
-                className="overflow-hidden rounded-card border border-rule bg-white not-last:border-b data-open:bg-white"
+                className="overflow-hidden rounded-card border border-rule bg-white shadow-card not-last:border-b data-open:bg-white"
               >
                 <AccordionTrigger className="items-center px-5 py-4 text-base font-medium text-ink hover:bg-mist hover:no-underline aria-expanded:bg-mist md:px-6 md:text-lg">
                   <span className="flex flex-wrap items-center gap-3">

@@ -33,7 +33,6 @@ export function mainNav(): NavItem[] {
         ...site.people.map((p) => ({
           href: `/about#${personId(p.name)}`,
           label: `About ${p.name}`,
-          description: p.role,
         })),
       ],
     },

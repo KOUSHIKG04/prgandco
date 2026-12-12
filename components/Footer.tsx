@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { LinkedInIcon } from "./LinkedInIcon";
 import { legalNav, mainNav } from "./site-navigation";
 import { Wordmark } from "./Wordmark";
 
@@ -51,12 +52,14 @@ export function Footer() {
         </div>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="pointer-events-none mt-14 -mb-[0.22em] md:mt-20 text-center font-wordmark text-[18vw] leading-none tracking-[-0.04em] whitespace-nowrap text-transparent select-none bg-linear-to-b from-[#c3ccd1] from-10% via-[#dde3e6] via-55% to-white bg-clip-text"
-      >
-        {site.name}
-      </p>
+      {/* Sized to the content width (container query), so it lines up with the logo and links */}
+      <div aria-hidden="true" className="container-page">
+        <div className="@container">
+          <p className="pointer-events-none mt-14 -mb-[0.22em] text-center font-wordmark text-[19.4cqw] leading-none tracking-[-0.04em] whitespace-nowrap text-transparent select-none bg-linear-to-b from-[#c3ccd1] from-10% via-[#dde3e6] via-55% to-white bg-clip-text md:mt-20">
+            {site.name}
+          </p>
+        </div>
+      </div>
 
       <div className="container-page flex flex-col gap-1 py-4 text-xs text-slate sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:justify-between">
         <p>{site.frn && <>Firm Registration No. {site.frn}</>}</p>
@@ -66,25 +69,23 @@ export function Footer() {
             href="https://kousshiikg.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-1.5 align-bottom font-medium text-charcoal transition-colors hover:text-ink"
           >
-            KOUSHIK G
+            <span className="underline-offset-4 group-hover:underline">
+              KOUSHIK G
+            </span>
+            {/* Designer's mark (Winkfold "curious tilt"); decorative */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/credit/winkfold-curious-tilt.svg"
+              alt=""
+              width={16}
+              height={16}
+              className="size-4 -translate-y-0.5"
+            />
           </a>
         </p>
       </div>
     </footer>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="size-4"
-      fill="currentColor"
-    >
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-    </svg>
   );
 }
