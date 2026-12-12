@@ -54,3 +54,7 @@ next-env.d.ts
 
 # generated from content/ by scripts/build-content.mjs
 /generated/
+
+# Large third-party skill (38 MB), kept local only
+.claude/skills/design-taste-frontend/
+.agents/skills/design-taste-frontend/

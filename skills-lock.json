@@ -14,6 +14,13 @@
       "source": "shadcn-ui/ui",
       "sourceType": "github"
     },
+    "stageshow": {
+      "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+      "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474",
+      "skillPath": "stageshow/SKILL.md",
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
+    },
     "vaastu": {
       "commit": "a169dc0176bd549c990d2254e584cc6d51427471",
       "computedHash": "288050ce80b95d39d0b91800c5b2dfeb6d69ac34a472ebe771219b45aec4b0b3",
