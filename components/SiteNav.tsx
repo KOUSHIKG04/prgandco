@@ -3,21 +3,198 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ChevronDown, ChevronRight, Menu } from "lucide-react";
+import { Button } from "@/components/ui/kgcraft-button";
 import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import type { NavItem } from "./site-navigation";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return href === "/"
+    ? pathname === "/"
+    : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/**
+ * Desktop dropdown for a section with sub-pages (About, Services): the shadcn
+ * dropdown menu, opening on hover as a card.
+ */
+function SectionMenu({
+  item,
+  pathname,
+  triggerClassName,
+}: {
+  item: NavItem & { children: NonNullable<NavItem["children"]> };
+  pathname: string;
+  triggerClassName: string;
+}) {
+  const wide = item.children.length > 3;
+  // Short desktop menus (About): first option across the top, the rest side by side.
+  const split = !wide && item.children.length > 1;
+  return (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger
+        openOnHover
+        delay={60}
+        closeDelay={120}
+        className={`${triggerClassName} group/trigger cursor-pointer gap-1`}
+      >
+        {item.label}
+        <ChevronDown
+          aria-hidden
+          size={14}
+          strokeWidth={1.75}
+          className="transition-transform group-data-popup-open/trigger:rotate-180"
+        />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="center"
+        sideOffset={10}
+        className={`rounded-card p-2 ring-rule ${
+          wide ? "w-[34rem]" : "w-[22rem]"
+        }`}
+      >
+        <div className={`grid gap-1 ${wide || split ? "grid-cols-2" : ""}`}>
+          {item.children.map((child, i) => (
+            <DropdownMenuItem
+              key={`${child.href}-${child.label}`}
+              render={<Link href={child.href} />}
+              className={`${split && i === 0 ? "col-span-2 p-3" : split ? "px-3 py-2" : "p-3"} min-w-0 cursor-pointer flex-col items-stretch gap-1 rounded-card! text-ink hover:bg-muted focus:bg-muted focus:text-ink data-highlighted:bg-muted ${
+                pathname === child.href ? "bg-muted" : ""
+              }`}
+            >
+              <span className="truncate text-ui leading-snug font-medium">
+                {child.label}
+              </span>
+              {child.description && (
+                <span className="truncate text-label leading-snug text-slate">
+                  {child.description}
+                </span>
+              )}
+            </DropdownMenuItem>
+          ))}
+        </div>
+        {item.all && (
+          <>
+            <DropdownMenuSeparator className="-mx-2 my-2 bg-rule" />
+            <DropdownMenuItem
+              render={<Link href={item.all.href} />}
+              className="cursor-pointer justify-between rounded-card! px-3 py-2.5 text-sm font-medium text-teal-deep hover:bg-muted focus:bg-muted focus:text-ink data-highlighted:bg-muted"
+            >
+              {item.all.label}
+              <ChevronRight aria-hidden size={15} strokeWidth={1.75} />
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/**
+ * Mobile menu section with sub-pages: tapping the row opens its options inline
+ * below it, pushing the rest of the menu down. Open by default on its own pages.
+ */
+function MobileSection({
+  item,
+  pathname,
+  active,
+  rowClassName,
+  onNavigate,
+}: {
+  item: NavItem & { children: NonNullable<NavItem["children"]> };
+  pathname: string;
+  active: boolean;
+  rowClassName: string;
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState(active);
+  const id = `mobile-sub-${item.label.toLowerCase()}`;
+  // Long lists (Services) show three options at a time and scroll inside;
+  // the closing "All services" link stays visible below.
+  const scrolls = item.children.length > 3;
+  // Short lists (About): first option across, the rest side by side.
+  const split = !scrolls && item.children.length > 1;
+  const row = (
+    child: { href: string; label: string; description?: string },
+    compact = false,
+  ) => {
+    const current = pathname === child.href;
+    return (
+      <Link
+        href={child.href}
+        aria-current={current ? "page" : undefined}
+        onClick={onNavigate}
+        className={`flex min-h-11 min-w-0 flex-col justify-center gap-0.5 rounded-btn ${compact ? "px-2" : "px-3"} py-2 leading-snug transition-colors hover:bg-muted hover:text-ink ${
+          current ? "bg-muted text-ink" : "text-charcoal"
+        }`}
+      >
+        <span className="truncate text-ui">
+          {compact ? child.label.replace(/^About /, "") : child.label}
+        </span>
+        {child.description && (
+          <span className="truncate text-label text-slate">
+            {child.description}
+          </span>
+        )}
+      </Link>
+    );
+  };
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => setExpanded(!expanded)}
+        className={`${rowClassName} cursor-pointer justify-between`}
+      >
+        {item.label}
+        <ChevronDown
+          aria-hidden
+          size={18}
+          strokeWidth={1.5}
+          className={`text-slate transition-transform ${expanded ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div
+        id={id}
+        hidden={!expanded}
+        className="mt-1 mb-1 ml-3 border-l border-rule pl-2"
+      >
+        <ul
+          className={
+            scrolls
+              ? "flex max-h-[10.875rem] flex-col gap-0.5 overflow-y-auto overscroll-contain pr-1"
+              : split
+                ? "grid grid-cols-2 gap-0.5"
+                : "flex flex-col gap-0.5"
+          }
+        >
+          {item.children.map((child, i) => (
+            <li
+              key={`${child.href}-${child.label}`}
+              className={split && i === 0 ? "col-span-2 min-w-0" : "min-w-0"}
+            >
+              {row(child, split && i > 0)}
+            </li>
+          ))}
+        </ul>
+        {item.all && <div className="mt-0.5">{row(item.all)}</div>}
+      </div>
+    </>
+  );
 }
 
 export function SiteNav({ items }: { items: NavItem[] }) {
@@ -27,91 +204,82 @@ export function SiteNav({ items }: { items: NavItem[] }) {
   return (
     <nav aria-label="Main">
       {/* Desktop */}
-      <NavigationMenu render={<div />} className="hidden md:flex">
-        <NavigationMenuList className="gap-1">
-          {items.map((item) => {
+      <ul className="hidden items-center gap-1 lg:flex">
+        {items
+          .filter((item) => item.href !== "/contact")
+          .map((item) => {
             const active = isActive(pathname, item.href);
-            const tone = active
-              ? "text-navy after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:bg-gold"
-              : "text-slate";
+            const cls = `inline-flex items-center rounded-btn px-3 py-1 text-ui transition-colors outline-none hover:bg-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted data-popup-open:text-ink ${
+              active ? "bg-muted text-ink" : "text-slate"
+            }`;
             return (
-              <NavigationMenuItem key={item.href}>
-                {item.children ? (
-                  <>
-                    <NavigationMenuTrigger className={`relative h-auto px-3 py-2 text-[0.9375rem] font-normal hover:text-navy ${tone}`}>
-                      {item.label}
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <ul className="flex w-52 flex-col gap-0.5 p-2">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            <NavigationMenuLink
-                              active={pathname === child.href}
-                              closeOnClick
-                              render={<Link href={child.href} />}
-                              title={child.label}
-                              className="block truncate font-normal text-navy"
-                            >
-                              {child.label}
-                            </NavigationMenuLink>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="border-t border-rule p-2">
-                        <NavigationMenuLink
-                          active={pathname === item.href}
-                          closeOnClick
-                          render={<Link href={item.href} />}
-                          className="text-navy"
-                        >
-                          All services
-                        </NavigationMenuLink>
-                      </div>
-                    </NavigationMenuContent>
-                  </>
+              <li key={item.href}>
+                {item.children?.length ? (
+                  <SectionMenu
+                    item={{ ...item, children: item.children }}
+                    pathname={pathname}
+                    triggerClassName={cls}
+                  />
                 ) : (
-                  <NavigationMenuLink
-                    active={active}
+                  <Link
+                    href={item.href}
                     aria-current={active ? "page" : undefined}
-                    render={<Link href={item.href} />}
-                    className={`relative px-3 py-2 text-[0.9375rem] font-normal hover:text-navy ${tone}`}
+                    className={cls}
                   >
                     {item.label}
-                  </NavigationMenuLink>
+                  </Link>
                 )}
-              </NavigationMenuItem>
+              </li>
             );
           })}
-        </NavigationMenuList>
-      </NavigationMenu>
+      </ul>
 
       {/* Mobile */}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
-          render={<Button variant="ghost" size="icon" className="-mr-2 size-11 text-navy md:hidden" />}
+          render={
+            <Button
+              variant="outline"
+              className="size-9 px-0 shadow-none inset-shadow-none active:shadow-none lg:hidden"
+            />
+          }
         >
           <Menu aria-hidden size={22} strokeWidth={1.5} />
           <span className="sr-only">Open menu</span>
         </SheetTrigger>
-        <SheetContent side="right" className="w-4/5 max-w-sm md:hidden">
-          <SheetTitle className="px-6 pt-6 pb-2 text-xs font-medium tracking-[0.18em] text-gold-deep uppercase">
+        <SheetContent
+          side="right"
+          className="w-[88%]! max-w-sm overflow-y-auto overscroll-contain pb-6 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
+        >
+          <SheetTitle className="px-6 pt-6 pb-2 text-label font-medium text-teal-deep">
             Menu
           </SheetTitle>
-          <ul className="flex flex-col px-6">
+          <ul className="flex flex-col gap-1 px-3">
             {items.map((item) => {
               const active = isActive(pathname, item.href);
+              const row = `flex min-h-12 w-full items-center rounded-btn px-3 text-base transition-colors outline-none hover:bg-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted ${
+                active ? "bg-muted font-medium text-ink" : "text-charcoal"
+              }`;
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex min-h-12 items-center border-b border-mist text-base ${
-                      active ? "font-medium text-navy" : "text-charcoal"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                  {item.children?.length ? (
+                    <MobileSection
+                      item={{ ...item, children: item.children }}
+                      pathname={pathname}
+                      active={active}
+                      rowClassName={row}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  ) : (
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={row}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               );
             })}
