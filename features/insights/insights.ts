@@ -36,12 +36,23 @@ export const articleSchema = z
     lastReviewedAt: optionalDate,
     /** e.g. "FY 2025-26 / AY 2026-27" where the content is year-specific. */
     applicableYear: optionalText,
+    /** Public path of the cover photo, e.g. /images/insights/…; optional. */
+    coverImage: optionalText,
+    /** Alt text for the cover photo; required when coverImage is set. */
+    coverImageAlt: optionalText,
     references: z
       .array(z.object({ label: z.string(), url: z.url() }))
       .default([]),
     seo: z.object({ title: seoText, description: seoText }).default({}),
   })
   .superRefine((a, ctx) => {
+    if (a.coverImage && !a.coverImageAlt) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["coverImageAlt"],
+        message: "coverImageAlt is required when there is a cover photo",
+      });
+    }
     if (a.status !== "published") return;
     for (const field of ["author", "publishedAt", "lastReviewedAt"] as const) {
       if (!a[field]) {

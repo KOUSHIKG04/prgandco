@@ -82,6 +82,7 @@ Read next, in this order:
 | Contact page and form | `app/(site)/contact/page.tsx`, `features/contact/` |
 | Security headers (CSP) | `next.config.ts` |
 | Article fields (site and editor) | `features/insights/insights.ts` **and** `keystatic.config.ts`; keep the two in step |
+| Article photos (cover: `coverImage` + `coverImageAlt`; photos between paragraphs via the editor's image button) | files in `public/images/insights/`; shown by `app/(site)/insights/[slug]/page.tsx` and `features/insights/ArticleCard.tsx`, styled by `.prose-firm img` in `app/globals.css` |
 
 Public pages are in the `app/(site)/` route group, which adds the header and footer. `app/keystatic/` and `app/api/keystatic/` are the editor and sit outside that group.
 

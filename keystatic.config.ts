@@ -53,6 +53,18 @@ export default config({
           options: categories.map((c) => ({ label: c.label, value: c.slug })),
           defaultValue: "taxation-gst",
         }),
+        coverImage: fields.image({
+          label: "Cover photo",
+          description:
+            "Optional. Shown at the top of the article and in the article list. Wide images work best (about 1600 × 900). No stock photos of people and no client logos (ICAI rules).",
+          directory: "public/images/insights",
+          publicPath: "/images/insights/",
+        }),
+        coverImageAlt: fields.text({
+          label: "Cover photo description",
+          description:
+            "What the photo shows, for people who cannot see it. Required when there is a cover photo.",
+        }),
         status: fields.select({
           label: "Status",
           description:
@@ -115,6 +127,8 @@ export default config({
         ),
         body: fields.markdoc({
           label: "Article",
+          description:
+            "To add a photo between paragraphs, use the image button in the toolbar (or type /image) and fill in its description (alt text).",
           extension: "md",
           options: {
             image: {

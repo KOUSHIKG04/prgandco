@@ -67,6 +67,16 @@ export default async function ArticlePage({
     >
       <div className="grid gap-14 lg:grid-cols-[1fr_16rem]">
         <article>
+          {article.coverImage && (
+            // Plain <img>: the photos are already sized in the editor, and the
+            // Cloudflare build has no image optimiser.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={article.coverImage}
+              alt={article.coverImageAlt ?? ""}
+              className="mb-10 aspect-[16/9] w-full max-w-[68ch] rounded-card bg-mist object-cover text-[1.0625rem]"
+            />
+          )}
           <div
             className="prose-firm"
             dangerouslySetInnerHTML={{ __html: renderMarkdown(article.body) }}

@@ -57,6 +57,8 @@ Workflow: edit the file → `npm run dev` to check → commit and push → Cloud
 
 Insights articles can be written and edited at **`/keystatic`**: a form for the title, summary, category, status, author, dates and references, and a word-processor-style editor for the article. Keystatic saves ordinary Markdown files in `content/insights/`, so nothing else changes.
 
+**Photos.** Each article can have a **cover photo** (shown at the top of the article and as a small picture in the article list) with a required description for screen readers. To put a photo between paragraphs, use the image button in the editor toolbar (or type `/image`) and fill in its description. Photos are saved in `public/images/insights/`. No stock photos of people and no client logos (ICAI rules).
+
 - **On this computer:** `npm run dev`, then open http://localhost:3000/keystatic. Saving writes the file directly; the site preview updates within seconds.
 - **On the live site (GitHub mode):** each save is a commit to GitHub, and Cloudflare rebuilds and publishes in a few minutes. Editors sign in with a GitHub account that has access to the repository.
 - **Review before publishing:** in the editor, create a branch (it is named `content/…`), write there, and open a pull request for a partner to approve. Merging it publishes. Saving on `main` publishes straight away.

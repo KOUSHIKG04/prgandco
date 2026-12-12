@@ -154,6 +154,10 @@
   .prose-firm li::marker {
     color: var(--color-teal-deep);
   }
+  /* Photos placed between paragraphs in the editor. */
+  .prose-firm img {
+    @apply my-8 h-auto w-full rounded-card bg-mist;
+  }
   .prose-firm blockquote {
     @apply border-l border-teal bg-mist px-5 py-4 text-[0.975rem];
   }
