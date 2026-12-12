@@ -7,7 +7,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Insights",
-  description: "Educational articles on audit, taxation, GST, corporate and LLP compliance, and business finance.",
+  description:
+    "Educational articles on audit, taxation, GST, corporate and LLP compliance, and business finance.",
   path: "/insights",
 });
 
@@ -22,7 +23,7 @@ export default function InsightsPage() {
       intro="Educational articles for general information. They are not professional advice; each shows when it was last reviewed."
     >
       <CategoryFilter current={null} />
-      <div className="border-b border-rule">
+      <div className="grid gap-4">
         {articles.map((a) => (
           <ArticleCard key={a.slug} article={a} />
         ))}

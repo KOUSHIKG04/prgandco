@@ -5,12 +5,24 @@ import { categories, type CategorySlug } from "./categories";
 
 export { categories, type CategorySlug };
 
-const categorySlugs = categories.map((c) => c.slug) as [CategorySlug, ...CategorySlug[]];
+const categorySlugs = categories.map((c) => c.slug) as [
+  CategorySlug,
+  ...CategorySlug[],
+];
 
 /** Keystatic saves an emptied text field as "". */
-const optionalText = z.preprocess((v) => (v === "" ? null : v), z.string().nullable().default(null));
-const optionalDate = z.preprocess((v) => (v === "" ? null : v), z.coerce.date().nullable().default(null));
-const seoText = z.preprocess((v) => (v === "" || v === null ? undefined : v), z.string().optional());
+const optionalText = z.preprocess(
+  (v) => (v === "" ? null : v),
+  z.string().nullable().default(null),
+);
+const optionalDate = z.preprocess(
+  (v) => (v === "" ? null : v),
+  z.coerce.date().nullable().default(null),
+);
+const seoText = z.preprocess(
+  (v) => (v === "" || v === null ? undefined : v),
+  z.string().optional(),
+);
 
 export const articleSchema = z
   .object({
@@ -24,16 +36,20 @@ export const articleSchema = z
     lastReviewedAt: optionalDate,
     /** e.g. "FY 2025-26 / AY 2026-27" where the content is year-specific. */
     applicableYear: optionalText,
-    references: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-    seo: z
-      .object({ title: seoText, description: seoText })
-      .default({}),
+    references: z
+      .array(z.object({ label: z.string(), url: z.url() }))
+      .default([]),
+    seo: z.object({ title: seoText, description: seoText }).default({}),
   })
   .superRefine((a, ctx) => {
     if (a.status !== "published") return;
     for (const field of ["author", "publishedAt", "lastReviewedAt"] as const) {
       if (!a[field]) {
-        ctx.addIssue({ code: "custom", path: [field], message: `${field} is required to publish` });
+        ctx.addIssue({
+          code: "custom",
+          path: [field],
+          message: `${field} is required to publish`,
+        });
       }
     }
   });
@@ -48,7 +64,10 @@ function loadArticles() {
 export function getArticles(showDrafts?: boolean) {
   return loadArticles()
     .filter((a) => isVisible(a.status, showDrafts))
-    .sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0));
+    .sort(
+      (a, b) =>
+        (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0),
+    );
 }
 
 export function getArticle(slug: string) {

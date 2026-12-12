@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/kgcraft-button-variants";
 import { activeCategories, type CategorySlug } from "./insights";
 
 /** Category links. Each category has its own static page, so no client JS is needed. */
@@ -19,11 +20,10 @@ export function CategoryFilter({ current }: { current: CategorySlug | null }) {
             <Link
               href={l.href}
               aria-current={l.active ? "page" : undefined}
-              className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm transition-colors ${
-                l.active
-                  ? "border-navy bg-navy text-white"
-                  : "border-rule text-charcoal hover:border-navy hover:text-navy"
-              }`}
+              className={buttonVariants({
+                variant: l.active ? "primary" : "outline",
+                size: "md",
+              })}
             >
               {l.label}
             </Link>

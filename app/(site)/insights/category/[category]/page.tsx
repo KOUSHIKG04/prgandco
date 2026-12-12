@@ -15,7 +15,9 @@ function findCategory(slug: string) {
   return activeCategories().find((c) => c.slug === slug) ?? null;
 }
 
-export async function generateMetadata({ params }: PageProps<"/insights/category/[category]">) {
+export async function generateMetadata({
+  params,
+}: PageProps<"/insights/category/[category]">) {
   const category = findCategory((await params).category);
   if (!category) return {};
   return pageMetadata({
@@ -25,7 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/insights/category
   });
 }
 
-export default async function CategoryPage({ params }: PageProps<"/insights/category/[category]">) {
+export default async function CategoryPage({
+  params,
+}: PageProps<"/insights/category/[category]">) {
   const category = findCategory((await params).category);
   if (!category) notFound();
 
@@ -34,10 +38,13 @@ export default async function CategoryPage({ params }: PageProps<"/insights/cate
   return (
     <PageLayout
       title={category.label}
-      crumbs={[{ label: "Insights", href: "/insights" }, { label: category.label }]}
+      crumbs={[
+        { label: "Insights", href: "/insights" },
+        { label: category.label },
+      ]}
     >
       <CategoryFilter current={category.slug} />
-      <div className="border-b border-rule">
+      <div className="grid gap-4">
         {articles.map((a) => (
           <ArticleCard key={a.slug} article={a} />
         ))}
