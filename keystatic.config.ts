@@ -65,6 +65,11 @@ export default config({
           description:
             "What the photo shows, for people who cannot see it. Required when there is a cover photo.",
         }),
+        linkedinPost: fields.text({
+          label: "LinkedIn summary post",
+          description:
+            "Optional. Link to the firm's LinkedIn post that summarises this article, e.g. https://www.linkedin.com/posts/… Shown at the end of the article.",
+        }),
         status: fields.select({
           label: "Status",
           description:

@@ -14,7 +14,7 @@ export function ArticleCard({
   const Heading = `h${headingLevel}` as const;
   return (
     <article
-      className={`group relative grid gap-3 rounded-card bg-mist px-5 py-4 transition-colors hover:bg-teal-soft md:gap-8 md:px-6 md:py-5 ${
+      className={`group relative grid gap-3 rounded-card bg-mist px-5 py-4 shadow-card transition-colors hover:bg-teal-soft md:gap-8 md:px-6 md:py-5 ${
         article.coverImage
           ? "md:grid-cols-[11rem_1fr_10rem]"
           : "md:grid-cols-[11rem_1fr]"

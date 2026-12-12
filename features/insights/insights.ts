@@ -40,12 +40,26 @@ export const articleSchema = z
     coverImage: optionalText,
     /** Alt text for the cover photo; required when coverImage is set. */
     coverImageAlt: optionalText,
+    /** Link to a LinkedIn post that summarises the article; optional. */
+    linkedinPost: optionalText,
     references: z
       .array(z.object({ label: z.string(), url: z.url() }))
       .default([]),
     seo: z.object({ title: seoText, description: seoText }).default({}),
   })
   .superRefine((a, ctx) => {
+    if (
+      a.linkedinPost &&
+      !/^https:\/\/(www\.)?linkedin\.com\/|^https:\/\/lnkd\.in\//.test(
+        a.linkedinPost,
+      )
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["linkedinPost"],
+        message: "linkedinPost must be an https://www.linkedin.com/ link",
+      });
+    }
     if (a.coverImage && !a.coverImageAlt) {
       ctx.addIssue({
         code: "custom",

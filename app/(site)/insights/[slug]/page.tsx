@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LinkedInIcon } from "@/components/LinkedInIcon";
 import { PageLayout } from "@/components/PageLayout";
+import { buttonVariants } from "@/components/ui/kgcraft-button-variants";
 import {
   categoryLabel,
   getArticle,
   getArticles,
 } from "@/features/insights/insights";
-import { renderMarkdown } from "@/lib/content";
+import { openLinksInNewTab, renderMarkdown } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
@@ -40,16 +42,20 @@ export default async function ArticlePage({
     article.publishedAt && {
       label: "Published",
       value: formatDate(article.publishedAt),
+      half: true,
     },
     article.lastReviewedAt && {
       label: "Last reviewed",
       value: formatDate(article.lastReviewedAt),
+      half: true,
     },
     article.applicableYear && {
       label: "Applicable to",
       value: article.applicableYear,
     },
-  ].filter((m): m is { label: string; value: string } => Boolean(m));
+  ].filter((m): m is { label: string; value: string; half?: boolean } =>
+    Boolean(m),
+  );
 
   return (
     <PageLayout
@@ -65,7 +71,9 @@ export default async function ArticlePage({
       ]}
       draft={article.status === "draft"}
     >
-      <div className="grid gap-14 lg:grid-cols-[1fr_16rem]">
+      <div
+        className={`grid gap-14 ${meta.length > 0 ? "lg:grid-cols-[1fr_16rem]" : ""}`}
+      >
         <article>
           {article.coverImage && (
             // Plain <img>: the photos are already sized in the editor, and the
@@ -74,18 +82,21 @@ export default async function ArticlePage({
             <img
               src={article.coverImage}
               alt={article.coverImageAlt ?? ""}
-              className="mb-10 aspect-[16/9] w-full max-w-[68ch] rounded-card bg-mist object-cover text-[1.0625rem]"
+              className="mb-10 aspect-[16/9] w-full rounded-card bg-mist object-cover"
             />
           )}
           <div
-            className="prose-firm"
-            dangerouslySetInnerHTML={{ __html: renderMarkdown(article.body) }}
+            lang="en"
+            className="prose-firm max-w-none text-justify hyphens-auto"
+            dangerouslySetInnerHTML={{
+              __html: openLinksInNewTab(renderMarkdown(article.body)),
+            }}
           />
 
           {article.references.length > 0 && (
             <section
               aria-labelledby="references"
-              className="mt-14 max-w-[68ch] border-t border-rule pt-8"
+              className="mt-14 border-t border-rule pt-8"
             >
               <h2 id="references" className="text-xl">
                 Official references
@@ -108,7 +119,22 @@ export default async function ArticlePage({
             </section>
           )}
 
-          <p className="mt-14 max-w-[68ch] border-t border-rule pt-6 text-sm leading-relaxed text-slate">
+          {article.linkedinPost && (
+            <div className="mt-10 flex justify-end">
+              <a
+                href={article.linkedinPost}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                <LinkedInIcon className="mr-2 size-4" />
+                Short summary on LinkedIn
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          )}
+
+          <p className="mt-14 border-t border-rule pt-6 text-sm leading-relaxed text-slate">
             This article is for general information and education only and is
             not professional advice. The law may have changed since the date of
             last review.{" "}
@@ -121,10 +147,10 @@ export default async function ArticlePage({
         {meta.length > 0 && (
           <dl
             aria-label="Article details"
-            className="self-start border-t border-teal pt-6 text-sm"
+            className="grid grid-cols-2 gap-x-4 gap-y-4 self-start text-sm"
           >
             {meta.map((m) => (
-              <div key={m.label} className="mb-4">
+              <div key={m.label} className={m.half ? "" : "col-span-2"}>
                 <dt className="text-slate">{m.label}</dt>
                 <dd className="mt-0.5 text-charcoal">{m.value}</dd>
               </div>

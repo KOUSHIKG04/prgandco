@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isVisible, loadCollection, renderMarkdown, type RawEntry } from "@/lib/content";
+import {
+  isVisible,
+  loadCollection,
+  openLinksInNewTab,
+  renderMarkdown,
+  type RawEntry,
+} from "@/lib/content";
 import { articleSchema, getArticles } from "@/features/insights/insights";
 import { getServices } from "@/features/services/services";
 
@@ -104,5 +110,30 @@ describe("renderMarkdown", () => {
     expect(html).toContain("<h2>Heading</h2>");
     expect(html).toContain("<li>item</li>");
     expect(html).not.toContain("<script>");
+  });
+});
+
+describe("article links and LinkedIn post", () => {
+  it("opens web links in a new tab and leaves in-page links alone", () => {
+    const html = openLinksInNewTab(
+      renderMarkdown("[ICAI](https://www.icai.org/) and [notes](#notes)"),
+    );
+    expect(html).toContain(
+      '<a href="https://www.icai.org/" target="_blank" rel="noopener noreferrer">ICAI<span class="sr-only"> (opens in a new tab)</span></a>',
+    );
+    expect(html).toContain('<a href="#notes">notes</a>');
+  });
+
+  it("accepts a LinkedIn link and rejects other sites", () => {
+    const ok = articleSchema.safeParse({
+      ...draftArticle,
+      linkedinPost: "https://www.linkedin.com/posts/firm_post-123",
+    });
+    const bad = articleSchema.safeParse({
+      ...draftArticle,
+      linkedinPost: "https://example.com/post",
+    });
+    expect(ok.success).toBe(true);
+    expect(bad.success).toBe(false);
   });
 });
