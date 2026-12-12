@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Agent skills are third-party tooling, not site code.
     ".claude/**",
+    ".agents/**",
     ".open-next/**",
     ".wrangler/**",
     "generated/**",
