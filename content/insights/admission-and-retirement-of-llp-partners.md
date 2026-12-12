@@ -2,6 +2,8 @@
 title: Admission and Retirement of LLP Partners
 summary: The steps and filings involved when partners join or leave an LLP.
 category: corporate-llp
+linkedinPost: >-
+  https://www.linkedin.com/posts/pratheek-r-g_fema-softwareexports-saasindia-share-7537064401510604802-RFZc/
 status: published
 author: Pratheek R G
 publishedAt: 2026-12-10
