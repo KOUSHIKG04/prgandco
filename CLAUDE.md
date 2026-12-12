@@ -6,7 +6,7 @@ Read this first. It is the handover for any Claude (or other AI) session that wo
 
 ## What this is
 
-The website of **PRG & Co., Chartered Accountants** (Bengaluru, India). Partner: Pratheek RG. A static, conservative site for an ICAI member firm: Home, About, Services (6), Insights (articles), Useful links, Careers, Contact, Privacy, Disclaimer.
+The website of **PRG & Co., Chartered Accountants** (Bengaluru, India). Founder & Partner: Pratheek RG; Co-Owner: Rudresh S. A static, conservative site for an ICAI member firm: Home, About, Services (7 practice areas), Insights (articles), Useful links, Careers, Contact, Privacy, Disclaimer.
 
 Read next, in this order:
 1. [README.md](README.md): commands, folder structure, content editing, Keystatic, environment variables, deployment.
@@ -41,7 +41,8 @@ Read next, in this order:
 - Short, direct answers. Show what changed and how it was checked.
 - Do not run the full build or the browser test suite after every small change. Run `npm run check`, `npm run preview` and `npm run test:e2e` **before hosting or deploying**. For small changes, a type check and unit tests are enough.
 - Keep the existing design and colours unless asked. Make the smallest change that does the job.
-- The shadcn **accordion** is installed (`components/ui/accordion.tsx`) but not used yet. The owner will say where it goes.
+- The shadcn **accordion** (`components/ui/accordion.tsx`) is used on the Services page (`features/services/ServiceAccordion.tsx`), at the owner's request on 11 Dec 2026; two columns side by side on desktop (12 Dec 2026).
+- The shadcn **dropdown menu** (`components/ui/dropdown-menu.tsx`, installed 11 Dec 2026) drives the About and Services menus in the header on desktop (opens on hover). In the mobile menu the same sections open inline below their row (`MobileSection` in `SiteNav.tsx`). `components/ui/navigation-menu.tsx` is no longer used.
 
 ## Stack
 
@@ -54,9 +55,13 @@ Read next, in this order:
 
 ## Design system
 
-- Colours (in `app/globals.css` under `@theme`): navy `#10243d`, navy-soft `#2a3d55`, charcoal `#263238` (text), slate `#4a5866`, mist `#f2f4f7`, rule `#d9dee5`, gold `#b49a65` (accents only, never small text on white), gold-deep `#7a6337`, gold-soft `#f3eee3`. The shadcn tokens (`--primary`, `--border` and others) map to these colours. There is no dark mode.
-- Square corners everywhere (`--radius: 0`).
-- Font: **Inter** for all text. **Libre Baskerville** only for the "PRG & Co." wordmark.
+- Colours: the **Charcoal & Teal** theme, chosen by the owner on 11 Dec 2026 (in `app/globals.css` under `@theme`): ink `#1b2328` (hero, dark panels, headings), ink-soft `#2e3a40`, charcoal `#2b3338` (body text), slate `#4b575e` (secondary text), mist `#f4f6f7`, rule `#dde3e6`, teal `#3fa9a3` (rules, marks, and text on ink only, never text on white), teal-deep `#0b6463` (teal text on white, 7:1), teal-soft `#e6f2f1` (pale surfaces). Use them as Tailwind classes such as `bg-ink`, `text-teal-deep`. Do not name a colour `accent`: that name belongs to a shadcn token. The shadcn tokens (`--primary`, `--border` and others) map to these colours. There is no dark mode.
+- Square corners everywhere (`--radius: 0`), **except buttons**: every button and button-like control (filters, icon links) uses `rounded-btn` (6px, `--radius-btn` in `app/globals.css`), at the owner's request on 11 Dec 2026. Cards use `rounded-card` (also 6px, `--radius-card`). Do not use `rounded-md` for either: it scales from `--radius` and is 0.
+- **Buttons are always the KG Craft button** (`components/ui/kgcraft-button.tsx`, or `buttonVariants` from `kgcraft-button-variants.tsx` on links), never the shadcn `components/ui/button.tsx` or hand-styled links (owner's request, 11 Dec 2026). On dark backgrounds use the `outline` variant with `bg-white/10 text-white ring-white/20`.
+- Type: use the named scale in `app/globals.css` (`text-label` 13px, `text-ui` 15px, Tailwind `base`/`lg`/`xl`, `text-lead`, `text-h3`, `text-h2`, `text-h1`, `text-display`, `text-figure`), not one-off sizes like `text-[0.9rem]`. Labels are sentence case, never uppercase with wide tracking (unslop pass, 12 Dec 2026); the logo is the only exception.
+- Icons: use chevrons (`ChevronRight`, `ChevronDown`), never arrow icons (owner's request, 11 Dec 2026).
+- Scrollbar: a thin light-grey line with no arrow buttons (end of `app/globals.css`).
+- Font: **Manrope** for all text (owner's choice, 11 Dec 2026). The "PRG & Co." wordmark (logo) stays in **Libre Baskerville**, regular weight: the owner wants the logo in its original font. Both are loaded with `next/font` in `app/layout.tsx`.
 - Accessibility target is WCAG 2.2 AA. Check widths 360, 390, 768, 1024 and 1440 px for overflow. Inputs have visible 3:1 borders, and every control needs an accessible name.
 
 ## Where things live
@@ -67,9 +72,13 @@ Read next, in this order:
 | Service pages | `content/services/*.md` |
 | Articles | `content/insights/*.md` (or `/keystatic`) |
 | About, Privacy, Disclaimer text | `content/pages/*.md` |
-| Home page | `app/(site)/page.tsx`, `features/home/` |
-| Header, navigation, Services dropdown | `components/SiteNav.tsx`, `components/site-navigation.ts` |
-| Footer | `components/Footer.tsx` |
+| Home page | `app/(site)/page.tsx`, `features/home/` (scroll-revealed hero: `features/home/ScrollHero.tsx`; bento grid: `features/home/FirmBento.tsx`, with the CA India mark from `components/CaIndiaMark.tsx` large and dimmed on the right of the main tile; engagement steps: `features/home/EngagementSteps.tsx`, four equal cards; services row: `features/home/ServiceScroller.tsx`, pinned to page scroll on desktop) |
+| Dithered hand illustration (not used on the site at present; was the home hero image) | `public/hero-hand.png`, made by `scripts/render-hero-hand.py` (numpy + Pillow) |
+| Header, navigation, About and Services dropdowns (items and the "All services" link are in `site-navigation.ts`) | `components/SiteNav.tsx`, `components/site-navigation.ts` |
+| Footer (simple: logo left and one row of links right, giant "PRG & Co." with a grey-to-white gradient fill, cut off at the bottom edge; bottom row over the wordmark's faded foot: FRN on the left, copyright and "Designed by KOUSHIK G" (links to kousshiikg.vercel.app) on the right, over the wordmark's faded foot) | `components/Footer.tsx` |
+| Contact band above the footer (home page only) | `components/ContactBand.tsx`, placed at the end of `app/(site)/page.tsx` |
+| Header (full-width white band at the top; a floating bar once scrolled, via `data-scrolled` set in `HeaderFrame`; on the home page the header is fixed over the scroll hero, hidden until the first scroll, and floats only once the hero (`data-scroll-hero`) has passed. Logo left, links centred, Contact right; full links from 1024px, menu button below) | `components/Header.tsx`, `components/HeaderFrame.tsx`, `components/SiteNav.tsx` |
+| Logo lockup ("PRG & Co." + "Chartered Accountants" spread to the same width; `sm` in the header, `md` in the footer) | `components/Wordmark.tsx` |
 | Contact page and form | `app/(site)/contact/page.tsx`, `features/contact/` |
 | Security headers (CSP) | `next.config.ts` |
 | Article fields (site and editor) | `features/insights/insights.ts` **and** `keystatic.config.ts`; keep the two in step |
@@ -87,7 +96,10 @@ Public pages are in the `app/(site)/` route group, which adds the header and foo
 - Keystatic's request for Google Fonts is blocked on purpose (no third-party requests). The editor falls back to a system font.
 - **The Keystatic GitHub App secrets are in `.env`** (written by Keystatic's setup screen). `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` is in `.env.local`. Without GitHub mode, a production build switches the editor off (404) on purpose, because local mode has no login.
 - **Base UI checkbox:** the `id` moves to a hidden input, so label it with `aria-labelledby`.
-- **NavigationMenu** renders its own `<nav>`. Inside the header's `<nav>`, use `render={<div />}`.
+- **NavigationMenu** renders its own `<nav>`. Inside the header's `<nav>`, use `render={<div />}` (it is no longer used in the header).
+- **Base UI menu on hover:** `DropdownMenuTrigger` takes `openOnHover`, `delay` and `closeDelay`. Menu items that navigate use `render={<Link … />}`. A menu opened on hover does not always move focus into it, so style item highlight with `hover:` and `data-highlighted:`, not `focus:` alone.
+- **Agent skills (`.claude/skills`, `.agents/skills`) are third-party code.** They are excluded in `eslint.config.mjs` and `tsconfig.json`; keep it that way, or `npm run lint` and the build fail on code that is not the site's.
+- **The dev server's Tailwind CSS can go stale** after many quick edits: new classes appear in the HTML but not in the CSS. If a class has no effect, restart `npm run dev` before debugging the code.
 
 ## Before you finish a change
 

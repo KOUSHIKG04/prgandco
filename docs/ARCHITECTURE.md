@@ -25,7 +25,7 @@ Contact form ─▶ features/contact/actions.ts (server) ─▶ validate, spam c
 4. **Cloudflare Workers via OpenNext, static-assets cache.** No revalidation is needed, so no R2/KV is required. The free plan allows commercial use.
 5. **Draft visibility is a build flag.** `SHOW_DRAFTS=true` for private review; it forces `noindex`. Production shows only `status: published`.
 6. **Contact delivery is honest.** Disabled by default; with no provider configured it reports failure, never success.
-7. **Typography.** Inter for all text; Libre Baskerville only for the "PRG & Co." wordmark.
+7. **Typography and colour.** Manrope for all text; the "PRG & Co." wordmark stays in Libre Baskerville. Charcoal & Teal palette (ink `#1b2328`, teal `#3fa9a3` / `#0b6463`), replacing the earlier navy and gold on 11 Dec 2026. Fonts are self-hosted through `next/font`, so no request goes to Google.
 
 ## Known limits
 - In-memory rate limit is per Worker instance (add a WAF rule before enabling the form).

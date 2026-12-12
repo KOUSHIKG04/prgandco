@@ -28,12 +28,13 @@ keystatic.config.ts  What the editor can edit (Insights articles) and where it s
 components/          Site-wide UI: Header, Footer, PageLayout, Breadcrumb, navigation
 features/
   insights/          Article schema, loader, ArticleCard, CategoryFilter
-  services/          Service schema, loader, ServiceDirectory, independence note
+  services/          Service schema, loader, ServiceAccordion, independence note
   pages/             About / Privacy / Disclaimer loader and TextPage
   contact/           Enquiry form, server action, validation, spam checks, rate limit, email delivery
 config/site.ts       Firm details (FRN, address, people, vacancies…). null = hidden
 content/             Markdown content (edit here)
 scripts/             build-content.mjs: compiles content/ to generated/content.json
+                     render-hero-hand.py: renders public/hero-hand.png (home hero illustration)
 lib/                 env flags, content helpers, SEO, formatting
 tests/unit, tests/e2e
 docs/                Architecture and handover notes
