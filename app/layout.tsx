@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Libre_Baskerville } from "next/font/google";
+import { Libre_Baskerville, Manrope } from "next/font/google";
 import { site } from "@/config/site";
 import { env } from "@/lib/env";
 import "./globals.css";
 
 // next/font downloads these at build time and serves them from this site,
 // so visitors' browsers never contact Google.
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
 const baskerville = Libre_Baskerville({
   variable: "--font-baskerville",
   subsets: ["latin"],
-  weight: "400", // wordmark only
+  weight: "400", // "PRG & Co." wordmark only
   display: "swap",
 });
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${inter.variable} ${baskerville.variable}`}
+      className={`${manrope.variable} ${baskerville.variable}`}
     >
       {/* Site chrome lives in app/(site)/layout.tsx, so /keystatic renders without it. */}
       <body suppressHydrationWarning>{children}</body>

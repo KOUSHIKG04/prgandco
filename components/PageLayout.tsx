@@ -17,10 +17,14 @@ export function PageLayout({ title, intro, crumbs, draft, children }: Props) {
       <div className="border-b border-rule bg-mist">
         <div className="container-page pb-12 pt-8 md:pb-16 md:pt-10">
           <Breadcrumb crumbs={crumbs} />
-          <div className="mt-8 max-w-3xl md:mt-12">
+          <div className="mt-4 max-w-3xl md:mt-5">
             {draft && <DraftBadge className="mb-4" />}
-            <h1 className="text-[2rem] leading-[1.15] sm:text-[2.5rem] md:text-[2.875rem]">{title}</h1>
-            {intro && <div className="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate">{intro}</div>}
+            <h1 className="text-h2 leading-[1.15] md:text-h1">{title}</h1>
+            {intro && (
+              <div className="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate">
+                {intro}
+              </div>
+            )}
           </div>
         </div>
       </div>

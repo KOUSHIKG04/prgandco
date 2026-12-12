@@ -10,7 +10,7 @@ import { cva } from "class-variance-authority";
 //   2. Inner shadow #FFF 24%, blur 6, spread 2
 //   3. Drop shadow  fill colour 100%, spread 1   (ring-1 in the variant colour)
 const glossy =
-  "relative isolate overflow-hidden rounded-xl text-shadow-none " +
+  "relative isolate overflow-hidden rounded-btn text-shadow-none " +
   "shadow-[0_3px_6px_rgba(0,0,0,0.2)] active:shadow-[0_1px_3px_rgba(0,0,0,0.2)] inset-shadow-[0_0_6px_2px_rgba(255,255,255,0.24)] ring-1 " +
   "transition-[background-color,box-shadow,scale] duration-150 " +
   "before:pointer-events-none before:absolute before:inset-0 before:z-10 before:rounded-[inherit] before:p-px before:content-[''] " +

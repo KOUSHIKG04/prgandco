@@ -23,16 +23,21 @@ export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
             <Fragment key={`${c.label}-${i}`}>
               <BreadcrumbItem>
                 {last ? (
-                  <BreadcrumbPage className="text-charcoal">{c.label}</BreadcrumbPage>
+                  <BreadcrumbPage className="text-charcoal">
+                    {c.label}
+                  </BreadcrumbPage>
                 ) : c.href ? (
-                  <BreadcrumbLink render={<Link href={c.href} />} className="hover:text-navy hover:underline">
+                  <BreadcrumbLink
+                    render={<Link href={c.href} />}
+                    className="hover:text-ink hover:underline"
+                  >
                     {c.label}
                   </BreadcrumbLink>
                 ) : (
                   <span>{c.label}</span>
                 )}
               </BreadcrumbItem>
-              {!last && <BreadcrumbSeparator className="text-gold" />}
+              {!last && <BreadcrumbSeparator className="text-teal" />}
             </Fragment>
           );
         })}

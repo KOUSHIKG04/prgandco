@@ -5,19 +5,34 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-navy: #10243d;
-  --color-navy-soft: #2a3d55;
-  --color-charcoal: #263238;
-  --color-slate: #4a5866; /* secondary text: 7.0:1 on white */
-  --color-mist: #f2f4f7;
-  --color-rule: #d9dee5;
-  --color-gold: #b49a65; /* decorative only: rules, marks */
-  --color-gold-deep: #7a6337; /* gold for text: 5.6:1 on white */
-  --color-gold-soft: #f3eee3; /* pale gold surface for tags and accent tiles */
+  /* Type scale (unslop pass, 12 Dec 2026): use these, not one-off sizes.
+     Tailwind's base (1rem), lg (1.125rem) and xl (1.25rem) fill the middle. */
+  --text-label: 0.8125rem; /* labels, meta, card text */
+  --text-ui: 0.9375rem; /* navigation and menu items */
+  --text-lead: 1.375rem; /* lead sentences, card headings */
+  --text-h3: 1.75rem;
+  --text-h2: 2.25rem;
+  --text-h1: 2.875rem;
+  --text-display: 4.25rem; /* home hero */
+  --text-figure: 4.5rem; /* single large figure */
+  --color-ink: #1b2328; /* charcoal-ink: hero, dark panels, headings */
+  --color-ink-soft: #2e3a40;
+  --color-charcoal: #2b3338; /* body text: 12.9:1 on white */
+  --color-slate: #4b575e; /* secondary text: 7.4:1 on white */
+  --color-mist: #f4f6f7;
+  --color-rule: #dde3e6;
+  --color-teal: #3fa9a3; /* rules, marks, and text on ink (5.6:1); not for text on white */
+  --color-teal-deep: #0b6463; /* teal for text on white: 7.0:1 */
+  --color-teal-soft: #e6f2f1; /* pale teal surface for tags and accent tiles */
 
-  /* Libre Baskerville is reserved for the firm wordmark (logo) only. */
+  /* Buttons have a medium (6px) radius; everything else stays square (--radius: 0). */
+  --radius-btn: 0.375rem;
+  /* Cards share the same medium radius. */
+  --radius-card: 0.375rem;
+
+  /* Manrope for all text; Libre Baskerville only for the "PRG & Co." wordmark (logo). */
   --font-wordmark: var(--font-baskerville), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
 @layer base {
@@ -35,18 +50,18 @@
   h1,
   h2,
   h3 {
-    @apply font-sans font-semibold text-navy;
+    @apply font-sans font-semibold text-ink;
     text-wrap: balance;
     letter-spacing: -0.022em;
   }
 
   ::selection {
-    background: var(--color-navy);
+    background: var(--color-ink);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-navy);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -68,7 +83,8 @@
   * {
     @apply border-border outline-ring/50;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 }
@@ -92,9 +108,9 @@
 }
 
 @layer components {
-  /* Small uppercase label, used for tags and eyebrows. */
+  /* Small label, used for tags and eyebrows (sentence case). */
   .eyebrow {
-    @apply text-[0.6875rem] font-medium uppercase tracking-[0.16em];
+    @apply text-label font-medium tracking-normal;
   }
 
   .container-page {
@@ -103,7 +119,7 @@
 
   /* Underlined text link with a quiet hover. */
   .link {
-    @apply text-navy underline decoration-gold decoration-1 underline-offset-4 transition-colors hover:decoration-navy;
+    @apply text-ink underline decoration-teal decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
   }
 
   /* Article and page body copy rendered from Markdown. */
@@ -120,7 +136,7 @@
     @apply mt-[1.8em] text-xl leading-snug;
   }
   .prose-firm a {
-    @apply text-navy underline decoration-gold underline-offset-4 hover:decoration-navy;
+    @apply text-ink underline decoration-teal underline-offset-4 hover:decoration-ink;
   }
   .prose-firm ul,
   .prose-firm ol {
@@ -136,13 +152,13 @@
     margin-top: 0.4em;
   }
   .prose-firm li::marker {
-    color: var(--color-gold-deep);
+    color: var(--color-teal-deep);
   }
   .prose-firm blockquote {
-    @apply border-l border-gold bg-mist px-5 py-4 text-[0.975rem];
+    @apply border-l border-teal bg-mist px-5 py-4 text-[0.975rem];
   }
   .prose-firm strong {
-    @apply font-semibold text-navy;
+    @apply font-semibold text-ink;
   }
   .prose-firm table {
     @apply w-full border-collapse text-sm;
@@ -155,7 +171,7 @@
 
 /* shadcn/ui semantic tokens, mapped to the brand palette above. */
 @theme inline {
-  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-manrope), system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -212,37 +228,37 @@
 /* Light only: the site has no dark mode. */
 :root {
   --background: #ffffff;
-  --foreground: #263238; /* charcoal */
+  --foreground: #2b3338; /* charcoal */
   --card: #ffffff;
-  --card-foreground: #263238;
+  --card-foreground: #2b3338;
   --popover: #ffffff;
-  --popover-foreground: #263238;
-  --primary: #10243d; /* navy */
+  --popover-foreground: #2b3338;
+  --primary: #1b2328; /* ink */
   --primary-foreground: #ffffff;
-  --secondary: #f2f4f7; /* mist */
-  --secondary-foreground: #10243d;
-  --muted: #f2f4f7;
-  --muted-foreground: #4a5866; /* slate */
-  --accent: #f2f4f7;
-  --accent-foreground: #10243d;
+  --secondary: #f4f6f7; /* mist */
+  --secondary-foreground: #1b2328;
+  --muted: #f4f6f7;
+  --muted-foreground: #4b575e; /* slate */
+  --accent: #f4f6f7;
+  --accent-foreground: #1b2328;
   --destructive: #9b2c2c;
-  --border: #d9dee5; /* rule */
-  --input: #8a95a3; /* 3:1 on white, for form control borders */
-  --ring: #10243d;
-  --chart-1: #10243d;
-  --chart-2: #2a3d55;
-  --chart-3: #4a5866;
-  --chart-4: #b49a65;
-  --chart-5: #7a6337;
+  --border: #dde3e6; /* rule */
+  --input: #8a979c; /* 3:1 on white, for form control borders */
+  --ring: #1b2328;
+  --chart-1: #1b2328;
+  --chart-2: #2e3a40;
+  --chart-3: #4b575e;
+  --chart-4: #3fa9a3;
+  --chart-5: #0b6463;
   --radius: 0rem; /* square corners, as in the existing design */
-  --sidebar: #f2f4f7;
-  --sidebar-foreground: #263238;
-  --sidebar-primary: #10243d;
+  --sidebar: #f4f6f7;
+  --sidebar-foreground: #2b3338;
+  --sidebar-primary: #1b2328;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #10243d;
-  --sidebar-border: #d9dee5;
-  --sidebar-ring: #10243d;
+  --sidebar-accent-foreground: #1b2328;
+  --sidebar-border: #dde3e6;
+  --sidebar-ring: #1b2328;
   /* kgcraft button: same brand tokens as shadcn. */
   --kgcraft-background: var(--background);
   --kgcraft-foreground: var(--foreground);
@@ -257,4 +273,30 @@
   --kgcraft-input: var(--input);
   --kgcraft-ring: var(--ring);
   --kgcraft-destructive: var(--destructive);
+}
+
+/* Scrollbar: a thin light-grey line, no arrow buttons (owner's request, 11 Dec 2026). */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c3ccd1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a9b4ba;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+/* Browsers without the ::-webkit-scrollbar styles (Firefox). */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #c3ccd1 transparent;
+  }
 }
