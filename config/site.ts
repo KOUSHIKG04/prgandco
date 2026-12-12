@@ -38,6 +38,15 @@ export type UsefulLink = {
   short: string;
   url: string;
   description: string;
+  /**
+   * The portal's official logo, from its own website (public/images/portals).
+   * `crop` shows only part of the file: [x, y, size] of a square, in the
+   * file's pixels, plus its full width. Needs the firm's approval before launch.
+   */
+  logo?: {
+    src: string;
+    crop?: { x: number; y: number; size: number; width: number };
+  };
 };
 
 export const site = {
@@ -47,15 +56,18 @@ export const site = {
   /** Firm tagline, approved by the owner on 11 Dec 2026. */
   tagline: { text: "Precision. Integrity. Perspective.", approved: true },
 
-  heroCopy:
-    "A Chartered Accountancy practice providing professional services in accordance with applicable statutory and ethical requirements.",
+  // Previous hero line, kept for later (owner, 12 Dec 2026):
+  // "A Chartered Accountancy practice providing professional services in accordance with applicable statutory and ethical requirements."
+  // Hidden for now (owner, 12 Dec 2026); a new line will be added later:
+  // "A Chartered Accountancy practice in Bengaluru. PRG & Co. is a firm of Chartered Accountants in practice."
+  heroCopy: null as string | null,
 
   /**
-   * Draft copy for the home page "How an engagement begins" section.
+   * Copy for the home page "How an engagement begins" section, approved by the owner on 12 Dec 2026.
    * Shown only once `approved` is true, or in draft preview.
    */
   engagementSteps: {
-    approved: false,
+    approved: true,
     items: [
       {
         title: "Initial enquiry",
@@ -63,7 +75,7 @@ export const site = {
       },
       {
         title: "Acceptance checks",
-        text: "Independence and other professional requirements are reviewed before an engagement is accepted.",
+        text: "Independence and professional requirements are reviewed before an engagement is accepted.",
       },
       {
         title: "Engagement letter",
@@ -128,6 +140,10 @@ export const site = {
       label: "The Institute of Chartered Accountants of India",
       short: "ICAI",
       url: "https://www.icai.org/",
+      logo: {
+        src: "/images/portals/icai.png",
+        crop: { x: 35, y: 3, size: 92, width: 165 },
+      },
       description:
         "Statutory body regulating the profession of Chartered Accountancy in India.",
     },
@@ -135,6 +151,7 @@ export const site = {
       label: "Income Tax Department — e-Filing portal",
       short: "Income Tax",
       url: "https://www.incometax.gov.in/",
+      logo: { src: "/images/portals/income-tax.svg" },
       description:
         "Official portal for income tax returns, forms and services.",
     },
@@ -142,6 +159,7 @@ export const site = {
       label: "Goods and Services Tax portal",
       short: "GST",
       url: "https://www.gst.gov.in/",
+      logo: { src: "/images/portals/gst-emblem.svg" },
       description:
         "Official portal for GST registration, returns and payments.",
     },
@@ -155,6 +173,10 @@ export const site = {
       label: "Central Board of Indirect Taxes and Customs",
       short: "CBIC",
       url: "https://www.cbic.gov.in/",
+      logo: {
+        src: "/images/portals/cbic.webp",
+        crop: { x: 141, y: 1, size: 168, width: 1366 },
+      },
       description:
         "Official source for GST and customs notifications and circulars.",
     },

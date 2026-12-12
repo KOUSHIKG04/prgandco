@@ -23,7 +23,11 @@ export default function AboutPage() {
     { label: "Registered name", value: site.registeredName },
     { label: "Firm Registration No. (ICAI)", value: site.frn },
     { label: "Established", value: site.establishedYear?.toString() ?? null },
-    { label: "Office", value: site.contact.address },
+    {
+      label: "Office",
+      // First two address lines joined: "#75/B, 31st Cross, Rajajinagar 2nd Block,"
+      value: site.contact.address?.replace("\n", " ") ?? null,
+    },
   ].filter((f): f is { label: string; value: string } => Boolean(f.value));
 
   return (
@@ -34,15 +38,13 @@ export default function AboutPage() {
     >
       <div className="grid gap-14 lg:grid-cols-[1fr_20rem]">
         <div
-          className="prose-firm"
+          lang="en"
+          className="prose-firm max-w-none text-justify hyphens-auto [&>:first-child]:mt-0"
           dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body) }}
         />
 
         {facts.length > 0 && (
-          <aside
-            aria-labelledby="firm-details"
-            className="self-start border-t border-teal pt-6"
-          >
+          <aside aria-labelledby="firm-details" className="self-start">
             <h2 id="firm-details" className="text-lg">
               Firm details
             </h2>

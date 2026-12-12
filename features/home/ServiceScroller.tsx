@@ -2,32 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  BookOpen,
-  Building2,
-  ChevronRight,
-  Receipt,
-  ScanSearch,
-  ShieldCheck,
-  TrendingUp,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 export type ServiceCard = { slug: string; title: string; summary: string };
 
-const icons: Record<string, LucideIcon> = {
-  "audit-assurance": ShieldCheck,
-  "internal-audit-risk": ScanSearch,
-  "taxation-gst": Receipt,
-  "corporate-llp": Building2,
-  "business-advisory": TrendingUp,
-  "accounting-mis": BookOpen,
-  "payroll-employment": Users,
+/** The owner's hand-drawn doodles (design/doodles), one per practice area. */
+const doodles: Record<string, string> = {
+  "audit-assurance": "audit-stamp",
+  "internal-audit-risk": "review",
+  "taxation-gst": "tax-document",
+  "corporate-llp": "signature",
+  "business-advisory": "growth",
+  "accounting-mis": "ledger",
+  "payroll-employment": "coins",
 };
 
 /**
- * Horizontally scrolling service cards with a scroll-progress rule underneath.
+ * Horizontally scrolling service cards.
  * On desktop (fine pointer, motion allowed) the section pins while the page
  * scrolls and the cards move sideways; once the last card is in view the page
  * moves on to the next section. Elsewhere it is a normal swipeable row.
@@ -41,7 +32,6 @@ export function ServiceScroller({
 }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const [progress, setProgress] = useState(0);
   // Horizontal distance to travel while pinned; 0 = not pinned.
   const [distance, setDistance] = useState(0);
   const pinned = distance > 0;
@@ -82,16 +72,6 @@ export function ServiceScroller({
     return () => window.removeEventListener("scroll", onPageScroll);
   }, [pinned, distance]);
 
-  function onScroll() {
-    const el = trackRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setProgress(max > 0 ? el.scrollLeft / max : 1);
-  }
-
-  // Show at least one visible "segment" so the bar reads as a scroll indicator.
-  const width = `${Math.max(progress, 0.18) * 100}%`;
-
   return (
     <div
       ref={outerRef}
@@ -105,11 +85,10 @@ export function ServiceScroller({
         {header}
         <ul
           ref={trackRef}
-          onScroll={onScroll}
           className={`-mx-5 flex ${pinned ? "" : "snap-x snap-mandatory"} scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 lg:scroll-px-10 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden`}
         >
-          {services.map((s, i) => {
-            const Icon = icons[s.slug] ?? ShieldCheck;
+          {services.map((s) => {
+            const doodle = `/doodles/${doodles[s.slug] ?? "calculator"}.svg`;
             return (
               <li
                 key={s.slug}
@@ -117,36 +96,41 @@ export function ServiceScroller({
               >
                 <Link
                   href={`/services/${s.slug}`}
-                  className="group flex h-full min-h-[22rem] flex-col rounded-card bg-mist p-6 transition-colors duration-300 hover:bg-ink focus-visible:bg-ink"
+                  className="group relative isolate flex h-full flex-col overflow-hidden rounded-card bg-mist p-6 shadow-card transition-colors duration-300 hover:bg-teal-soft focus-visible:bg-teal-soft"
                 >
+                  {/* Large faded copy of the doodle as the card's background */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={doodle}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-8 -bottom-8 -z-10 w-44 -rotate-12 opacity-[0.12] transition-opacity group-hover:opacity-[0.18] group-focus-visible:opacity-[0.18]"
+                  />
                   <div className="flex items-start justify-between">
-                    <span className="grid size-12 place-items-center border border-rule bg-white text-ink transition-colors group-hover:border-white/15 group-hover:bg-white/5 group-hover:text-teal group-focus-visible:border-white/15 group-focus-visible:bg-white/5 group-focus-visible:text-teal">
-                      <Icon aria-hidden size={20} strokeWidth={1.4} />
+                    <span className="doodle-tile size-16 p-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={doodle}
+                        alt=""
+                        aria-hidden="true"
+                        className="max-h-full w-auto"
+                      />
                     </span>
-                    <span className="grid size-9 place-items-center bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="grid size-9 place-items-center rounded-btn bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       <ChevronRight aria-hidden size={18} strokeWidth={1.5} />
                     </span>
                   </div>
-                  <h3 className="mt-12 text-xl font-normal text-ink transition-colors group-hover:text-white group-focus-visible:text-white">
+                  <h3 className="mt-12 text-xl font-normal text-ink">
                     {s.title}
                   </h3>
-                  <p className="eyebrow mt-3 leading-relaxed text-slate transition-colors group-hover:text-white/70 group-focus-visible:text-white/70">
+                  <p className="eyebrow mt-3 leading-relaxed text-slate">
                     {s.summary}
                   </p>
-                  <span className="mt-auto self-start bg-white px-3 py-1.5 pt-2 text-3xl font-light tracking-tight tabular-nums text-ink transition-colors group-hover:bg-white/10 group-hover:text-teal group-focus-visible:bg-white/10 group-focus-visible:text-teal">
-                    {i + 1}
-                  </span>
                 </Link>
               </li>
             );
           })}
         </ul>
-        <div aria-hidden="true" className="mt-8 h-px bg-rule">
-          <div
-            className="h-px bg-ink transition-[width] duration-150"
-            style={{ width }}
-          />
-        </div>
       </div>
     </div>
   );

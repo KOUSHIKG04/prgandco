@@ -29,6 +29,10 @@
   --radius-btn: 0.375rem;
   /* Cards share the same medium radius. */
   --radius-card: 0.375rem;
+  /* Cards: a light top edge and a soft, short shadow, so they lift slightly (shadow-card). */
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 2px rgb(27 35 40 / 0.06),
+    0 8px 18px -10px rgb(27 35 40 / 0.18);
 
   /* Manrope for all text; Libre Baskerville only for the "PRG & Co." wordmark (logo). */
   --font-wordmark: var(--font-baskerville), Georgia, "Times New Roman", serif;
@@ -56,8 +60,8 @@
   }
 
   ::selection {
-    background: var(--color-ink);
-    color: #fff;
+    background: var(--color-rule);
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -111,6 +115,60 @@
   /* Small label, used for tags and eyebrows (sentence case). */
   .eyebrow {
     @apply text-label font-medium tracking-normal;
+  }
+
+  /*
+   * Raised tile for the owner's doodles (bento, service cards), in the style
+   * of the drawn "client file" scene: a plain white face, a light top edge,
+   * a hairline and a soft, short shadow, with rounded corners like the
+   * scene's chips and cards.
+   */
+  /*
+   * Raised portal chips in the home bento (ICAI, GST, MCA, Income Tax, CBIC):
+   * white with a faint vertical gradient, a light top edge, a hairline ring
+   * and a soft layered shadow, after the doodle tiles.
+   */
+  .portal-chip {
+    background: linear-gradient(180deg, #ffffff, #f8fafa);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 0 rgb(27 35 40 / 0.03),
+      0 0 0 1px rgb(27 35 40 / 0.07),
+      0 1px 2px rgb(27 35 40 / 0.05),
+      0 8px 16px -10px rgb(27 35 40 / 0.25);
+  }
+
+  /*
+   * Round "1st", "2nd", "3rd" badges on the engagement step cards: a softly
+   * lit ink gradient, a light top edge, a white ring with a fine outline and
+   * a layered shadow.
+   */
+  .step-badge {
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 32% 24%,
+      #44555d,
+      var(--color-ink) 72%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 -2px 4px rgb(0 0 0 / 0.35),
+      0 0 0 3px #ffffff,
+      0 0 0 4px rgb(27 35 40 / 0.08),
+      0 8px 16px -6px rgb(27 35 40 / 0.45);
+  }
+
+  .doodle-tile {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 0 rgb(27 35 40 / 0.04),
+      0 0 0 1px rgb(27 35 40 / 0.06),
+      0 2px 4px rgb(27 35 40 / 0.06),
+      0 14px 24px -12px rgb(27 35 40 / 0.3);
   }
 
   .container-page {
@@ -303,4 +361,20 @@
     scrollbar-width: thin;
     scrollbar-color: #c3ccd1 transparent;
   }
+}
+
+.dark {
+  --kgcraft-background: oklch(0.145 0 0);
+  --kgcraft-foreground: oklch(0.985 0 0);
+  --kgcraft-primary: oklch(0.922 0 0);
+  --kgcraft-primary-foreground: oklch(0.205 0 0);
+  --kgcraft-secondary: oklch(0.269 0 0);
+  --kgcraft-secondary-foreground: oklch(0.985 0 0);
+  --kgcraft-accent: oklch(0.269 0 0);
+  --kgcraft-accent-foreground: oklch(0.985 0 0);
+  --kgcraft-muted-foreground: oklch(0.708 0 0);
+  --kgcraft-border: oklch(1 0 0 / 10%);
+  --kgcraft-input: oklch(1 0 0 / 15%);
+  --kgcraft-ring: oklch(0.556 0 0);
+  --kgcraft-destructive: oklch(0.704 0.191 22.216);
 }

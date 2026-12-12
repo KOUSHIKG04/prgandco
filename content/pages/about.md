@@ -1,11 +1,29 @@
 ---
 title: About the Firm
 description: Information about PRG & Co., Chartered Accountants.
-status: draft
+status: published
 lastUpdated: null
 ---
 
-PRG & Co. is a firm of Chartered Accountants in practice.
+## Our philosophy
+
+At PRG & Co., we believe the role of a Chartered Accountant extends beyond financial reporting, statutory compliance and conventional advisory.
+
+While audit, taxation and compliance form the foundation of our practice, our broader purpose is to translate financial knowledge into meaningful business insights, strategic financial advisory and practical solutions to complex business challenges.
+
+Everything we do begins with a simple question — Why?
+
+We believe that understanding the purpose behind a transaction, the reasoning behind a business decision and the root cause of a challenge is fundamental to developing meaningful solutions.
+
+Our approach combines technical knowledge, analytical thinking and commercial understanding. We seek to understand not just what the numbers represent, but what they reveal about a business, its risks, opportunities and future direction.
+
+PRG & Co. was founded with a clear purpose — to address real business challenges through thoughtful analysis, informed professional judgement and practical solutions.
+
+As our practice evolves, we remain committed to continuous learning, intellectual curiosity and the principles upon which our firm was established.
+
+Precision in our work. Integrity in our judgement. Perspective in our approach.
+
+These are the principles that guide our practice, shape our decisions and define the institution we aspire to build.
 
 ## Professional approach
 

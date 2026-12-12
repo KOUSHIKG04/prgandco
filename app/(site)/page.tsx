@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { DraftBadge } from "@/components/DraftBadge";
 import { site } from "@/config/site";
 import { EngagementSteps } from "@/features/home/EngagementSteps";
@@ -31,10 +32,10 @@ export default function HomePage() {
             </>
           )
         }
-        copy={site.heroCopy}
+        copy={site.heroCopy ?? undefined}
       />
 
-      <FirmBento practiceAreas={services.length} />
+      <FirmBento />
 
       {/* Services scroller */}
       {services.length > 0 && (
@@ -45,12 +46,12 @@ export default function HomePage() {
           <ServiceScroller
             header={
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-                <h2 id="home-services" className="eyebrow text-slate">
+                <h2
+                  id="home-services"
+                  className="text-h3 leading-tight md:text-h2"
+                >
                   Services
                 </h2>
-                <Link href="/services" className="link text-sm font-medium">
-                  All services
-                </Link>
               </div>
             }
             services={services.map((s) => ({
@@ -67,20 +68,29 @@ export default function HomePage() {
 
       {/* Knowledge & Insights — hidden when no article is visible */}
       {articles.length > 0 && (
-        <section className="border-t border-rule">
+        <section>
           <div className="container-page py-16 md:py-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-h3 leading-tight md:text-h2">
-                Knowledge &amp; Insights
-              </h2>
-              <Link href="/insights" className="link text-sm font-medium">
-                All insights
-              </Link>
-            </div>
+            <h2 className="text-h3 leading-tight md:text-h2">
+              Knowledge &amp; Insights
+            </h2>
             <div className="mt-8 grid gap-4">
               {articles.map((a) => (
                 <ArticleCard key={a.slug} article={a} headingLevel={3} />
               ))}
+            </div>
+            <div className="mt-6 flex justify-end pr-2">
+              <Link
+                href="/insights"
+                className="group inline-flex items-center gap-1 text-sm font-medium text-ink"
+              >
+                All insights
+                <ChevronRight
+                  aria-hidden
+                  size={16}
+                  strokeWidth={1.75}
+                  className="transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
+                />
+              </Link>
             </div>
           </div>
         </section>
