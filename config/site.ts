@@ -16,6 +16,14 @@ export type Person = {
   linkedin: string | null;
 };
 
+/** Anchor id for a person on the About page, e.g. "pratheek-rg". */
+export function personId(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export type Vacancy = {
   title: string;
   location: string;
@@ -36,8 +44,8 @@ export const site = {
   name: "PRG & Co.",
   descriptor: "Chartered Accountants",
 
-  /** Draft tagline. Shown only once `approved` is true, or in draft preview. */
-  tagline: { text: "Precision. Integrity. Perspective.", approved: false },
+  /** Firm tagline, approved by the owner on 11 Dec 2026. */
+  tagline: { text: "Precision. Integrity. Perspective.", approved: true },
 
   heroCopy:
     "A Chartered Accountancy practice providing professional services in accordance with applicable statutory and ethical requirements.",
@@ -72,17 +80,20 @@ export const site = {
     email: "prgandco2110@gmail.com" as string | null,
     /** Shown in this order; each becomes a tap-to-call link. */
     phones: ["+91 78999 14152", "+91 77600 10039"] as string[],
-    address: "#75/B, 31st Cross,\nRajajinagar 2nd Block,\nBangalore – 560010" as string | null,
+    address:
+      "#75/B, 31st Cross,\nRajajinagar 2nd Block,\nBangalore – 560010" as
+        string | null,
     /** Google Maps listing for the office (tracking parameters removed). */
     mapUrl:
       "https://www.google.com/maps/place/PRG+%26+Co/@12.9941556,77.5497105,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3d1ef6079b0b:0x70dface62b235f92!8m2!3d12.9941556!4d77.5522854!16s%2Fg%2F11zz__9my5" as
-        | string
-        | null,
+        string | null,
     /**
      * Embedded map on the Contact page (Google Maps, no API key). Loads from google.com,
      * so it is allowed in the CSP frame-src and disclosed in the privacy notice.
      */
-    mapEmbedUrl: "https://maps.google.com/maps?q=12.9941556,77.5522854&z=17&hl=en&output=embed" as string | null,
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=12.9941556,77.5522854&z=17&hl=en&output=embed" as
+        string | null,
     officeHours: null as string | null,
     /** The firm's LinkedIn page, linked from the footer and the Contact page. */
     linkedin: "https://www.linkedin.com/company/prgandco" as string | null,
@@ -92,11 +103,19 @@ export const site = {
   people: [
     {
       name: "Pratheek RG",
-      role: "Partner",
+      role: "Founder & Partner",
       qualifications: null,
       membershipNo: null,
       bio: null,
       linkedin: "https://www.linkedin.com/in/pratheek-r-g/",
+    },
+    {
+      name: "Rudresh S",
+      role: "Co-Owner",
+      qualifications: null,
+      membershipNo: null,
+      bio: null,
+      linkedin: null,
     },
   ] as Person[],
 
@@ -109,19 +128,22 @@ export const site = {
       label: "The Institute of Chartered Accountants of India",
       short: "ICAI",
       url: "https://www.icai.org/",
-      description: "Statutory body regulating the profession of Chartered Accountancy in India.",
+      description:
+        "Statutory body regulating the profession of Chartered Accountancy in India.",
     },
     {
       label: "Income Tax Department — e-Filing portal",
       short: "Income Tax",
       url: "https://www.incometax.gov.in/",
-      description: "Official portal for income tax returns, forms and services.",
+      description:
+        "Official portal for income tax returns, forms and services.",
     },
     {
       label: "Goods and Services Tax portal",
       short: "GST",
       url: "https://www.gst.gov.in/",
-      description: "Official portal for GST registration, returns and payments.",
+      description:
+        "Official portal for GST registration, returns and payments.",
     },
     {
       label: "Ministry of Corporate Affairs",
@@ -133,7 +155,8 @@ export const site = {
       label: "Central Board of Indirect Taxes and Customs",
       short: "CBIC",
       url: "https://www.cbic.gov.in/",
-      description: "Official source for GST and customs notifications and circulars.",
+      description:
+        "Official source for GST and customs notifications and circulars.",
     },
   ] satisfies UsefulLink[],
 };
