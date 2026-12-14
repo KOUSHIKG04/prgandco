@@ -5,33 +5,6 @@
  * confirmed it. Components hide anything that is null; nothing is invented.
  */
 
-export type Person = {
-  name: string;
-  role: string;
-  qualifications: string | null;
-  /** ICAI membership number — publish only if the proprietor approves. */
-  membershipNo: string | null;
-  bio: string | null;
-  /** Public LinkedIn profile, linked from the About page. */
-  linkedin: string | null;
-};
-
-/** Anchor id for a person on the About page, e.g. "pratheek-rg". */
-export function personId(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-export type Vacancy = {
-  title: string;
-  location: string;
-  description: string;
-  /** How to apply, e.g. an approved email address. No public CV uploads. */
-  howToApply: string;
-};
-
 export type UsefulLink = {
   label: string;
   /** Short name for compact lists (home page portal row). */
@@ -93,7 +66,7 @@ export const site = {
     /** Shown in this order; each becomes a tap-to-call link. */
     phones: ["+91 78999 14152", "+91 77600 10039"] as string[],
     address:
-      "#75/B, 31st Cross,\nRajajinagar 2nd Block,\nBangalore – 560010" as
+      "75/B, 31st Cross,\nRajajinagar 2nd Block,\nBangalore – 560010" as
         string | null,
     /** Google Maps listing for the office (tracking parameters removed). */
     mapUrl:
@@ -110,29 +83,6 @@ export const site = {
     /** The firm's LinkedIn page, linked from the footer and the Contact page. */
     linkedin: "https://www.linkedin.com/company/prgandco" as string | null,
   },
-
-  /** Approved proprietor/partner profiles only. */
-  people: [
-    {
-      name: "Pratheek RG",
-      role: "Founder & Partner",
-      qualifications: null,
-      membershipNo: null,
-      bio: null,
-      linkedin: "https://www.linkedin.com/in/pratheek-r-g/",
-    },
-    {
-      name: "Rudresh S",
-      role: "Co-Owner",
-      qualifications: null,
-      membershipNo: null,
-      bio: null,
-      linkedin: null,
-    },
-  ] as Person[],
-
-  /** Approved vacancies only. Empty list shows a neutral "no current vacancies" notice. */
-  vacancies: [] as Vacancy[],
 
   /** Official public portals (factual, no endorsement implied). */
   usefulLinks: [

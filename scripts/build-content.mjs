@@ -13,12 +13,17 @@ import matter from "gray-matter";
 const root = path.resolve(import.meta.dirname, "..");
 const contentDir = path.join(root, "content");
 const outFile = path.join(root, "generated", "content.json");
-const collections = ["services", "insights", "pages"];
+const collections = ["services", "insights", "pages", "people", "careers"];
 
 function build() {
   const out = {};
   for (const name of collections) {
     const dir = path.join(contentDir, name);
+    // A folder with no entries yet (e.g. careers with no vacancies) may be missing.
+    if (!fs.existsSync(dir)) {
+      out[name] = [];
+      continue;
+    }
     out[name] = fs
       .readdirSync(dir)
       .filter((f) => f.endsWith(".md"))

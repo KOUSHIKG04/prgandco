@@ -7,7 +7,9 @@ import {
   type RawEntry,
 } from "@/lib/content";
 import { articleSchema, getArticles } from "@/features/insights/insights";
-import { getServices } from "@/features/services/services";
+import { getServices, serviceSchema } from "@/features/services/services";
+import { getPeople } from "@/features/people/people";
+import { getVacancies } from "@/features/careers/careers";
 
 const draftArticle = {
   title: "A draft article",
@@ -135,5 +137,40 @@ describe("article links and LinkedIn post", () => {
     });
     expect(ok.success).toBe(true);
     expect(bad.success).toBe(false);
+  });
+});
+
+describe("Keystatic-edited collections", () => {
+  it("treats an emptied service search description as missing", () => {
+    const [service] = loadCollection("services", serviceSchema, [
+      {
+        file: "content/services/x.md",
+        slug: "x",
+        data: {
+          title: "X",
+          summary: "Summary",
+          order: 1,
+          status: "published",
+          scope: ["One"],
+          seo: { description: "" },
+        },
+        body: "",
+      },
+    ]);
+    expect(service.seo.description).toBeUndefined();
+  });
+
+  it("loads the people, with the profile as the body", () => {
+    const people = getPeople();
+    expect(people.map((p) => p.slug)).toEqual(["pratheek-rg", "rudresh-s"]);
+    // Only the founder has a page of his own (/about/<slug>).
+    expect(people.filter((p) => p.profilePage).map((p) => p.slug)).toEqual([
+      "pratheek-rg",
+    ]);
+    expect(people[0].body.length).toBeGreaterThan(0);
+  });
+
+  it("hides draft vacancies", () => {
+    expect(getVacancies().every((v) => v.status === "published")).toBe(true);
   });
 });

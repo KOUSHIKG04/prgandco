@@ -1,0 +1,125 @@
+import Link from "next/link";
+import { LinkedInIcon } from "@/components/LinkedInIcon";
+import type { Person } from "./people";
+
+/**
+ * Profile card (owner's request, 14 Dec 2026). Without a photo, the person's
+ * initials on a dark panel take its place.
+ * - "overlay" (profile page): name, designation and LinkedIn on a dark fade at
+ *   the foot of the photo.
+ * - "below" (About page): the photo alone in the card, 208 px wide, with the
+ *   name and designation as text below it, centred (no LinkedIn).
+ * With `href`, the whole card links to the profile page (the LinkedIn icon
+ * stays its own link).
+ */
+export function ProfileCard({
+  person,
+  href,
+  variant = "overlay",
+  className = "",
+}: {
+  person: Person;
+  href?: string;
+  variant?: "overlay" | "below";
+  className?: string;
+}) {
+  const name = href ? (
+    <Link
+      href={href}
+      className={`block text-lg font-semibold outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:ring-2 ${
+        variant === "below"
+          ? "text-ink focus-visible:after:ring-teal-deep"
+          : "text-white focus-visible:after:ring-white focus-visible:after:ring-inset"
+      }`}
+    >
+      {person.name}
+    </Link>
+  ) : (
+    <span
+      className={`block text-lg font-semibold ${variant === "below" ? "text-ink" : "text-white"}`}
+    >
+      {person.name}
+    </span>
+  );
+
+  const linkedin = person.linkedin && (
+    <a
+      href={person.linkedin}
+      rel="noopener noreferrer"
+      target="_blank"
+      className="relative z-10 shrink-0 rounded-btn text-white transition-opacity outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-white"
+    >
+      <LinkedInIcon className="size-7" />
+      <span className="sr-only">
+        LinkedIn profile of {person.name} (opens in a new tab)
+      </span>
+    </a>
+  );
+
+  if (variant === "below") {
+    return (
+      <figure className={`group relative w-52 max-w-full ${className}`}>
+        <div className="overflow-hidden rounded-card shadow-card ring-1 ring-rule">
+          <Photo person={person} zoom={Boolean(href)} />
+        </div>
+        <figcaption className="mt-4 text-center">
+          {name}
+          <span className="mt-0.5 block text-sm text-slate">{person.role}</span>
+        </figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <figure
+      className={`group relative w-full max-w-64 overflow-hidden rounded-card shadow-card ring-1 ring-rule ${className}`}
+    >
+      <Photo person={person} zoom={Boolean(href)} />
+      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-ink/90 via-ink/50 to-transparent px-5 pt-16 pb-4">
+        <span>
+          {name}
+          <span className="mt-0.5 block text-sm text-teal-soft">
+            {person.role}
+          </span>
+        </span>
+        {linkedin}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Photo({ person, zoom }: { person: Person; zoom: boolean }) {
+  if (!person.photo) {
+    return (
+      <div
+        aria-hidden="true"
+        className="grid aspect-[4/5] w-full place-items-center bg-linear-to-b from-ink-soft to-ink"
+      >
+        <span className="font-wordmark text-display text-teal">
+          {initials(person.name)}
+        </span>
+      </div>
+    );
+  }
+  return (
+    // Plain <img>: the photo is already sized (720 × 900) when added.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={person.photo}
+      alt={person.photoAlt ?? ""}
+      width={720}
+      height={900}
+      className={`aspect-[4/5] w-full bg-mist object-cover ${zoom ? "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
+    />
+  );
+}
+
+/** "Pratheek RG" → "PR": stands in for a photo the firm has not supplied. */
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}

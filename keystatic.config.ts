@@ -1,15 +1,17 @@
-import { collection, config, fields } from "@keystatic/core";
+import { collection, config, fields, singleton } from "@keystatic/core";
 import { categories } from "./features/insights/categories";
 
 /**
- * Keystatic: the editing screen at /keystatic for Insights articles.
+ * Keystatic: the editing screen at /keystatic for Insights articles, services,
+ * the About page, people and careers (vacancies).
  *
  * - Local mode (default): edits the Markdown files on this computer. Used in development.
  * - GitHub mode (NEXT_PUBLIC_KEYSTATIC_STORAGE=github): every save is a commit to the
  *   GitHub repository, which triggers a Cloudflare rebuild. See README "Editing articles".
  *
- * The front matter written here is validated again at build time by
- * `articleSchema` in features/insights/insights.ts; keep the two in step.
+ * The front matter written here is validated again at build time by the zod
+ * schemas in features/* (insights, services, pages, people, careers); keep
+ * each collection here in step with its schema there.
  */
 const storage =
   process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github"
@@ -21,10 +23,228 @@ const storage =
       } as const)
     : ({ kind: "local" } as const);
 
+function statusField(description: string) {
+  return fields.select({
+    label: "Status",
+    description,
+    options: [
+      { label: "Draft", value: "draft" },
+      { label: "Published", value: "published" },
+    ],
+    defaultValue: "draft",
+  });
+}
+
 export default config({
   storage,
-  ui: { brand: { name: "PRG & Co. — Insights" } },
+  ui: {
+    brand: { name: "PRG & Co." },
+    navigation: {
+      Content: ["insights", "services", "about"],
+      Firm: ["people", "careers"],
+    },
+  },
+  singletons: {
+    about: singleton({
+      label: "About page",
+      path: "content/pages/about",
+      format: { contentField: "body" },
+      entryLayout: "content",
+      schema: {
+        title: fields.text({
+          label: "Title",
+          validation: { length: { min: 1 } },
+        }),
+        description: fields.text({
+          label: "Description",
+          description:
+            "One sentence for search engines and the About menu in the header.",
+          multiline: true,
+          validation: { length: { min: 1 } },
+        }),
+        status: statusField("Draft hides the About page on the public site."),
+        lastUpdated: fields.date({ label: "Last updated" }),
+        body: fields.markdoc({
+          label: "Page text",
+          description:
+            "Facts about the firm only: no testimonials, client names, rankings or claims (ICAI rules). Firm details (FRN, address) come from the site settings, not this text.",
+          extension: "md",
+        }),
+      },
+    }),
+  },
   collections: {
+    services: collection({
+      label: "Services",
+      path: "content/services/*",
+      slugField: "title",
+      format: { contentField: "body" },
+      columns: ["order", "status"],
+      schema: {
+        title: fields.slug({
+          name: { label: "Title", validation: { length: { min: 1 } } },
+          slug: {
+            label: "Web address",
+            description:
+              "Lowercase words joined by hyphens. Changing it later breaks existing links.",
+          },
+        }),
+        summary: fields.text({
+          label: "Summary",
+          description:
+            "One sentence shown in the Services list, menu and search results.",
+          multiline: true,
+          validation: { length: { min: 1 } },
+        }),
+        order: fields.integer({
+          label: "Order",
+          description: "Position in the Services list (1 comes first).",
+          validation: { isRequired: true },
+        }),
+        status: statusField("Draft services never appear on the public site."),
+        scope: fields.array(
+          fields.text({ label: "Item", validation: { length: { min: 1 } } }),
+          {
+            label: "Scope",
+            description: "What the practice area covers. At least one item.",
+            itemLabel: (props) => props.value || "Item",
+            validation: { length: { min: 1 } },
+          },
+        ),
+        deliverables: fields.array(
+          fields.text({ label: "Item", validation: { length: { min: 1 } } }),
+          {
+            label: "Typical deliverables",
+            description: "Optional. Shown under the scope when filled in.",
+            itemLabel: (props) => props.value || "Item",
+          },
+        ),
+        seo: fields.object(
+          {
+            description: fields.text({
+              label: "Search description",
+              description: "Optional. Defaults to the summary.",
+              multiline: true,
+            }),
+          },
+          { label: "Search engines" },
+        ),
+        body: fields.markdoc({
+          label: "Applicability notes",
+          description:
+            'Optional. Shown under "Applicability and independence" on the service page, above the standard independence line.',
+          extension: "md",
+        }),
+      },
+    }),
+    people: collection({
+      label: "People",
+      path: "content/people/*",
+      slugField: "name",
+      format: { contentField: "body" },
+      columns: ["role", "order"],
+      schema: {
+        name: fields.slug({
+          name: { label: "Name", validation: { length: { min: 1 } } },
+          slug: {
+            label: "Web address",
+            description:
+              "The page is /about/<this>. Changing it later breaks existing links.",
+          },
+        }),
+        role: fields.text({
+          label: "Designation",
+          description: "e.g. Founder & Partner. Shown beside the name.",
+          validation: { length: { min: 1 } },
+        }),
+        order: fields.integer({
+          label: "Order",
+          description: "Position in the About menu (1 comes first).",
+          validation: { isRequired: true },
+        }),
+        group: fields.select({
+          label: "About page section",
+          options: [
+            { label: "Founder", value: "founder" },
+            { label: "Leadership team", value: "leadership" },
+          ],
+          defaultValue: "leadership",
+        }),
+        profilePage: fields.checkbox({
+          label: "Own profile page",
+          description:
+            "On: a page at /about/<web address> with the profile text, and the card on the About page links to it. Off: shown only on the About page.",
+          defaultValue: false,
+        }),
+        menuLabel: fields.text({
+          label: "Menu label",
+          description:
+            'The person\'s place in the About menu, e.g. "Partner" shows as "About the partner".',
+          validation: { length: { min: 1 } },
+        }),
+        qualifications: fields.text({
+          label: "Qualifications",
+          description: "Optional. Only if the firm has approved them.",
+        }),
+        membershipNo: fields.text({
+          label: "ICAI membership number",
+          description: "Optional. Publish only if the proprietor approves.",
+        }),
+        linkedin: fields.text({
+          label: "LinkedIn profile",
+          description:
+            "Optional. Full address, e.g. https://www.linkedin.com/in/…",
+        }),
+        photo: fields.image({
+          label: "Photo",
+          description:
+            "Optional. Only a photo the firm supplies and may publish. Portrait (4:5, about 720 × 900) works best.",
+          directory: "public/images/people",
+          publicPath: "/images/people/",
+        }),
+        photoAlt: fields.text({
+          label: "Photo description",
+          description:
+            "What the photo shows, for people who cannot see it. Required when there is a photo.",
+        }),
+        body: fields.markdoc({
+          label: "Profile",
+          description: "Approved by the person and the firm.",
+          extension: "md",
+        }),
+      },
+    }),
+    careers: collection({
+      label: "Careers (vacancies)",
+      path: "content/careers/*",
+      slugField: "title",
+      format: { contentField: "body" },
+      columns: ["location", "status"],
+      schema: {
+        title: fields.slug({
+          name: { label: "Position", validation: { length: { min: 1 } } },
+          slug: { label: "File name" },
+        }),
+        location: fields.text({
+          label: "Location",
+          validation: { length: { min: 1 } },
+        }),
+        howToApply: fields.text({
+          label: "How to apply",
+          description:
+            "e.g. an approved email address. No public CV uploads; ask applicants not to send PAN, Aadhaar or bank details.",
+          multiline: true,
+          validation: { length: { min: 1 } },
+        }),
+        status: statusField(
+          "Draft vacancies never appear on the public site. With no published vacancy, the Careers page says there are none.",
+        ),
+        body: fields.markdoc({
+          label: "Description",
+          extension: "md",
+        }),
+      },
+    }),
     insights: collection({
       label: "Insights articles",
       path: "content/insights/*",

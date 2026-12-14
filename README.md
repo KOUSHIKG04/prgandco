@@ -24,14 +24,14 @@ Copy `.env.example` to `.env.local` first. Locally `SHOW_DRAFTS=true` shows draf
 app/                 Routes only (thin)
   (site)/            Public pages, wrapped in the header and footer by (site)/layout.tsx
   keystatic/         Keystatic editing screen; api/keystatic is its server route
-keystatic.config.ts  What the editor can edit (Insights articles) and where it saves
+keystatic.config.ts  What the editor can edit (articles, services, About, people, careers) and where it saves
 components/          Site-wide UI: Header, Footer, PageLayout, Breadcrumb, navigation
 features/
   insights/          Article schema, loader, ArticleCard, CategoryFilter
   services/          Service schema, loader, ServiceAccordion, independence note
   pages/             About / Privacy / Disclaimer loader and TextPage
   contact/           Enquiry form, server action, validation, spam checks, rate limit, email delivery
-config/site.ts       Firm details (FRN, address, people, vacancies…). null = hidden
+config/site.ts       Firm details (FRN, address, phone, links…). null = hidden
 content/             Markdown content (edit here)
 scripts/             build-content.mjs: compiles content/ to generated/content.json
                      render-hero-hand.py: renders public/hero-hand.png (home hero illustration)
@@ -49,13 +49,15 @@ All content is Markdown with a header block. Files are checked when the site bui
 - **Articles:** `content/insights/<slug>.md`. File name = URL (lowercase-with-hyphens). Required fields: `title`, `summary`, `category` (`audit-assurance`, `internal-audit-risk`, `taxation-gst`, `corporate-llp`, `business-advisory`), `status`. To publish, set `status: published` **and** `author`, `publishedAt`, `lastReviewedAt` (YYYY-MM-DD). Optional: `applicableYear`, `references` (list of `label` + `url`), `seo`.
 - **Services:** `content/services/<slug>.md` with `title`, `summary`, `order`, `status`, `scope`, optional `deliverables`; an optional body adds a service-specific applicability note.
 - **About / Privacy / Disclaimer:** `content/pages/*.md`.
+- **People:** `content/people/<slug>.md` with `name`, `role`, `order`, `group` (`founder` or `leadership`: the section on the About page), `profilePage`, `menuLabel`, optional `qualifications`, `membershipNo`, `linkedin`, `photo`, `photoAlt`; the body is the profile. With `profilePage: true` the person also has a page at `/about/<slug>`.
+- **Vacancies:** `content/careers/<slug>.md` with `title`, `location`, `howToApply`, `status`; the body is the description. None published = "No current vacancies".
 - **Drafts** (`status: draft`) never appear on a production build and are never indexed. A section with nothing published is hidden from the menu.
 
 Workflow: edit the file → `npm run dev` to check → commit and push → Cloudflare rebuilds.
 
 ### Editing articles with Keystatic (no code)
 
-Insights articles can be written and edited at **`/keystatic`**: a form for the title, summary, category, status, author, dates and references, and a word-processor-style editor for the article. Keystatic saves ordinary Markdown files in `content/insights/`, so nothing else changes.
+Insights articles, Services, the About page text, People and Careers (vacancies) can be edited at **`/keystatic`**. For articles: a form for the title, summary, category, status, author, dates and references, and a word-processor-style editor for the article. Keystatic saves ordinary Markdown files in `content/insights/`, so nothing else changes.
 
 **Photos.** Each article can have a **cover photo** (shown at the top of the article and as a small picture in the article list) with a required description for screen readers. To put a photo between paragraphs, use the image button in the editor toolbar (or type `/image`) and fill in its description. Photos are saved in `public/images/insights/`. No stock photos of people and no client logos (ICAI rules).
 

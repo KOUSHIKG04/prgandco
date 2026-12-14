@@ -6,7 +6,11 @@ const pageSchema = z.object({
   title: z.string(),
   description: z.string(),
   status: statusSchema,
-  lastUpdated: z.coerce.date().nullable().default(null),
+  /** Keystatic saves an emptied date as "" and cannot read null. */
+  lastUpdated: z.preprocess(
+    (v) => (v === "" ? null : v),
+    z.coerce.date().nullable().default(null),
+  ),
 });
 
 export type PageSlug = "about" | "privacy" | "disclaimer";

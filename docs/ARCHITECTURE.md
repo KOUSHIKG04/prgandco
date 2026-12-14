@@ -16,10 +16,10 @@ Contact form ─▶ features/contact/actions.ts (server) ─▶ validate, spam c
 - `features/<name>` owns its schema, loader and components. Features do not import each other.
 - `components/` holds site-wide UI only; `components/site-navigation.ts` composes features to build menus.
 - `lib/` is the lowest layer (env, content helpers, SEO, formatting) and imports no feature.
-- `config/site.ts` is the single source of firm facts.
+- `config/site.ts` is the single source of firm facts, except people and vacancies, which are content (`content/people/`, `content/careers/`) so they can be edited in Keystatic.
 
 ## Decisions
-1. **Markdown in git, edited through Keystatic.** Content stays in versioned, reviewable Markdown files. Keystatic (open source, no hosted service) adds an editing screen for non-technical staff on top of the same files; in GitHub mode each save is a commit, so Cloudflare rebuilds the static site. Only Insights articles are editable there for now. The editor is off in any production build that is not in GitHub mode, because local mode has no login. Public pages live in the `(site)` route group so the editor renders without the site layout.
+1. **Markdown in git, edited through Keystatic.** Content stays in versioned, reviewable Markdown files. Keystatic (open source, no hosted service) adds an editing screen for non-technical staff on top of the same files; in GitHub mode each save is a commit, so Cloudflare rebuilds the static site. Editable there: Insights articles, Services, the About page text, People and Careers (vacancies); Privacy, Disclaimer and `config/site.ts` stay code-edited. The editor is off in any production build that is not in GitHub mode, because local mode has no login. Public pages live in the `(site)` route group so the editor renders without the site layout.
 2. **Cache Components off; classic static generation.** With Cache Components, a dynamic route must prerender at least one page, but at launch there may be zero published articles. Static generation with `dynamicParams = false` is simpler and lets unknown URLs return 404. *Revisit if* personalised or frequently changing content appears.
 3. **Content compiled to JSON at build time.** Cloudflare Workers has no filesystem, and the worker can render the layout per request, so runtime `fs` calls failed in testing. The build script removes runtime file access on any host.
 4. **Cloudflare Workers via OpenNext, static-assets cache.** No revalidation is needed, so no R2/KV is required. The free plan allows commercial use.

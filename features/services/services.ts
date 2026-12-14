@@ -9,7 +9,15 @@ export const serviceSchema = z.object({
   status: statusSchema,
   scope: z.array(z.string()).min(1),
   deliverables: z.array(z.string()).default([]),
-  seo: z.object({ description: z.string().optional() }).default({}),
+  seo: z
+    .object({
+      // Keystatic saves an emptied text field as "".
+      description: z.preprocess(
+        (v) => (v === "" || v === null ? undefined : v),
+        z.string().optional(),
+      ),
+    })
+    .default({}),
 });
 
 export type Service = ReturnType<typeof getServices>[number];
