@@ -163,8 +163,8 @@ describe("Keystatic-edited collections", () => {
   it("loads the people, with the profile as the body", () => {
     const people = getPeople();
     expect(people.map((p) => p.slug)).toEqual(["pratheek-rg", "rudresh-s"]);
-    // Only the founder has a page of his own (/about/<slug>).
-    expect(people.filter((p) => p.profilePage).map((p) => p.slug)).toEqual([
+    // Only the founder's profile is shown on the home page.
+    expect(people.filter((p) => p.homeProfile).map((p) => p.slug)).toEqual([
       "pratheek-rg",
     ]);
     expect(people[0].body.length).toBeGreaterThan(0);

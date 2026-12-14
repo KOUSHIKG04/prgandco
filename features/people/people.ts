@@ -9,7 +9,7 @@ const optionalText = z.preprocess(
 
 /**
  * People at the firm: content/people/*.md (edited in Keystatic). The file name
- * is the web address (/about/<slug>) and the Markdown body is the profile.
+ * is the slug and the Markdown body is the profile.
  * Only profiles the firm has approved belong here.
  */
 const personSchema = z.object({
@@ -21,8 +21,9 @@ const personSchema = z.object({
   menuLabel: z.string().min(1),
   /** Section on the About page: "Founder" or "Leadership team". */
   group: z.enum(["founder", "leadership"]),
-  /** Whether the person has a page of their own at /about/<slug>. */
-  profilePage: z.boolean().default(false),
+  /** Whether the photo and profile are shown on the home page (Founder
+   * section). There are no separate profile pages (owner's request, 14 Dec 2026). */
+  homeProfile: z.boolean().default(false),
   qualifications: optionalText,
   /** ICAI membership number — publish only if the proprietor approves. */
   membershipNo: optionalText,
@@ -32,6 +33,9 @@ const personSchema = z.object({
   photo: optionalText,
   /** What the photo shows, for screen readers. */
   photoAlt: optionalText,
+  /** Uncropped photo for the home page Founder section (720 px wide, any height); falls back
+   * to `photo`. Owner's request, 14 Dec 2026. */
+  photoFull: optionalText,
 });
 
 export type Person = ReturnType<typeof getPeople>[number];
@@ -48,12 +52,8 @@ export const peopleGroups = [
   { id: "leadership", title: "Leadership team" },
 ] as const;
 
-/** Where a person's name links: their own page, or their About section. */
+/** Where a person's menu item links: the home page Founder section, or the
+ * Team section of About. */
 export function personHref(p: Person) {
-  return p.profilePage ? `/about/${p.slug}` : `/about#people-${p.group}`;
-}
-
-/** People with a page of their own (/about/<slug>). */
-export function getPerson(slug: string) {
-  return getPeople().find((p) => p.slug === slug && p.profilePage) ?? null;
+  return p.homeProfile ? "/#founder" : "/about#team";
 }

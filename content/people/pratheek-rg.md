@@ -4,9 +4,10 @@ role: Founder & Partner
 order: 1
 menuLabel: Partner
 group: founder
-profilePage: true
+homeProfile: true
 linkedin: https://www.linkedin.com/in/pratheek-r-g/
 photo: /images/people/pratheek-rg/photo.webp
+photoFull: /images/people/pratheek-rg/full.webp
 photoAlt: Pratheek RG, in a navy suit and light blue shirt
 ---
 

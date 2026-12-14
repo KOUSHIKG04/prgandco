@@ -5,12 +5,12 @@ import type { Person } from "./people";
 /**
  * Profile card (owner's request, 14 Dec 2026). Without a photo, the person's
  * initials on a dark panel take its place.
- * - "overlay" (profile page): name, designation and LinkedIn on a dark fade at
+ * - "overlay" (home page Founder section): name, designation and LinkedIn on a dark fade at
  *   the foot of the photo.
  * - "below" (About page): the photo alone in the card, 208 px wide, with the
  *   name and designation as text below it, centred (no LinkedIn).
- * With `href`, the whole card links to the profile page (the LinkedIn icon
- * stays its own link).
+ * With `href`, the whole card is a link (the LinkedIn icon stays its own
+ * link).
  */
 export function ProfileCard({
   person,
@@ -72,9 +72,9 @@ export function ProfileCard({
 
   return (
     <figure
-      className={`group relative w-full max-w-64 overflow-hidden rounded-card shadow-card ring-1 ring-rule ${className}`}
+      className={`group relative w-full overflow-hidden rounded-card shadow-card ring-1 ring-rule ${className}`}
     >
-      <Photo person={person} zoom={Boolean(href)} />
+      <Photo person={person} zoom={Boolean(href)} full />
       <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-ink/90 via-ink/50 to-transparent px-5 pt-16 pb-4">
         <span>
           {name}
@@ -88,7 +88,16 @@ export function ProfileCard({
   );
 }
 
-function Photo({ person, zoom }: { person: Person; zoom: boolean }) {
+function Photo({
+  person,
+  zoom,
+  full = false,
+}: {
+  person: Person;
+  zoom: boolean;
+  /** Home page Founder section: the uncropped photo, at its own shape, when there is one. */
+  full?: boolean;
+}) {
   if (!person.photo) {
     return (
       <div
@@ -101,15 +110,17 @@ function Photo({ person, zoom }: { person: Person; zoom: boolean }) {
       </div>
     );
   }
+  const uncropped = full && person.photoFull;
   return (
-    // Plain <img>: the photo is already sized (720 × 900) when added.
+    // Plain <img>: photos are already sized (720 × 900; the full photo is
+    // 720 px wide at its own height, 720 × 1181).
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={person.photo}
+      src={(uncropped ? person.photoFull : person.photo) ?? undefined}
       alt={person.photoAlt ?? ""}
       width={720}
-      height={900}
-      className={`aspect-[4/5] w-full bg-mist object-cover ${zoom ? "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
+      height={uncropped ? 1181 : 900}
+      className={`${uncropped ? "h-auto" : "aspect-[4/5]"} w-full bg-mist object-cover ${zoom ? "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
     />
   );
 }

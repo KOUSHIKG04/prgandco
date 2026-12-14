@@ -21,6 +21,11 @@ export default function AboutPage() {
   const page = getPage("about");
   if (!page) notFound();
 
+  const groupOrder = peopleGroups.map((g) => g.id as string);
+  const team = [...getPeople()].sort(
+    (x, y) => groupOrder.indexOf(x.group) - groupOrder.indexOf(y.group),
+  );
+
   const facts = [
     { label: "Registered name", value: site.registeredName },
     { label: "Established", value: site.establishedYear?.toString() ?? null },
@@ -79,38 +84,24 @@ export default function AboutPage() {
         )}
       </div>
 
-      <div className="mt-16 flex flex-wrap justify-center gap-x-20 gap-y-12 border-t border-rule pt-12">
-        {peopleGroups.map((group) => {
-          const people = getPeople().filter((p) => p.group === group.id);
-          if (people.length === 0) return null;
-          return (
-            <section
-              key={group.id}
-              aria-labelledby={`people-${group.id}-title`}
-              className="scroll-mt-24"
-              id={`people-${group.id}`}
-            >
-              <h2
-                id={`people-${group.id}-title`}
-                className="text-center text-h3"
-              >
-                {group.title}
-              </h2>
-              <ul className="mt-6 flex flex-wrap justify-center gap-8">
-                {people.map((p) => (
-                  <li key={p.slug} className="w-52 max-w-full">
-                    <ProfileCard
-                      person={p}
-                      variant="below"
-                      href={p.profilePage ? `/about/${p.slug}` : undefined}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      {/* One "Team" section: founder first, then the leadership team (owner's
+          request, 14 Dec 2026). */}
+      <section
+        aria-labelledby="team-title"
+        className="mt-16 scroll-mt-24 border-t border-rule pt-12"
+        id="team"
+      >
+        <h2 id="team-title" className="text-center text-h3">
+          Team
+        </h2>
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-20 gap-y-12">
+          {team.map((p) => (
+            <li key={p.slug} className="w-52 max-w-full">
+              <ProfileCard person={p} variant="below" />
+            </li>
+          ))}
+        </ul>
+      </section>
     </PageLayout>
   );
 }

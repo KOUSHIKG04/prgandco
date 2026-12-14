@@ -170,10 +170,10 @@ export default config({
           ],
           defaultValue: "leadership",
         }),
-        profilePage: fields.checkbox({
-          label: "Own profile page",
+        homeProfile: fields.checkbox({
+          label: "Profile on the home page",
           description:
-            "On: a page at /about/<web address> with the profile text, and the card on the About page links to it. Off: shown only on the About page.",
+            "On: the photo and profile text are shown in the Founder section of the home page. Off: shown only as a card on the About page.",
           defaultValue: false,
         }),
         menuLabel: fields.text({
@@ -199,6 +199,13 @@ export default config({
           label: "Photo",
           description:
             "Optional. Only a photo the firm supplies and may publish. Portrait (4:5, about 720 × 900) works best.",
+          directory: "public/images/people",
+          publicPath: "/images/people/",
+        }),
+        photoFull: fields.image({
+          label: "Full photo (home page)",
+          description:
+            "Optional. The uncropped photo shown in the Founder section of the home page (720 px wide). Without it, the photo above is used.",
           directory: "public/images/people",
           publicPath: "/images/people/",
         }),

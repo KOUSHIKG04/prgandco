@@ -4,7 +4,7 @@ role: Head – Tax Litigation & Regulatory Practice
 order: 2
 menuLabel: Leadership team
 group: leadership
-profilePage: false
+homeProfile: false
 linkedin: https://www.linkedin.com/in/rudresh-s-b62873455/
 photo: /images/people/rudresh-s/photo.webp
 photoAlt: Rudresh S, in a dark suit and white shirt

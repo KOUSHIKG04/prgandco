@@ -4,6 +4,7 @@ import { DraftBadge } from "@/components/DraftBadge";
 import { site } from "@/config/site";
 import { EngagementSteps } from "@/features/home/EngagementSteps";
 import { FirmBento } from "@/features/home/FirmBento";
+import { FounderSection } from "@/features/home/FounderSection";
 import { ScrollHero } from "@/features/home/ScrollHero";
 import { ServiceScroller } from "@/features/home/ServiceScroller";
 import { ArticleCard } from "@/features/insights/ArticleCard";
@@ -62,6 +63,9 @@ export default function HomePage() {
       )}
 
       <FirmBento />
+
+      {/* Founder: photo and profile (replaces the old profile page) */}
+      <FounderSection />
 
       {/* How an engagement begins (draft copy) */}
       {showSteps && <EngagementSteps />}
