@@ -244,6 +244,17 @@
     @apply flex flex-wrap gap-x-5 gap-y-2 pl-0;
     list-style: none;
   }
+  /* About page and profiles: tighter gaps between paragraphs and sections
+     (owner's request, 14 Dec 2026). Articles keep the wider spacing. */
+  .prose-about > * + * {
+    margin-top: 0.75em;
+  }
+  .prose-about > h2 {
+    margin-top: 1.4em;
+  }
+  .prose-about > h3 {
+    margin-top: 1.2em;
+  }
   .prose-about li + li {
     margin-top: 0;
   }
