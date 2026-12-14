@@ -38,7 +38,17 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const meta = [
-    article.author && { label: "Author", value: article.author },
+    // Author and "Applicable to" share a row when both are present.
+    article.author && {
+      label: "Author",
+      value: article.author,
+      half: Boolean(article.applicableYear),
+    },
+    article.applicableYear && {
+      label: "Applicable to",
+      value: article.applicableYear,
+      half: Boolean(article.author),
+    },
     article.publishedAt && {
       label: "Published",
       value: formatDate(article.publishedAt),
@@ -49,11 +59,7 @@ export default async function ArticlePage({
       value: formatDate(article.lastReviewedAt),
       half: true,
     },
-    article.applicableYear && {
-      label: "Applicable to",
-      value: article.applicableYear,
-    },
-  ].filter((m): m is { label: string; value: string; half?: boolean } =>
+  ].filter((m): m is { label: string; value: string; half: boolean } =>
     Boolean(m),
   );
 
