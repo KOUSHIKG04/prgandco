@@ -41,7 +41,7 @@ export function ClientFileScene({ className }: SceneProps) {
           rx="6"
           fill={`url(#${id}-paper)`}
         />
-        <g stroke="#0b6463" strokeOpacity=".35" strokeWidth="1.2">
+        <g stroke="#0b6463" strokeOpacity=".15" strokeWidth="1.2">
           <path d="M476 368H814M476 394H814M476 420H814M476 446H740" />
         </g>
         <NoteLine x={476} y={361}>
@@ -63,8 +63,16 @@ export function ClientFileScene({ className }: SceneProps) {
         stroke={`url(#${id}-edge)`}
         strokeWidth="1.5"
       />
-      <text x="440" y="392" fill={ink.dim} fontSize="15">
-        Audit | Taxation | Advisory
+      {/* Capitals, normal weight, spaced out (owner's request, 14 Dec 2026). */}
+      <text
+        x="440"
+        y="392"
+        fill={ink.dim}
+        fontSize="13"
+        fontWeight="400"
+        letterSpacing="2.5"
+      >
+        AUDIT | TAXATION | ADVISORY
       </text>
       <text
         x="436"
@@ -74,9 +82,6 @@ export function ClientFileScene({ className }: SceneProps) {
         className="font-wordmark"
       >
         PRG &amp; Co.
-      </text>
-      <text x="440" y="572" fill="#fff" fontSize="14">
-        Chartered Accountants, Bengaluru, Karnataka
       </text>
     </Scene>
   );

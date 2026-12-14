@@ -36,8 +36,8 @@ export function ContactBand() {
             <Link
               href="/contact"
               className={cn(
-                buttonVariants({ variant: "primary", size: "lg" }),
-                "gap-2.5 px-5",
+                buttonVariants({ variant: "primary", size: "md" }),
+                "gap-2",
               )}
             >
               Contact
@@ -45,10 +45,7 @@ export function ContactBand() {
             </Link>
             <Link
               href="/about"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "px-5",
-              )}
+              className={buttonVariants({ variant: "outline", size: "md" })}
             >
               About the firm
             </Link>

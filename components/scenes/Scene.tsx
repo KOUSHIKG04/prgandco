@@ -46,6 +46,8 @@ export function NoteLine({
       fontSize="14"
       fontWeight="500"
       fontStyle="italic"
+      letterSpacing="0.5"
+      wordSpacing="1.5"
       className="opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100"
     >
       {children}

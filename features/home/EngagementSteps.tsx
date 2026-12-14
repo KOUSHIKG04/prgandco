@@ -7,13 +7,11 @@ import { sceneBackground } from "@/components/scenes/Scene";
 /** The owner's doodles (public/doodles), one per step. */
 const STEP_DOODLES = ["review", "checklist", "signature"];
 
-const ORDINALS = ["st", "nd", "rd"];
-
 /*
  * "How an engagement begins": four simple cards in a row, after the owner's
  * reference (service cards with the title top left, a small dark mark top
  * right and the text at the bottom). One solid teal card links to Contact;
- * the three steps are light cards with a round "1st", "2nd", "3rd" badge
+ * the three steps are light cards with a round "1", "2", "3" badge
  * centred on the top-right corner (half outside the card).
  */
 export function EngagementSteps() {
@@ -64,11 +62,8 @@ export function EngagementSteps() {
         {site.engagementSteps.items.map((step, i) => (
           <li key={step.title} className="relative">
             {/* Round badge centred on the top-right corner, half outside */}
-            <span className="step-badge absolute -top-4 -right-2 z-10 flex size-8 items-center justify-center text-xs leading-none font-semibold text-white tabular-nums sm:-right-4">
+            <span className="step-badge absolute -top-4 -right-2 z-10 flex size-8 items-center justify-center text-sm leading-none font-semibold text-white tabular-nums sm:-right-4">
               {i + 1}
-              <sup className="ml-px text-[0.7em] font-medium text-white/80">
-                {ORDINALS[i] ?? "th"}
-              </sup>
             </span>
             <div className="relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card bg-mist p-6 shadow-card">
               <h3 className="pr-4 text-xl leading-snug font-medium text-ink">

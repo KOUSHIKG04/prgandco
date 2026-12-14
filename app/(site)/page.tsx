@@ -35,8 +35,6 @@ export default function HomePage() {
         copy={site.heroCopy ?? undefined}
       />
 
-      <FirmBento />
-
       {/* Services scroller */}
       {services.length > 0 && (
         <section
@@ -62,6 +60,8 @@ export default function HomePage() {
           />
         </section>
       )}
+
+      <FirmBento />
 
       {/* How an engagement begins (draft copy) */}
       {showSteps && <EngagementSteps />}

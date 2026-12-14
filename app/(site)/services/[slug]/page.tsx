@@ -92,10 +92,7 @@ export default async function ServicePage({
         </div>
 
         {others.length > 0 && (
-          <nav
-            aria-labelledby="other-services"
-            className="self-start border-t border-teal pt-6"
-          >
+          <nav aria-labelledby="other-services" className="self-start">
             <h2 id="other-services" className="text-lg">
               Other services
             </h2>
