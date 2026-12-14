@@ -74,13 +74,24 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
       <FieldSet disabled={disabled}>
         <legend className="sr-only">General enquiry</legend>
 
-        <TextField
-          name="name"
-          label="Name"
-          autoComplete="name"
-          required
-          error={errors.name}
-        />
+        {/* Name and phone side by side (owner's request, 14 Dec 2026). */}
+        <div className="grid gap-6 sm:grid-cols-2">
+          <TextField
+            name="name"
+            label="Name"
+            autoComplete="name"
+            required
+            error={errors.name}
+          />
+          <TextField
+            name="phone"
+            label="Phone"
+            type="tel"
+            autoComplete="tel"
+            optional
+            error={errors.phone}
+          />
+        </div>
         <TextField
           name="email"
           label="Email"
@@ -88,14 +99,6 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
           autoComplete="email"
           required
           error={errors.email}
-        />
-        <TextField
-          name="phone"
-          label="Phone"
-          type="tel"
-          autoComplete="tel"
-          optional
-          error={errors.phone}
         />
 
         <Field data-invalid={errors.message ? true : undefined}>
@@ -114,50 +117,13 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
             maxLength={2000}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={`message-hint${errors.message ? " message-error" : ""}`}
-            className="min-h-40"
+            className="min-h-40 rounded-card"
           />
           {errors.message && (
             <FieldError id="message-error" role={undefined}>
               {errors.message}
             </FieldError>
           )}
-        </Field>
-
-        <Field
-          orientation="horizontal"
-          data-invalid={errors.consent ? true : undefined}
-          className="items-start"
-        >
-          <Checkbox
-            id="consent"
-            name="consent"
-            value="on"
-            required
-            disabled={disabled}
-            aria-labelledby="consent-label"
-            aria-invalid={errors.consent ? true : undefined}
-            aria-describedby={errors.consent ? "consent-error" : undefined}
-            className="mt-1"
-          />
-          <div className="flex flex-col gap-2">
-            <FieldLabel
-              id="consent-label"
-              htmlFor="consent"
-              className="block font-normal leading-relaxed text-charcoal"
-            >
-              I have read the{" "}
-              <Link href="/privacy" className="link">
-                privacy notice
-              </Link>{" "}
-              and agree that the details above may be used to respond to this
-              enquiry.
-            </FieldLabel>
-            {errors.consent && (
-              <FieldError id="consent-error" role={undefined}>
-                {errors.consent}
-              </FieldError>
-            )}
-          </div>
         </Field>
 
         {/* Spam prevention: hidden from people, often filled by bots. */}
@@ -181,12 +147,51 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
           defaultValue=""
         />
 
-        <div>
+        {/* Consent and send button side by side: the consent takes the room
+            up to the button (owner's request, 14 Dec 2026); stacked on
+            phones. */}
+        <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+          <Field
+            orientation="horizontal"
+            data-invalid={errors.consent ? true : undefined}
+            className="items-start"
+          >
+            <Checkbox
+              id="consent"
+              name="consent"
+              value="on"
+              required
+              disabled={disabled}
+              aria-labelledby="consent-label"
+              aria-invalid={errors.consent ? true : undefined}
+              aria-describedby={errors.consent ? "consent-error" : undefined}
+              className="mt-1"
+            />
+            <div className="flex flex-col gap-2">
+              <FieldLabel
+                id="consent-label"
+                htmlFor="consent"
+                className="block font-normal leading-relaxed text-charcoal"
+              >
+                I have read the{" "}
+                <Link href="/privacy" className="link">
+                  privacy notice
+                </Link>{" "}
+                and agree that the details above may be used to respond to this
+                enquiry.
+              </FieldLabel>
+              {errors.consent && (
+                <FieldError id="consent-error" role={undefined}>
+                  {errors.consent}
+                </FieldError>
+              )}
+            </div>
+          </Field>
           <Button
             type="submit"
             variant="primary"
-            size="lg"
-            className="h-12 px-7 tracking-wide"
+            size="md"
+            className="justify-self-start whitespace-nowrap sm:justify-self-end"
           >
             {pending ? "Sending…" : "Send message"}
           </Button>
@@ -237,7 +242,7 @@ function TextField({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="h-12 px-3.5"
+        className="h-12 rounded-card px-3.5"
       />
       {error && (
         <FieldError id={`${name}-error`} role={undefined}>

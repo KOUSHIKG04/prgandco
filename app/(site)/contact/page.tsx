@@ -12,6 +12,11 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
+/** Office column links: underlined only on hover or keyboard focus (owner's
+ * request, 14 Dec 2026); the rest of the site keeps the `.link` underline. */
+const hoverLink =
+  "text-ink decoration-teal decoration-1 underline-offset-4 outline-none hover:underline focus-visible:underline focus-visible:decoration-2";
+
 export default function ContactPage() {
   const { contact } = site;
   const hasDetails =
@@ -22,8 +27,8 @@ export default function ContactPage() {
 
   return (
     <PageLayout title="Contact" crumbs={[{ label: "Contact" }]}>
-      <div className="grid gap-14 lg:grid-cols-[18rem_1fr] lg:gap-20">
-        <section aria-labelledby="details">
+      <div className="grid gap-14 lg:grid-cols-[1fr_22rem] lg:gap-20">
+        <section aria-labelledby="details" className="lg:order-last">
           <h2 id="details" className="text-xl">
             Office
           </h2>
@@ -34,18 +39,10 @@ export default function ContactPage() {
                   icon={<MapPin aria-hidden size={18} strokeWidth={1.5} />}
                   label="Address"
                 >
-                  <span className="whitespace-pre-line">{contact.address}</span>
-                  {contact.mapUrl && (
-                    <a
-                      href={contact.mapUrl}
-                      className="link mt-1 block text-sm"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      View on map
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
+                  {/* Two lines: the first two address lines joined. */}
+                  <span className="whitespace-pre-line">
+                    {contact.address.replace("\n", " ")}
+                  </span>
                 </Detail>
               )}
               {contact.email && (
@@ -53,7 +50,7 @@ export default function ContactPage() {
                   icon={<Mail aria-hidden size={18} strokeWidth={1.5} />}
                   label="Email"
                 >
-                  <a className="link" href={`mailto:${contact.email}`}>
+                  <a className={hoverLink} href={`mailto:${contact.email}`}>
                     {contact.email}
                   </a>
                 </Detail>
@@ -63,15 +60,21 @@ export default function ContactPage() {
                   icon={<Phone aria-hidden size={18} strokeWidth={1.5} />}
                   label="Phone"
                 >
-                  {contact.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      className="link block"
-                      href={`tel:${phone.replace(/\s/g, "")}`}
-                    >
-                      {phone}
-                    </a>
-                  ))}
+                  {/* Side by side, separated by a comma; wraps when there is
+                      no room. */}
+                  <span className="flex flex-wrap gap-x-2 gap-y-1">
+                    {contact.phones.map((phone, i) => (
+                      <span key={phone}>
+                        <a
+                          className={hoverLink}
+                          href={`tel:${phone.replace(/\s/g, "")}`}
+                        >
+                          {phone}
+                        </a>
+                        {i < contact.phones.length - 1 && ","}
+                      </span>
+                    ))}
+                  </span>
                 </Detail>
               )}
               {contact.officeHours && (
@@ -88,7 +91,7 @@ export default function ContactPage() {
                   label="LinkedIn"
                 >
                   <a
-                    className="link"
+                    className={hoverLink}
                     href={contact.linkedin}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -109,7 +112,7 @@ export default function ContactPage() {
               src={contact.mapEmbedUrl}
               title={`Map showing the office of ${site.name}`}
               loading="lazy"
-              className="mt-8 aspect-square w-full border border-rule"
+              className="mt-8 aspect-[4/3] w-full rounded-card border border-rule"
             />
           )}
         </section>

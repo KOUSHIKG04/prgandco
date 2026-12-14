@@ -31,8 +31,12 @@ export function TextPage({ slug }: { slug: PageSlug }) {
           : undefined
       }
     >
+      {/* As wide as the About page's text column (the page width less its
+          20rem Firm details column and 3.5rem gap), justified (owner's
+          request, 14 Dec 2026). */}
       <div
-        className="prose-firm"
+        lang="en"
+        className="prose-firm max-w-none text-justify hyphens-auto lg:max-w-[calc(100%-23.5rem)]"
         dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body) }}
       />
     </PageLayout>
