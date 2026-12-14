@@ -158,6 +158,32 @@
       0 8px 16px -6px rgb(27 35 40 / 0.45);
   }
 
+  /* Loader: doodles shown one at a time (components/DoodleLoader.tsx). */
+  .doodle-loader img {
+    opacity: 0;
+    animation: doodle-cycle 5s ease-in-out infinite;
+  }
+  .doodle-loader img:nth-child(2) {
+    animation-delay: 1s;
+  }
+  .doodle-loader img:nth-child(3) {
+    animation-delay: 2s;
+  }
+  .doodle-loader img:nth-child(4) {
+    animation-delay: 3s;
+  }
+  .doodle-loader img:nth-child(5) {
+    animation-delay: 4s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .doodle-loader img {
+      animation: none;
+    }
+    .doodle-loader img:first-child {
+      opacity: 1;
+    }
+  }
+
   .doodle-tile {
     display: inline-grid;
     place-items: center;
@@ -211,6 +237,19 @@
   }
   .prose-firm li::marker {
     color: var(--color-teal-deep);
+  }
+  /* About page: the three principles side by side on one line, each after a
+     teal dot (wraps on narrow screens). Owner's request, 14 Dec 2026. */
+  .prose-about ul {
+    @apply flex flex-wrap gap-x-5 gap-y-2 pl-0;
+    list-style: none;
+  }
+  .prose-about li + li {
+    margin-top: 0;
+  }
+  .prose-about li::before {
+    content: "";
+    @apply mr-2 inline-block size-1.5 rounded-full bg-teal-deep align-middle;
   }
   /* Photos placed between paragraphs in the editor. */
   .prose-firm img {
@@ -377,4 +416,21 @@
   --kgcraft-input: oklch(1 0 0 / 15%);
   --kgcraft-ring: oklch(0.556 0 0);
   --kgcraft-destructive: oklch(0.704 0.191 22.216);
+}
+
+@keyframes doodle-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  5%,
+  17% {
+    opacity: 1;
+    transform: none;
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
 }

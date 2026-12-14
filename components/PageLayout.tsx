@@ -4,6 +4,8 @@ import { DraftBadge } from "./DraftBadge";
 
 type Props = {
   title: string;
+  /** Short text beside the title, such as a person's designation. */
+  titleNote?: ReactNode;
   intro?: ReactNode;
   crumbs: Crumb[];
   draft?: boolean;
@@ -11,7 +13,14 @@ type Props = {
 };
 
 /** Standard inner page: breadcrumb, title block on a quiet band, then content. */
-export function PageLayout({ title, intro, crumbs, draft, children }: Props) {
+export function PageLayout({
+  title,
+  titleNote,
+  intro,
+  crumbs,
+  draft,
+  children,
+}: Props) {
   return (
     <>
       <div className="border-b border-rule bg-mist">
@@ -19,7 +28,14 @@ export function PageLayout({ title, intro, crumbs, draft, children }: Props) {
           <Breadcrumb crumbs={crumbs} />
           <div className="mt-4 max-w-3xl md:mt-5">
             {draft && <DraftBadge className="mb-4" />}
-            <h1 className="text-h2 leading-[1.15] md:text-h1">{title}</h1>
+            {titleNote ? (
+              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                <h1 className="text-h2 leading-[1.15] md:text-h1">{title}</h1>
+                <p className="text-lg text-slate md:text-xl">{titleNote}</p>
+              </div>
+            ) : (
+              <h1 className="text-h2 leading-[1.15] md:text-h1">{title}</h1>
+            )}
             {intro && (
               <div className="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate">
                 {intro}

@@ -61,11 +61,11 @@ function SectionMenu({
       <DropdownMenuContent
         align="center"
         sideOffset={10}
-        className={`rounded-card p-2 ring-rule ${
-          wide ? "w-[34rem]" : "w-[22rem]"
-        }`}
+        className={`rounded-card p-2 ring-rule ${wide ? "w-[34rem]" : "w-max"}`}
       >
-        <div className={`grid gap-1 ${wide || split ? "grid-cols-2" : ""}`}>
+        <div
+          className={`grid gap-1 ${wide ? "grid-cols-2" : split ? "grid-cols-[auto_auto]" : ""}`}
+        >
           {item.children.map((child, i) => (
             <DropdownMenuItem
               key={`${child.href}-${child.label}`}
@@ -127,7 +127,12 @@ function MobileSection({
   // Short lists (About): first option across, the rest side by side.
   const split = !scrolls && item.children.length > 1;
   const row = (
-    child: { href: string; label: string; description?: string },
+    child: {
+      href: string;
+      label: string;
+      shortLabel?: string;
+      description?: string;
+    },
     compact = false,
   ) => {
     const current = pathname === child.href;
@@ -141,7 +146,9 @@ function MobileSection({
         }`}
       >
         <span className="truncate text-ui">
-          {compact ? child.label.replace(/^About /, "") : child.label}
+          {compact
+            ? (child.shortLabel ?? child.label.replace(/^About /, ""))
+            : child.label}
         </span>
         {child.description && (
           <span className="truncate text-label text-slate">
@@ -209,7 +216,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
           .filter((item) => item.href !== "/contact")
           .map((item) => {
             const active = isActive(pathname, item.href);
-            const cls = `inline-flex items-center rounded-btn px-3 py-1 text-ui transition-colors outline-none hover:bg-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted data-popup-open:text-ink ${
+            const cls = `inline-flex items-center rounded-btn px-3 py-1 text-ui transition-colors outline-none hover:bg-muted hover:text-ink focus-visible:bg-muted focus-visible:text-ink data-popup-open:bg-muted data-popup-open:text-ink ${
               active ? "bg-muted text-ink" : "text-slate"
             }`;
             return (

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { activeCategories, getArticles } from "@/features/insights/insights";
 import { getPage } from "@/features/pages/pages";
+import { getPeople } from "@/features/people/people";
 import { getServices } from "@/features/services/services";
 import { env } from "@/lib/env";
 
@@ -19,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(["about", "privacy", "disclaimer"] as const)
       .filter((s) => getPage(s)?.status === "published")
       .map((s) => `/${s}`),
+    ...(getPage("about")?.status === "published"
+      ? getPeople()
+          .filter((p) => p.profilePage)
+          .map((p) => `/about/${p.slug}`)
+      : []),
     ...(published(getServices()).length ? ["/services"] : []),
     ...published(getServices()).map((s) => `/services/${s.slug}`),
     ...(published(getArticles()).length ? ["/insights"] : []),

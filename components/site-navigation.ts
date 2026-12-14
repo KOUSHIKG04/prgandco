@@ -1,13 +1,19 @@
 import { getArticles } from "@/features/insights/insights";
 import { getPage } from "@/features/pages/pages";
 import { getServices } from "@/features/services/services";
-import { personId, site } from "@/config/site";
+import { getPeople, personHref } from "@/features/people/people";
 
 export type NavItem = {
   href: string;
   label: string;
   /** Sub-pages shown in the dropdown. */
-  children?: Array<{ href: string; label: string; description?: string }>;
+  children?: Array<{
+    href: string;
+    label: string;
+    /** Label in the narrow mobile layout; defaults to `label` without "About ". */
+    shortLabel?: string;
+    description?: string;
+  }>;
   /** Optional closing link under the dropdown items, such as "All services". */
   all?: { href: string; label: string };
 };
@@ -30,9 +36,11 @@ export function mainNav(): NavItem[] {
           label: "About the firm",
           description: about.description,
         },
-        ...site.people.map((p) => ({
-          href: `/about#${personId(p.name)}`,
-          label: `About ${p.name}`,
+        ...getPeople().map((p) => ({
+          href: personHref(p),
+          // "About the partner", "About the leadership team" (owner's request).
+          label: `About the ${p.menuLabel.toLowerCase()}`,
+          shortLabel: p.menuLabel,
         })),
       ],
     },
