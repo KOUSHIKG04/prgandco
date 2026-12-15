@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { LinkedInIcon } from "@/components/LinkedInIcon";
 import type { Person } from "./people";
@@ -10,16 +11,18 @@ import type { Person } from "./people";
  * - "below" (About page): the photo alone in the card, 208 px wide, with the
  *   name and designation as text below it, centred (no LinkedIn).
  * With `href`, the whole card is a link (the LinkedIn icon stays its own
- * link).
+ * link). `nameSlot` replaces the name, e.g. with a pop-up trigger.
  */
 export function ProfileCard({
   person,
   href,
   variant = "overlay",
   className = "",
+  nameSlot,
 }: {
   person: Person;
   href?: string;
+  nameSlot?: ReactNode;
   variant?: "overlay" | "below";
   className?: string;
 }) {
@@ -60,10 +63,10 @@ export function ProfileCard({
     return (
       <figure className={`group relative w-52 max-w-full ${className}`}>
         <div className="overflow-hidden rounded-card shadow-card ring-1 ring-rule">
-          <Photo person={person} zoom={Boolean(href)} />
+          <Photo person={person} zoom={Boolean(href || nameSlot)} eager />
         </div>
         <figcaption className="mt-4 text-center">
-          {name}
+          {nameSlot ?? name}
           <span className="mt-0.5 block text-sm text-slate">{person.role}</span>
         </figcaption>
       </figure>
@@ -92,9 +95,12 @@ function Photo({
   person,
   zoom,
   full = false,
+  eager = false,
 }: {
   person: Person;
   zoom: boolean;
+  /** Load at once with high priority (the Leadership team page cards). */
+  eager?: boolean;
   /** Home page Founder section: the uncropped photo, at its own shape, when there is one. */
   full?: boolean;
 }) {
@@ -120,6 +126,12 @@ function Photo({
       alt={person.photoAlt ?? ""}
       width={720}
       height={uncropped ? 1181 : 900}
+      // Photo cards on the Leadership team page are the page's content:
+      // fetched first. Elsewhere (the home page Founder section, further
+      // down) they load as they come near the screen.
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "auto"}
+      decoding="async"
       className={`${uncropped ? "h-auto" : "aspect-[4/5]"} w-full bg-mist object-cover ${zoom ? "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
     />
   );

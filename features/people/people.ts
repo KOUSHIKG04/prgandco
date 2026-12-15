@@ -17,7 +17,7 @@ const personSchema = z.object({
   role: z.string().min(1),
   /** Position in menus and lists (ascending). */
   order: z.number().int(),
-  /** Name of the person's place in the About menu, e.g. "Partner" → "About the partner". */
+  /** Name of the person's place in the About menu, e.g. "Founder" → "About the founder". */
   menuLabel: z.string().min(1),
   /** Section on the About page: "Founder" or "Leadership team". */
   group: z.enum(["founder", "leadership"]),
@@ -53,7 +53,7 @@ export const peopleGroups = [
 ] as const;
 
 /** Where a person's menu item links: the home page Founder section, or the
- * Team section of About. */
+ * Leadership team page. */
 export function personHref(p: Person) {
-  return p.homeProfile ? "/#founder" : "/about#team";
+  return p.homeProfile ? "/#founder" : "/about/leadership-team";
 }

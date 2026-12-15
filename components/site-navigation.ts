@@ -38,7 +38,8 @@ export function mainNav(): NavItem[] {
         },
         ...getPeople().map((p) => ({
           href: personHref(p),
-          // "About the partner", "About the leadership team" (owner's request).
+          // "About the founder" (→ the home page Founder section), "About the
+          // leadership team" (→ About's Team section); owner's request.
           label: `About the ${p.menuLabel.toLowerCase()}`,
           shortLabel: p.menuLabel,
         })),

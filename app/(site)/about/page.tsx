@@ -2,8 +2,6 @@ import { notFound } from "next/navigation";
 import { PageLayout } from "@/components/PageLayout";
 import { site } from "@/config/site";
 import { getPage } from "@/features/pages/pages";
-import { getPeople, peopleGroups } from "@/features/people/people";
-import { ProfileCard } from "@/features/people/ProfileCard";
 import { renderMarkdown } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,11 +18,6 @@ export function generateMetadata() {
 export default function AboutPage() {
   const page = getPage("about");
   if (!page) notFound();
-
-  const groupOrder = peopleGroups.map((g) => g.id as string);
-  const team = [...getPeople()].sort(
-    (x, y) => groupOrder.indexOf(x.group) - groupOrder.indexOf(y.group),
-  );
 
   const facts = [
     { label: "Registered name", value: site.registeredName },
@@ -50,9 +43,8 @@ export default function AboutPage() {
       crumbs={[{ label: "About" }]}
       draft={page.status === "draft"}
     >
-      {/* Page text on the left, firm details on the right (as before);
-          Founder and Leadership team side by side below (owner's request,
-          14 Dec 2026). */}
+      {/* Page text on the left, firm details on the right. The people are on
+          /about/leadership-team (owner's request, 14 Dec 2026). */}
       <div className="grid gap-14 lg:grid-cols-[1fr_20rem]">
         <div
           lang="en"
@@ -83,25 +75,6 @@ export default function AboutPage() {
           </aside>
         )}
       </div>
-
-      {/* One "Team" section: founder first, then the leadership team (owner's
-          request, 14 Dec 2026). */}
-      <section
-        aria-labelledby="team-title"
-        className="mt-16 scroll-mt-24 border-t border-rule pt-12"
-        id="team"
-      >
-        <h2 id="team-title" className="text-center text-h3">
-          Team
-        </h2>
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-20 gap-y-12">
-          {team.map((p) => (
-            <li key={p.slug} className="w-52 max-w-full">
-              <ProfileCard person={p} variant="below" />
-            </li>
-          ))}
-        </ul>
-      </section>
     </PageLayout>
   );
 }

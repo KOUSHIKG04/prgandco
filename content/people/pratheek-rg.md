@@ -1,8 +1,8 @@
 ---
 name: Pratheek RG
-role: Founder & Partner
+role: Founder
 order: 1
-menuLabel: Partner
+menuLabel: Founder
 group: founder
 homeProfile: true
 linkedin: https://www.linkedin.com/in/pratheek-r-g/
@@ -11,24 +11,10 @@ photoFull: /images/people/pratheek-rg/full.webp
 photoAlt: Pratheek RG, in a navy suit and light blue shirt
 ---
 
-## My professional philosophy
+Pratheek R G is a **Chartered Accountant** and **Founding Partner of PRG & Co**, Bengaluru, with professional experience across **statutory audit, internal audit, Tax Advisory, and business consultancy**. His professional interests extend into **strategic financial advisory, business structuring and financial governance**, with a keen interest in understanding complex business and regulatory challenges.
 
-As a **Chartered Accountant**, I believe my role extends beyond financial reporting and statutory obligations. While **assurance, taxation, and regulatory compliance** form the foundation of my practice, my broader focus is translating financial data into **clear business insights and practical solutions** for commercial challenges.
+He believes that the role of a Chartered Accountant goes beyond interpreting numbers and fulfilling statutory obligations. Financial information, when understood in the right business context, can provide **meaningful insights** into how an organisation operates, where its challenges lie and how it can evolve. His approach is driven by **intellectual curiosity, analytical thinking** and a desire to understand the reasoning behind every business decision.
 
-## Approach to practice
+PRG & Co. was founded with his belief that **meaningful solutions begin with asking the right questions**. Rather than addressing challenges in isolation, he seeks to understand their underlying causes, considering **financial, regulatory and commercial perspectives**. His vision is to build a professional practice that brings together **technical knowledge and practical business understanding** to address real-world challenges.
 
-Every engagement begins with a fundamental question: **Why?**
-
-Understanding the **purpose** behind a transaction, the **rationale** behind a business decision, and the **root cause** of an operational issue is essential to sound advisory. By combining **technical knowledge, analytical thinking, and commercial understanding**, I look beyond what financial statements merely record—focusing on what they indicate about a business’s **risks, opportunities, and direction**.
-
-## Purpose of the practice
-
-I established **PRG & Co.** to address real-world business challenges through **disciplined analysis, independent professional judgement, and direct accountability**. As the regulatory and economic environment evolves, I remain committed to **continuous learning** and the professional standards expected of a Chartered Accountant.
-
-## Core principles
-
-- **Precision** in my work.
-- **Integrity** in my judgement.
-- **Perspective** in my approach.
-
-These principles guide my professional conduct, inform my advice, and define the practice I am building.
+He remains committed to **continuous learning, independent professional judgement** and building an institution that stays relevant in an evolving business environment. His professional philosophy is anchored in three fundamental values — **Precision** in work, **Integrity** in judgement and **Perspective** in thinking.

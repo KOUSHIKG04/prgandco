@@ -19,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(["about", "privacy", "disclaimer"] as const)
       .filter((s) => getPage(s)?.status === "published")
       .map((s) => `/${s}`),
+    ...(getPage("about")?.status === "published"
+      ? ["/about/leadership-team"]
+      : []),
     ...(published(getServices()).length ? ["/services"] : []),
     ...published(getServices()).map((s) => `/services/${s.slug}`),
     ...(published(getArticles()).length ? ["/insights"] : []),

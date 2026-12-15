@@ -154,7 +154,7 @@ export default config({
         }),
         role: fields.text({
           label: "Designation",
-          description: "e.g. Founder & Partner. Shown beside the name.",
+          description: "e.g. Founder. Shown beside the name.",
           validation: { length: { min: 1 } },
         }),
         order: fields.integer({
@@ -179,7 +179,7 @@ export default config({
         menuLabel: fields.text({
           label: "Menu label",
           description:
-            'The person\'s place in the About menu, e.g. "Partner" shows as "About the partner".',
+            'The person\'s place in the About menu, e.g. "Founder" shows as "About the founder".',
           validation: { length: { min: 1 } },
         }),
         qualifications: fields.text({
