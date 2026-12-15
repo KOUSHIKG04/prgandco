@@ -11,7 +11,7 @@ photoFull: /images/people/pratheek-rg/full.webp
 photoAlt: Pratheek RG, in a navy suit and light blue shirt
 ---
 
-Pratheek R G is a **Chartered Accountant** and **Founding Partner of PRG & Co**, Bengaluru, with professional experience across **statutory audit, internal audit, Tax Advisory, and business consultancy**. His professional interests extend into **strategic financial advisory, business structuring and financial governance**, with a keen interest in understanding complex business and regulatory challenges.
+Pratheek R G is a **Chartered Accountant** and **Founder of PRG & Co**, Bengaluru, with professional experience across **statutory audit, internal audit, Tax Advisory, and business consultancy**. His professional interests extend into **strategic financial advisory, business structuring and financial governance**, with a keen interest in understanding complex business and regulatory challenges.
 
 He believes that the role of a Chartered Accountant goes beyond interpreting numbers and fulfilling statutory obligations. Financial information, when understood in the right business context, can provide **meaningful insights** into how an organisation operates, where its challenges lie and how it can evolve. His approach is driven by **intellectual curiosity, analytical thinking** and a desire to understand the reasoning behind every business decision.
 
