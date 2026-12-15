@@ -176,13 +176,6 @@ export function ScrollHero({
               className={`text-h1 leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
             >
               {descriptor}.
-              {/* Hand-drawn ledger doodle (design/doodles/ledger.svg) */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/doodles/ledger.svg"
-                alt=""
-                className="ml-[0.12em] inline-block h-[0.95em] w-auto align-[-0.12em]"
-              />
             </p>
             {tagline && (
               <p

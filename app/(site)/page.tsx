@@ -36,6 +36,13 @@ export default function HomePage() {
         copy={site.heroCopy ?? undefined}
       />
 
+      {/* Order: Hero, Our practice, Founder, Services, How an engagement
+          begins, Insights, contact band (owner's choice, 14 Dec 2026). */}
+      <FirmBento />
+
+      {/* Founder: photo and profile (replaces the old profile page) */}
+      <FounderSection />
+
       {/* Services scroller */}
       {services.length > 0 && (
         <section
@@ -62,18 +69,13 @@ export default function HomePage() {
         </section>
       )}
 
-      <FirmBento />
-
-      {/* Founder: photo and profile (replaces the old profile page) */}
-      <FounderSection />
-
       {/* How an engagement begins (draft copy) */}
       {showSteps && <EngagementSteps />}
 
       {/* Knowledge & Insights — hidden when no article is visible */}
       {articles.length > 0 && (
         <section>
-          <div className="container-page py-16 md:py-20">
+          <div className="container-page pb-16 md:pb-20">
             <h2 className="text-h3 leading-tight md:text-h2">
               Knowledge &amp; Insights
             </h2>

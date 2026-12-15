@@ -6,7 +6,8 @@ import { renderMarkdown } from "@/lib/content";
  * Home page: the founder's photo and profile (owner's request, 14 Dec 2026;
  * replaces the separate profile page). Layout after the owner's reference: a
  * large photo on the left, with the name, designation and LinkedIn on it
- * (the "overlay" profile card), and the heading and profile on the right. Shows the people whose
+ * (the "overlay" profile card), and the profile on the right, under the
+ * section heading as in the other home page sections. Shows the people whose
  * content file has `homeProfile: true`.
  */
 export function FounderSection() {
@@ -19,7 +20,10 @@ export function FounderSection() {
       aria-labelledby="home-founder"
       className="container-page scroll-mt-24 pb-20 md:pb-28"
     >
-      {people.map((person, i) => {
+      <h2 id="home-founder" className="mb-8 text-h3 leading-tight md:text-h2">
+        Founder
+      </h2>
+      {people.map((person) => {
         return (
           <div
             key={person.slug}
@@ -30,16 +34,10 @@ export function FounderSection() {
               className="self-start lg:sticky lg:top-24"
             />
             <div>
-              <h2
-                id={i === 0 ? "home-founder" : undefined}
-                className="mb-8 text-h3 leading-tight md:text-h2"
-              >
-                Founder
-              </h2>
               {person.body && (
                 <div
                   lang="en"
-                  className="prose-firm prose-about max-w-none text-justify hyphens-auto [&>:first-child]:mt-0"
+                  className="prose-firm prose-about prose-profile max-w-none text-justify hyphens-auto [&>:first-child]:mt-0"
                   dangerouslySetInnerHTML={{
                     __html: renderMarkdown(person.body),
                   }}

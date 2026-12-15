@@ -6,6 +6,14 @@ import { ChevronRight } from "lucide-react";
 
 export type ServiceCard = { slug: string; title: string; summary: string };
 
+/** Scroll, in px, the section is held still before the cards move. */
+const STEP = 120;
+
+/** Where the held section sits: centred on the screen, below the header. */
+function stickyTop(sectionHeight: number) {
+  return Math.max(96, (window.innerHeight - sectionHeight) / 2);
+}
+
 /** The owner's hand-drawn doodles (design/doodles), one per practice area. */
 const doodles: Record<string, string> = {
   "audit-assurance": "audit-stamp",
@@ -19,9 +27,12 @@ const doodles: Record<string, string> = {
 
 /**
  * Horizontally scrolling service cards.
- * On desktop (fine pointer, motion allowed) the section pins while the page
- * scrolls and the cards move sideways; once the last card is in view the page
- * moves on to the next section. Elsewhere it is a normal swipeable row.
+ * On desktop (fine pointer, motion allowed) the section holds still in the
+ * middle of the screen once it is fully in view; one scroll step later the
+ * page scroll moves only the cards sideways, and after the last card the
+ * page carries on (owner's request, 14 Dec 2026). Centred, not held at the
+ * top, so tall monitors get no empty band below it. Elsewhere it is a normal
+ * swipeable row.
  */
 export function ServiceScroller({
   services,
@@ -31,12 +42,13 @@ export function ServiceScroller({
   header?: ReactNode;
 }) {
   const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  // Horizontal distance to travel while pinned; 0 = not pinned.
+  // Horizontal distance the row travels; 0 = page scroll does not drive it.
   const [distance, setDistance] = useState(0);
-  const pinned = distance > 0;
+  const linked = distance > 0;
 
-  // Decide whether to pin, and how far the row travels.
+  // Decide whether page scroll drives the row, and how far it travels.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -54,38 +66,42 @@ export function ServiceScroller({
     };
   }, []);
 
-  // While pinned, page scroll drives the row.
+  // Page scroll drives the row while the section is held: nothing for the
+  // first STEP pixels (about one mouse-wheel notch), then the cards slide
+  // from the first to the last.
   useEffect(() => {
-    if (!pinned) return;
+    if (!linked) return;
     const onPageScroll = () => {
       const outer = outerRef.current;
+      const inner = innerRef.current;
       const track = trackRef.current;
-      if (!outer || !track) return;
-      const p = Math.min(
-        1,
-        Math.max(0, -outer.getBoundingClientRect().top / distance),
-      );
+      if (!outer || !inner || !track) return;
+      const top = stickyTop(inner.offsetHeight);
+      inner.style.top = `${top}px`;
+      outer.style.height = `${inner.offsetHeight + distance + STEP}px`;
+      const held = top - outer.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (held - STEP) / distance));
       track.scrollLeft = p * distance;
     };
     onPageScroll();
     window.addEventListener("scroll", onPageScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onPageScroll);
-  }, [pinned, distance]);
+    window.addEventListener("resize", onPageScroll);
+    return () => {
+      window.removeEventListener("scroll", onPageScroll);
+      window.removeEventListener("resize", onPageScroll);
+      if (outerRef.current) outerRef.current.style.height = "";
+    };
+  }, [linked, distance]);
 
   return (
-    <div
-      ref={outerRef}
-      style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}
-    >
-      <div
-        className={
-          pinned ? "sticky top-0 flex h-svh flex-col justify-center" : undefined
-        }
-      >
+    // While linked, the outer block is taller than the section by the
+    // scroll it is held for (set below), and the section sticks inside it.
+    <div ref={outerRef}>
+      <div ref={innerRef} className={linked ? "sticky" : undefined}>
         {header}
         <ul
           ref={trackRef}
-          className={`-mx-5 flex ${pinned ? "" : "snap-x snap-mandatory"} scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 lg:scroll-px-10 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden`}
+          className={`-mx-5 flex ${linked ? "" : "snap-x snap-mandatory"} scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 lg:scroll-px-10 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden`}
         >
           {services.map((s) => {
             const doodle = `/doodles/${doodles[s.slug] ?? "calculator"}.svg`;
