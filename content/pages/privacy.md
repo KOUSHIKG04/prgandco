@@ -30,4 +30,4 @@ You may ask to access, correct or erase personal information you have provided, 
 
 ## Contact
 
-Pratheek RG, Partner, PRG & Co Chartered Accountants, 75/B, 31st Cross, Rajajinagar 2nd Block, Bangalore – 560010. Email: prgandco2110@gmail.com.
+Pratheek RG, Founder, PRG & Co Chartered Accountants, 75/B, 31st Cross, Rajajinagar 2nd Block, Bangalore – 560010. Email: prgandco2110@gmail.com.

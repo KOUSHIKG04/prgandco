@@ -74,9 +74,21 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
+    const staticAssetHeaders = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    ];
     // Later entries override earlier ones for the same header key.
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Photos and drawings: browsers keep them for a day (and use the kept
+      // copy for a week while checking for a newer one) instead of asking the
+      // server again on every visit (owner's report of slow photos, 15 Dec
+      // 2026). A replaced photo shows within a day.
+      { source: "/images/:path*", headers: staticAssetHeaders },
+      { source: "/doodles/:path*", headers: staticAssetHeaders },
       { source: "/keystatic/:path*", headers: editorHeaders },
       { source: "/keystatic", headers: editorHeaders },
       { source: "/api/keystatic/:path*", headers: editorHeaders },

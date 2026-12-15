@@ -255,6 +255,18 @@
   .prose-about > h3 {
     margin-top: 1.2em;
   }
+  /* Headings are never justified (the text around them is): a two-line
+     heading would otherwise spread its first line across the column on
+     phones (owner's request, 15 Dec 2026). */
+  .prose-about > :is(h2, h3, h4) {
+    text-align: left;
+    hyphens: manual;
+  }
+  /* Profiles (home page Founder section, pop-ups): a smaller gap above each
+     heading (owner's request, 14 Dec 2026). */
+  .prose-profile > h2 {
+    margin-top: 0.8em;
+  }
   .prose-about li + li {
     margin-top: 0;
   }
