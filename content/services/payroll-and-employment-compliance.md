@@ -4,7 +4,7 @@ summary: >-
   Integrated payroll and employment compliance solutions aligned with statutory
   and regulatory requirements.
 order: 8
-status: draft
+status: published
 scope:
   - Monthly Payroll Processing
   - Salary Structuring and Employee Taxation
