@@ -83,12 +83,14 @@ export default async function ArticlePage({
         <article>
           {article.coverImage && (
             // Plain <img>: the photos are already sized in the editor, and the
-            // Cloudflare build has no image optimiser.
+            // Cloudflare build has no image optimiser. Shown whole, at its own
+            // shape (no crop), no taller than most of the screen (owner's
+            // request, 16 Dec 2026).
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={article.coverImage}
               alt={article.coverImageAlt ?? ""}
-              className="mb-10 aspect-[16/9] w-full rounded-card bg-mist object-cover"
+              className="mx-auto mb-10 h-auto max-h-[80svh] w-auto max-w-full rounded-card"
             />
           )}
           <div

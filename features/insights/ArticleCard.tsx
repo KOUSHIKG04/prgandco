@@ -53,7 +53,7 @@ export function ArticleCard({
           src={article.coverImage}
           alt=""
           loading="lazy"
-          className="hidden aspect-[16/10] w-full self-center rounded-card object-cover md:block"
+          className="hidden h-auto w-full self-center rounded-card md:block"
         />
       )}
     </article>
