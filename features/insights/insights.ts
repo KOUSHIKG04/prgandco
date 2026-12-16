@@ -38,7 +38,7 @@ export const articleSchema = z
     applicableYear: optionalText,
     /** Public path of the cover photo, e.g. /images/insights/…; optional. */
     coverImage: optionalText,
-    /** Alt text for the cover photo; required when coverImage is set. */
+    /** Alt text for the cover photo; the title is used when it is empty. */
     coverImageAlt: optionalText,
     /** Link to a LinkedIn post that summarises the article; optional. */
     linkedinPost: optionalText,
@@ -60,13 +60,6 @@ export const articleSchema = z
         message: "linkedinPost must be an https://www.linkedin.com/ link",
       });
     }
-    if (a.coverImage && !a.coverImageAlt) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["coverImageAlt"],
-        message: "coverImageAlt is required when there is a cover photo",
-      });
-    }
     if (a.status !== "published") return;
     for (const field of ["author", "publishedAt", "lastReviewedAt"] as const) {
       if (!a[field]) {
@@ -77,7 +70,15 @@ export const articleSchema = z
         });
       }
     }
-  });
+  })
+  /* A cover photo without a description takes the article's title as its
+     alt text rather than stopping the build (owner's choice, 16 Dec 2026). */
+  .transform((a) => ({
+    ...a,
+    coverImageAlt: a.coverImage
+      ? (a.coverImageAlt ?? a.title)
+      : a.coverImageAlt,
+  }));
 
 export type Article = ReturnType<typeof loadArticles>[number];
 

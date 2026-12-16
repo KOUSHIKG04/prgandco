@@ -128,6 +128,11 @@ describe("article links and LinkedIn post", () => {
     expect(html).toContain('<a href="#notes">notes</a>');
   });
 
+  it("uses the title as the cover description when it is missing", () => {
+    const a = articleSchema.parse({ ...draftArticle, coverImage: "/images/insights/x.png", coverImageAlt: "" });
+    expect(a.coverImageAlt).toBe(draftArticle.title);
+  });
+
   it("accepts a LinkedIn link and rejects other sites", () => {
     const ok = articleSchema.safeParse({
       ...draftArticle,

@@ -290,7 +290,7 @@ export default config({
         coverImageAlt: fields.text({
           label: "Cover photo description",
           description:
-            "What the photo shows, for people who cannot see it. Required when there is a cover photo.",
+            "What the photo shows, for people who cannot see it. If left empty, the article title is used.",
         }),
         linkedinPost: fields.text({
           label: "LinkedIn summary post",
