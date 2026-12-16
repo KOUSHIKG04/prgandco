@@ -13,12 +13,12 @@ import type { Service } from "./services";
 
 /**
  * Services as books on a shelf: one spine per practice area, the title set
- * vertically, each spine a different height, colour and pattern. Pointing at
+ * vertically, each spine a different height and cloth colour. Pointing at
  * a spine, moving focus onto it or pressing it lifts it, and the note under
  * the shelf shows that area's summary, scope and a link to its page.
  * Our own take on the "bookshelf" idea (shadcn.io's about-book-shelf block,
- * whose code was not used), drawn as plain cloth hardbacks. Trial for comparison with
- * the accordion above it (owner's request, 16 Dec 2026). Built as tabs: the
+ * whose code was not used), drawn as plain cloth hardbacks. Chosen by the
+ * owner over the accordion and a turning-book version (16 Dec 2026). Tabs: the
  * spines are the tab list, the notes are tab panels, and every panel stays in
  * the HTML (inactive ones hidden), so the content is all in the page.
  */

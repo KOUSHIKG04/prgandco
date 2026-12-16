@@ -28,7 +28,7 @@ keystatic.config.ts  What the editor can edit (articles, services, About, people
 components/          Site-wide UI: Header, Footer, PageLayout, Breadcrumb, navigation
 features/
   insights/          Article schema, loader, ArticleCard, CategoryFilter
-  services/          Service schema, loader, ServiceAccordion, independence note
+  services/          Service schema, loader, ServiceShelf, independence note
   pages/             About / Privacy / Disclaimer loader and TextPage
   contact/           Enquiry form, server action, validation, spam checks, rate limit, email delivery
 config/site.ts       Firm details (FRN, address, phone, links…). null = hidden
