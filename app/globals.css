@@ -5,6 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  /* Tailwind's leading-relaxed, used for intro and card text: 1.55 (was
+     1.625; owner's request for tighter lines, 15 Dec 2026). */
+  --leading-relaxed: 1.55;
   /* Type scale (unslop pass, 12 Dec 2026): use these, not one-off sizes.
      Tailwind's base (1rem), lg (1.125rem) and xl (1.25rem) fill the middle. */
   --text-label: 0.8125rem; /* labels, meta, card text */
@@ -207,8 +210,9 @@
   }
 
   /* Article and page body copy rendered from Markdown. */
+  /* Line spacing 1.6 (was 1.75; owner's request, 15 Dec 2026). */
   .prose-firm {
-    @apply max-w-[68ch] text-[1.0625rem] leading-[1.75] text-charcoal;
+    @apply max-w-[68ch] text-[1.0625rem] leading-[1.6] text-charcoal;
   }
   .prose-firm > * + * {
     margin-top: 1.1em;
