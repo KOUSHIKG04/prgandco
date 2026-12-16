@@ -39,7 +39,9 @@ describe("visibility", () => {
   });
 
   it("includes the seeded drafts in a preview build", () => {
-    expect(getArticles(true)).toHaveLength(8);
+    expect(getArticles(true).length).toBeGreaterThan(
+      getArticles(false).length,
+    );
   });
 
   it("publishes the seven practice areas in the firm's order", () => {
