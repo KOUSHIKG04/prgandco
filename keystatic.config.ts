@@ -318,7 +318,7 @@ export default config({
         lastReviewedAt: fields.date({
           label: "Last reviewed on",
           description:
-            "Date the content was last checked against current law. Required to publish.",
+            "Date the content was last checked against current law. If left empty, the Published on date is used.",
         }),
         applicableYear: fields.text({
           label: "Applicable year",

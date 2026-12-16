@@ -61,7 +61,7 @@ export const articleSchema = z
       });
     }
     if (a.status !== "published") return;
-    for (const field of ["author", "publishedAt", "lastReviewedAt"] as const) {
+    for (const field of ["author", "publishedAt"] as const) {
       if (!a[field]) {
         ctx.addIssue({
           code: "custom",
@@ -75,6 +75,9 @@ export const articleSchema = z
      alt text rather than stopping the build (owner's choice, 16 Dec 2026). */
   .transform((a) => ({
     ...a,
+    /* A missing "Last reviewed on" takes the publication date rather than
+       stopping the build, as for the cover description (16 Dec 2026). */
+    lastReviewedAt: a.lastReviewedAt ?? a.publishedAt,
     coverImageAlt: a.coverImage
       ? (a.coverImageAlt ?? a.title)
       : a.coverImageAlt,
