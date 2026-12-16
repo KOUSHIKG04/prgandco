@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { CaIndiaMark } from "@/components/CaIndiaMark";
 import { site } from "@/config/site";
+import { PortalChip, portalChips } from "./PortalChip";
 import { PrincipleRotator } from "./PrincipleRotator";
 
 /** The owner's hand-drawn doodles (design/doodles), spread across the top of the firm tile. */
@@ -12,14 +13,6 @@ const DOODLES = [
   { src: "/doodles/pie-chart.svg", tilt: "-rotate-3" },
   { src: "/doodles/coins.svg", tilt: "mt-5 rotate-3" },
 ];
-
-/** Portal chips in reading order: ICAI, GST, MCA, then Income Tax beside CBIC. */
-const CHIP_ORDER = ["ICAI", "GST", "MCA", "Income Tax", "CBIC"];
-const portalChips = [...site.usefulLinks].sort((a, b) => {
-  const rank = (s: string) =>
-    CHIP_ORDER.includes(s) ? CHIP_ORDER.indexOf(s) : CHIP_ORDER.length;
-  return rank(a.short) - rank(b.short);
-});
 
 /**
  * Home-page bento: the firm (hero), the philosophy's question and principles
@@ -142,33 +135,7 @@ export function FirmBento() {
             <ul className="flex flex-wrap gap-2.5">
               {portalChips.map((l) => (
                 <li key={l.url} className="flex-auto">
-                  <span className="portal-chip flex h-10 w-full items-center justify-center gap-2 rounded-btn px-3 text-sm font-medium whitespace-nowrap text-ink">
-                    {l.logo &&
-                      (l.logo.crop ? (
-                        <span className="relative size-5 shrink-0 overflow-hidden">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={l.logo.src}
-                            alt=""
-                            className="absolute max-w-none"
-                            style={{
-                              width: `${(l.logo.crop.width / l.logo.crop.size) * 100}%`,
-                              left: `${(-l.logo.crop.x / l.logo.crop.size) * 100}%`,
-                              top: `${(-l.logo.crop.y / l.logo.crop.size) * 100}%`,
-                            }}
-                          />
-                        </span>
-                      ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={l.logo.src}
-                          alt=""
-                          className="h-5 w-auto shrink-0"
-                        />
-                      ))}
-                    {l.short}
-                    <span className="sr-only">: {l.label}</span>
-                  </span>
+                  <PortalChip portal={l} className="h-10 w-full text-sm" />
                 </li>
               ))}
             </ul>

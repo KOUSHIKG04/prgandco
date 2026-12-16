@@ -6,6 +6,7 @@ import { EngagementSteps } from "@/features/home/EngagementSteps";
 import { FirmBento } from "@/features/home/FirmBento";
 import { FounderSection } from "@/features/home/FounderSection";
 import { ScrollHero } from "@/features/home/ScrollHero";
+import { PortalMarquee } from "@/features/home/PortalMarquee";
 import { ServiceScroller } from "@/features/home/ServiceScroller";
 import { ArticleCard } from "@/features/insights/ArticleCard";
 import { getArticles } from "@/features/insights/insights";
@@ -35,6 +36,9 @@ export default function HomePage() {
         }
         copy={site.heroCopy ?? undefined}
       />
+
+      {/* Moving band of the official portals under the hero (16 Dec 2026) */}
+      <PortalMarquee />
 
       {/* Order: Hero, Our practice, Founder, Services, How an engagement
           begins, Insights, contact band (owner's choice, 14 Dec 2026). */}
