@@ -5,7 +5,7 @@ import { PortalChip, portalChips } from "./PortalChip";
 const REPEAT = 3;
 
 /**
- * A dark band under the home hero with the official portals (ICAI, GST, MCA,
+ * A light (mist) band under the home hero with the official portals (ICAI, GST, MCA,
  * Income Tax, CBIC) moving slowly sideways as the bento's raised logo chips,
  * a faceted four-point star between them (owner's request after a reference,
  * 16 Dec 2026). Labels only, no links. Screen readers get one plain list; the
@@ -49,7 +49,7 @@ function FacetStar() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="size-7 shrink-0 drop-shadow-[0_2px_3px_rgb(0_0_0/0.45)]"
+      className="size-7 shrink-0 drop-shadow-[0_2px_2px_rgb(27_35_40/0.25)]"
     >
       <path d="M12 0 8 8 12 12Z" fill={light} />
       <path d="M12 0 16 8 12 12Z" fill={dark} />

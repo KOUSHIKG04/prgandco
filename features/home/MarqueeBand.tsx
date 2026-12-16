@@ -5,7 +5,7 @@ import { Pause, Play } from "lucide-react";
 import { buttonVariants } from "@/components/ui/kgcraft-button-variants";
 
 /**
- * The dark band that holds a moving `.marquee-track` (app/globals.css), with a
+ * The light band that holds a moving `.marquee-track` (app/globals.css), with a
  * pause button at the right end (WCAG 2.2.2). It also pauses on hover and
  * stands still with reduced motion.
  */
@@ -21,10 +21,10 @@ export function MarqueeBand({
     <section
       aria-label={label}
       data-paused={paused || undefined}
-      className="marquee relative mb-16 overflow-hidden bg-ink py-4 md:mb-20"
+      className="marquee relative mb-16 overflow-hidden border-y border-rule bg-mist py-4 md:mb-20"
     >
       {children}
-      <div className="absolute inset-y-0 right-0 flex items-center bg-linear-to-l from-ink from-60% to-transparent pr-4 pl-12 motion-reduce:hidden">
+      <div className="absolute inset-y-0 right-0 flex items-center bg-linear-to-l from-mist from-60% to-transparent pr-4 pl-12 motion-reduce:hidden">
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
@@ -32,7 +32,7 @@ export function MarqueeBand({
           className={buttonVariants({
             variant: "outline",
             size: "sm",
-            className: "size-8! bg-white/10 px-0! text-white ring-white/20",
+            className: "size-8! px-0!",
           })}
         >
           {paused ? (
