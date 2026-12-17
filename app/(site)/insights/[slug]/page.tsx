@@ -38,30 +38,20 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const meta = [
-    // Author and "Applicable to" share a row when both are present.
-    article.author && {
-      label: "Author",
-      value: article.author,
-      half: Boolean(article.applicableYear),
-    },
+    article.author && { label: "Author", value: article.author },
     article.applicableYear && {
       label: "Applicable to",
       value: article.applicableYear,
-      half: Boolean(article.author),
     },
     article.publishedAt && {
       label: "Published",
       value: formatDate(article.publishedAt),
-      half: true,
     },
     article.lastReviewedAt && {
       label: "Last reviewed",
       value: formatDate(article.lastReviewedAt),
-      half: true,
     },
-  ].filter((m): m is { label: string; value: string; half: boolean } =>
-    Boolean(m),
-  );
+  ].filter((m): m is { label: string; value: string } => Boolean(m));
 
   return (
     <PageLayout
@@ -78,21 +68,9 @@ export default async function ArticlePage({
       draft={article.status === "draft"}
     >
       <div
-        className={`grid gap-14 ${meta.length > 0 ? "lg:grid-cols-[1fr_16rem]" : ""}`}
+        className={`grid gap-14 ${article.coverImage ? "lg:grid-cols-[minmax(0,1fr)_20rem]" : ""}`}
       >
         <article>
-          {article.coverImage && (
-            // Plain <img>: the photos are already sized in the editor, and the
-            // Cloudflare build has no image optimiser. Shown whole, at its own
-            // shape (no crop), no taller than most of the screen (owner's
-            // request, 16 Dec 2026).
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={article.coverImage}
-              alt={article.coverImageAlt ?? ""}
-              className="mx-auto mb-10 h-auto max-h-[80svh] w-auto max-w-full rounded-card"
-            />
-          )}
           <div
             lang="en"
             className="prose-firm max-w-none text-justify hyphens-auto"
@@ -127,18 +105,35 @@ export default async function ArticlePage({
             </section>
           )}
 
-          {article.linkedinPost && (
-            <div className="mt-10 flex justify-end">
-              <a
-                href={article.linkedinPost}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                <LinkedInIcon className="mr-2 size-4" />
-                Short summary on LinkedIn
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+          {/* Article details side by side, with the LinkedIn link on the
+              right, above the closing line (owner's request, 17 Dec 2026). */}
+          {(meta.length > 0 || article.linkedinPost) && (
+            <div className="mt-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+              {meta.length > 0 && (
+                <dl
+                  aria-label="Article details"
+                  className="flex flex-wrap gap-x-10 gap-y-4 text-sm"
+                >
+                  {meta.map((m) => (
+                    <div key={m.label}>
+                      <dt className="text-slate">{m.label}</dt>
+                      <dd className="mt-0.5 text-charcoal">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {article.linkedinPost && (
+                <a
+                  href={article.linkedinPost}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  <LinkedInIcon className="mr-2 size-4" />
+                  Short summary on LinkedIn
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
             </div>
           )}
 
@@ -152,18 +147,17 @@ export default async function ArticlePage({
           </p>
         </article>
 
-        {meta.length > 0 && (
-          <dl
-            aria-label="Article details"
-            className="grid grid-cols-2 gap-x-4 gap-y-4 self-start text-sm"
-          >
-            {meta.map((m) => (
-              <div key={m.label} className={m.half ? "" : "col-span-2"}>
-                <dt className="text-slate">{m.label}</dt>
-                <dd className="mt-0.5 text-charcoal">{m.value}</dd>
-              </div>
-            ))}
-          </dl>
+        {article.coverImage && (
+          // The right-hand column holds the cover photo only (owner's request,
+          // 17 Dec 2026; first on phones). Plain <img>: the photos are already
+          // sized in the editor, and the Cloudflare build has no image
+          // optimiser. Shown whole, at its own shape (no crop).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={article.coverImage}
+            alt={article.coverImageAlt ?? ""}
+            className="-order-1 mx-auto h-auto max-h-[80svh] w-auto max-w-full self-start rounded-card shadow-card ring-1 ring-rule lg:order-none"
+          />
         )}
       </div>
     </PageLayout>
