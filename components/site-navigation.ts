@@ -49,7 +49,9 @@ export function mainNav(): NavItem[] {
       href: "/services",
       label: "Services",
       children: services.map((s) => ({
-        href: `/services/${s.slug}`,
+        // The book for this area on the Services shelf (the separate service
+        // pages were removed at the owner's request, 17 Dec 2026).
+        href: `/services#${s.slug}`,
         label: s.title,
         description: s.summary,
       })),

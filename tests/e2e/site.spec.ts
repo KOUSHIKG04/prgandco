@@ -7,7 +7,6 @@ const pages = [
   "/about",
   "/about/leadership-team",
   "/services",
-  "/services/audit-assurance",
   "/insights",
   "/insights/lut-and-export-of-services",
   "/insights/category/taxation-gst",
@@ -50,7 +49,6 @@ test("every internal link resolves", async ({ page, request }) => {
 
 test("unknown pages return 404", async ({ request }) => {
   expect((await request.get("/no-such-page")).status()).toBe(404);
-  expect((await request.get("/services/no-such-service")).status()).toBe(404);
   expect((await request.get("/insights/no-such-article")).status()).toBe(404);
 });
 

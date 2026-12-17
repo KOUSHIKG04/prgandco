@@ -111,7 +111,7 @@ export function ServiceScroller({
                 className="w-[17.5rem] shrink-0 snap-start sm:w-[20rem]"
               >
                 <Link
-                  href={`/services/${s.slug}`}
+                  href={`/services#${s.slug}`}
                   className="group relative isolate flex h-full flex-col overflow-hidden rounded-card bg-mist p-6 shadow-card transition-colors duration-300 hover:bg-teal-soft focus-visible:bg-teal-soft"
                 >
                   {/* Large faded copy of the doodle as the card's background */}

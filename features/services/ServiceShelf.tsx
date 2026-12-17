@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -23,7 +24,7 @@ import type { Service } from "./services";
 /** Spine heights (rem). The first is the tallest so its long title fits
  * (owner's request, 17 Dec 2026); a spine also grows if its title needs more
  * room (minHeight), so the lettering never runs into the gold rules. */
-const HEIGHTS = [19, 13.5, 15.5, 14, 16, 13.5, 14.75];
+const HEIGHTS = [19, 14.25, 13.5, 15.5, 14, 16, 13.5, 14.75];
 /** Plain cloth-binding colours, like real hardbacks (owner's request, 16 Dec
  * 2026: "normal" book colours, no patterns). All dark enough for the cream
  * lettering (over 7:1). */
@@ -35,6 +36,7 @@ const COLOURS = [
   "#0b4f4e", // deep teal
   "#3b2742", // plum
   "#2b3338", // charcoal
+  "#5a4a1f", // olive
 ];
 /** Light falling on a rounded spine: dark at both edges, a soft highlight
  * just left of centre. Laid over each colour. */
@@ -46,6 +48,35 @@ const GILT = "#c9a95c";
 export function ServiceShelf({ services }: { services: Service[] }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const shelf = useRef<HTMLDivElement>(null);
+
+  // Links to an area (the Services menu, the home page cards) are
+  // "/services#<slug>": open that book and bring the shelf into view. The
+  // separate service pages were removed (owner's request, 17 Dec 2026).
+  useEffect(() => {
+    const open = (slug: string) => {
+      const i = services.findIndex((s) => s.slug === slug);
+      if (i < 0) return;
+      setActive(i);
+      shelf.current?.scrollIntoView({ block: "center" });
+    };
+    const fromHash = () => open(decodeURIComponent(location.hash.slice(1)));
+    // Next.js changes the hash of a link on this same page without a
+    // "hashchange" event, so links to a book are also caught on click.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.(
+        "a[href^='/services#']",
+      );
+      if (a) open(decodeURIComponent(a.getAttribute("href")!.split("#")[1]));
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", fromHash);
+      document.removeEventListener("click", onClick);
+    };
+  }, [services]);
 
   const move = (e: KeyboardEvent, i: number) => {
     const last = services.length - 1;
@@ -74,12 +105,15 @@ export function ServiceShelf({ services }: { services: Service[] }) {
     // (owner's request, 17 Dec 2026); stacked and centred on narrower screens.
     <div className="grid gap-10 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-center xl:gap-14">
       {/* The shelf: scrolls sideways when narrower than the spines. */}
-      <div className="overflow-x-auto rounded-card bg-mist px-6 pt-10 shadow-card ring-1 ring-rule [scrollbar-width:thin]">
+      <div
+        ref={shelf}
+        className="overflow-x-auto rounded-card bg-mist px-6 pt-10 shadow-card ring-1 ring-rule [scrollbar-width:thin]"
+      >
         <div
           role="tablist"
           aria-label="Areas of practice"
           aria-orientation="horizontal"
-          className="mx-auto flex w-max items-end gap-1.5 border-b-[6px] border-ink px-2"
+          className="mx-auto flex w-max items-end gap-1 border-b-[6px] border-ink px-2"
         >
           {services.map((s, i) => {
             const on = i === active;
@@ -104,7 +138,7 @@ export function ServiceShelf({ services }: { services: Service[] }) {
                 onFocus={() => setActive(i)}
                 onKeyDown={(e) => move(e, i)}
                 style={style}
-                className={`relative flex w-[4.25rem] shrink-0 cursor-pointer justify-center overflow-hidden rounded-[4px] px-1.5 py-8 shadow-[2px_0_4px_rgb(0_0_0/0.25)] outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${on ? "-translate-y-4" : "hover:-translate-y-1"}`}
+                className={`relative flex w-[3.875rem] shrink-0 cursor-pointer justify-center overflow-hidden rounded-[4px] px-1.5 py-8 shadow-[2px_0_4px_rgb(0_0_0/0.25)] outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${on ? "-translate-y-4" : "hover:-translate-y-1"}`}
               >
                 {/* Gold rules at the head and the foot. */}
                 {["top-3 border-y", "bottom-4 border-y"].map((pos) => (

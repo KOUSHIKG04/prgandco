@@ -44,15 +44,16 @@ describe("visibility", () => {
     );
   });
 
-  it("publishes the seven practice areas in the firm's order", () => {
+  it("publishes the eight practice areas in the firm's order", () => {
     expect(getServices(false).map((s) => s.slug)).toEqual([
       "audit-assurance",
-      "internal-audit-risk",
-      "taxation-gst",
-      "business-advisory",
-      "accounting-mis",
-      "corporate-llp",
-      "payroll-employment",
+      "internal-audit",
+      "risk-controls-and-governance",
+      "taxation-and-cross-border-advisory",
+      "strategic-finance-and-transaction-advisory",
+      "accounting-and-financial-operations",
+      "corporate-and-llp-advisory",
+      "payroll-and-employment-compliance",
     ]);
   });
 });

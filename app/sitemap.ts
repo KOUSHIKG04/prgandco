@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? ["/about/leadership-team"]
       : []),
     ...(published(getServices()).length ? ["/services"] : []),
-    ...published(getServices()).map((s) => `/services/${s.slug}`),
     ...(published(getArticles()).length ? ["/insights"] : []),
     ...activeCategories().map((c) => `/insights/category/${c.slug}`),
   ];
