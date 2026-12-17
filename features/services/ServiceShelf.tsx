@@ -1,21 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import {
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { ChevronRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/kgcraft-button-variants";
 import type { Service } from "./services";
 
 /**
  * Services as books on a shelf: one spine per practice area, the title set
  * vertically, each spine a different height and cloth colour. Pointing at
  * a spine, moving focus onto it or pressing it lifts it, and the note under
- * the shelf shows that area's summary, scope and a link to its page.
+ * the shelf shows that area's summary and scope (no link button: owner's request, 17 Dec 2026; the pages are in the Services menu).
  * Our own take on the "bookshelf" idea (shadcn.io's about-book-shelf block,
  * whose code was not used), drawn as plain cloth hardbacks. Chosen by the
  * owner over the accordion and a turning-book version (16 Dec 2026). Tabs: the
@@ -23,7 +20,10 @@ import type { Service } from "./services";
  * the HTML (inactive ones hidden), so the content is all in the page.
  */
 
-const HEIGHTS = [21, 19, 22.5, 20, 23, 19.5, 21.5]; // rem
+/** Spine heights (rem). The first is the tallest so its long title fits
+ * (owner's request, 17 Dec 2026); a spine also grows if its title needs more
+ * room (minHeight), so the lettering never runs into the gold rules. */
+const HEIGHTS = [19, 13.5, 15.5, 14, 16, 13.5, 14.75];
 /** Plain cloth-binding colours, like real hardbacks (owner's request, 16 Dec
  * 2026: "normal" book colours, no patterns). All dark enough for the cream
  * lettering (over 7:1). */
@@ -70,19 +70,21 @@ export function ServiceShelf({ services }: { services: Service[] }) {
   };
 
   return (
-    <div>
+    // Shelf on the left, the chosen area's details on the right, from 1280px
+    // (owner's request, 17 Dec 2026); stacked and centred on narrower screens.
+    <div className="grid gap-10 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-center xl:gap-14">
       {/* The shelf: scrolls sideways when narrower than the spines. */}
       <div className="overflow-x-auto rounded-card bg-mist px-6 pt-10 shadow-card ring-1 ring-rule [scrollbar-width:thin]">
         <div
           role="tablist"
           aria-label="Areas of practice"
           aria-orientation="horizontal"
-          className="mx-auto flex w-max items-end gap-2 border-b-[6px] border-ink px-2"
+          className="mx-auto flex w-max items-end gap-1.5 border-b-[6px] border-ink px-2"
         >
           {services.map((s, i) => {
             const on = i === active;
             const style: CSSProperties = {
-              height: `${HEIGHTS[i % HEIGHTS.length]}rem`,
+              minHeight: `${HEIGHTS[i % HEIGHTS.length]}rem`,
               background: `${ROUNDING}, ${COLOURS[i % COLOURS.length]}`,
             };
             return (
@@ -102,7 +104,7 @@ export function ServiceShelf({ services }: { services: Service[] }) {
                 onFocus={() => setActive(i)}
                 onKeyDown={(e) => move(e, i)}
                 style={style}
-                className={`relative flex w-[5.25rem] shrink-0 cursor-pointer justify-center overflow-hidden rounded-[4px] px-2 py-4 shadow-[2px_0_4px_rgb(0_0_0/0.25)] outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${on ? "-translate-y-4" : "hover:-translate-y-1"}`}
+                className={`relative flex w-[4.25rem] shrink-0 cursor-pointer justify-center overflow-hidden rounded-[4px] px-1.5 py-8 shadow-[2px_0_4px_rgb(0_0_0/0.25)] outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${on ? "-translate-y-4" : "hover:-translate-y-1"}`}
               >
                 {/* Gold rules at the head and the foot. */}
                 {["top-3 border-y", "bottom-4 border-y"].map((pos) => (
@@ -118,7 +120,7 @@ export function ServiceShelf({ services }: { services: Service[] }) {
                   aria-hidden="true"
                   className={`absolute inset-x-0 bottom-0 h-1.5 bg-teal transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
                 />
-                <span className="my-6 text-left text-ui leading-snug font-semibold tracking-[0.01em] text-[#f3ead7] [writing-mode:vertical-rl]">
+                <span className="text-left text-label leading-snug font-semibold tracking-[0.01em] text-[#f3ead7] [writing-mode:vertical-rl]">
                   {s.title}
                 </span>
               </button>
@@ -127,44 +129,39 @@ export function ServiceShelf({ services }: { services: Service[] }) {
         </div>
       </div>
 
-      {/* The note under the shelf. */}
-      {services.map((s, i) => (
-        <div
-          key={s.slug}
-          role="tabpanel"
-          id={`shelf-panel-${s.slug}`}
-          aria-labelledby={`shelf-tab-${s.slug}`}
-          hidden={i !== active}
-          className="mt-8"
-        >
-          <h3 className="text-h3 leading-tight">{s.title}</h3>
-          <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-slate">
-            {s.summary}
-          </p>
-          <ul className="mt-5 grid gap-x-8 gap-y-2 text-ui text-charcoal sm:grid-cols-2">
-            {s.scope.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-teal-deep"
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={`/services/${s.slug}`}
-            className={buttonVariants({
-              variant: "outline",
-              size: "sm",
-              className: "mt-6",
-            })}
+      {/* The note beside (or under) the shelf. */}
+      <div>
+        {services.map((s, i) => (
+          <div
+            key={s.slug}
+            role="tabpanel"
+            id={`shelf-panel-${s.slug}`}
+            aria-labelledby={`shelf-tab-${s.slug}`}
+            hidden={i !== active}
+            className="text-center xl:text-left"
           >
-            View {s.title}
-            <ChevronRight aria-hidden className="size-4" />
-          </Link>
-        </div>
-      ))}
+            {/* Centred, with the points in one column, one below the other
+              (owner's request, 17 Dec 2026). */}
+            <h3 className="text-lead leading-tight font-medium xl:text-xl xl:whitespace-nowrap">
+              {s.title}
+            </h3>
+            <p className="mx-auto mt-3 max-w-[60ch] text-base leading-relaxed text-slate xl:mx-0">
+              {s.summary}
+            </p>
+            <ul className="mx-auto mt-4 grid w-fit max-w-full gap-y-2 text-left text-ui text-charcoal xl:mx-0">
+              {s.scope.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-teal-deep"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
