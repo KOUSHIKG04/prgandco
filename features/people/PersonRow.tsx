@@ -24,8 +24,8 @@ export function PersonRow({
     .join("")
     .slice(0, 3);
   return (
-    <article className="grid items-start gap-8 md:grid-cols-[16rem_minmax(0,1fr)] md:items-stretch md:gap-12">
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-64 overflow-hidden rounded-card bg-mist shadow-card ring-1 ring-rule md:mx-0">
+    <article className="grid items-start gap-8 md:grid-cols-[12rem_minmax(0,1fr)] md:items-stretch md:gap-12">
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-48 overflow-hidden rounded-card bg-mist shadow-card ring-1 ring-rule md:mx-0">
         {p.photo ? (
           // Plain <img>: already sized (720 × 900) when added.
           // eslint-disable-next-line @next/next/no-img-element

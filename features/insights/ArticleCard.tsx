@@ -52,7 +52,7 @@ export function ArticleCard({
       <Cover article={article} />
       <div>
         {article.status === "draft" && <DraftBadge className="mb-3" />}
-        <Heading className="font-sans text-xl leading-tight font-medium tracking-[-0.02em] text-balance text-charcoal transition-colors group-hover:text-slate">
+        <Heading className="font-sans text-base leading-tight font-medium tracking-[-0.02em] text-balance text-charcoal transition-colors group-hover:text-slate">
           <Link
             href={`/insights/${article.slug}`}
             className="after:absolute after:inset-0"
