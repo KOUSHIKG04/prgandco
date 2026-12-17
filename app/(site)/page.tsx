@@ -37,11 +37,9 @@ export default function HomePage() {
       />
 
 
-      {/* Order: Hero, Founder, Services, Our practice, How an engagement
-          begins, Insights, contact band (owner's choice, 17 Dec 2026). */}
+      {/* Order: Hero, Services, Our practice, How an engagement begins,
+          Founder, Insights, contact band (owner's choice, 17 Dec 2026). */}
 
-      {/* Founder: photo and profile (replaces the old profile page) */}
-      <FounderSection />
 
       {/* Services scroller */}
       {services.length > 0 && (
@@ -74,6 +72,9 @@ export default function HomePage() {
 
       {/* How an engagement begins (draft copy) */}
       {showSteps && <EngagementSteps />}
+
+      {/* Founder: photo and profile (replaces the old profile page) */}
+      <FounderSection />
 
       {/* Knowledge & Insights — hidden when no article is visible */}
       {articles.length > 0 && (
