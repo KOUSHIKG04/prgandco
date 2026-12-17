@@ -6,7 +6,6 @@ import { EngagementSteps } from "@/features/home/EngagementSteps";
 import { FirmBento } from "@/features/home/FirmBento";
 import { FounderSection } from "@/features/home/FounderSection";
 import { ScrollHero } from "@/features/home/ScrollHero";
-import { PortalMarquee } from "@/features/home/PortalMarquee";
 import { ServiceScroller } from "@/features/home/ServiceScroller";
 import { ArticleCard } from "@/features/insights/ArticleCard";
 import { getArticles } from "@/features/insights/insights";
@@ -37,12 +36,9 @@ export default function HomePage() {
         copy={site.heroCopy ?? undefined}
       />
 
-      {/* Moving band of the official portals under the hero (16 Dec 2026) */}
-      <PortalMarquee />
 
-      {/* Order: Hero, Our practice, Founder, Services, How an engagement
-          begins, Insights, contact band (owner's choice, 14 Dec 2026). */}
-      <FirmBento />
+      {/* Order: Hero, Founder, Services, Our practice, How an engagement
+          begins, Insights, contact band (owner's choice, 17 Dec 2026). */}
 
       {/* Founder: photo and profile (replaces the old profile page) */}
       <FounderSection />
@@ -73,6 +69,9 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Our practice (bento) */}
+      <FirmBento />
+
       {/* How an engagement begins (draft copy) */}
       {showSteps && <EngagementSteps />}
 
@@ -83,7 +82,7 @@ export default function HomePage() {
             <h2 className="text-h3 leading-tight md:text-h2">
               Knowledge &amp; Insights
             </h2>
-            <div className="mt-8 grid gap-4">
+            <div className="mt-10 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {articles.map((a) => (
                 <ArticleCard key={a.slug} article={a} headingLevel={3} />
               ))}
@@ -91,7 +90,7 @@ export default function HomePage() {
             <div className="mt-6 flex justify-end pr-2">
               <Link
                 href="/insights"
-                className="group inline-flex items-center gap-1 text-sm font-medium text-ink"
+                className="group inline-flex items-center gap-1 text-sm font-medium text-charcoal"
               >
                 All insights
                 <ChevronRight

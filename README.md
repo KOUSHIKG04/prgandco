@@ -27,7 +27,7 @@ app/                 Routes only (thin)
 keystatic.config.ts  What the editor can edit (articles, services, About, people, careers) and where it saves
 components/          Site-wide UI: Header, Footer, PageLayout, Breadcrumb, navigation
 features/
-  insights/          Article schema, loader, ArticleCard, CategoryFilter
+  insights/          Article schema, loader, InsightsIndex, ArticleCard, CategoryFilter
   services/          Service schema, loader, ServiceShelf, independence note
   pages/             About / Privacy / Disclaimer loader and TextPage
   contact/           Enquiry form, server action, validation, spam checks, rate limit, email delivery
