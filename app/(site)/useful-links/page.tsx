@@ -24,14 +24,14 @@ export default function UsefulLinksPage() {
               href={l.url}
               rel="noopener noreferrer"
               target="_blank"
-              className="inline-flex items-center gap-2 text-lg font-medium text-ink underline decoration-teal underline-offset-4 hover:decoration-ink"
+              className="inline-flex items-center gap-2 text-lg font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal"
             >
               {l.label}
               <ExternalLink
                 aria-hidden
                 size={15}
                 strokeWidth={1.5}
-                className="text-teal-deep"
+                className="text-charcoal"
               />
               <span className="sr-only">(opens in a new tab)</span>
             </a>

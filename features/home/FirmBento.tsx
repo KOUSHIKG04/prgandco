@@ -47,7 +47,7 @@ export function FirmBento() {
             ))}
           </div>
           <p className="relative text-lg leading-snug md:text-xl">
-            <span className="text-ink">A Chartered Accountancy practice</span>{" "}
+            <span className="text-charcoal">A Chartered Accountancy practice</span>{" "}
             <span className="text-slate">
               providing professional services in accordance with applicable
               statutory and ethical requirements.
@@ -58,15 +58,15 @@ export function FirmBento() {
         {/* Philosophy: the question (wording from content/pages/about.md) */}
         <Link
           href="/about"
-          className="group flex min-h-64 flex-col justify-between gap-6 rounded-card bg-linear-to-b from-ink-soft to-ink to-60% p-7 shadow-card md:p-9"
+          className="group flex min-h-64 flex-col justify-between gap-6 rounded-card bg-ink-glow p-7 shadow-card md:p-9"
         >
           <p className="text-lg leading-snug text-white md:text-xl">
             Everything we do begins with a simple question
           </p>
-          <p className="font-wordmark text-display leading-none text-teal">
+          <p className="font-wordmark text-display leading-none text-white">
             Why?
           </p>
-          <p className="flex items-center gap-2 text-sm text-teal">
+          <p className="flex items-center gap-2 text-sm text-white/80">
             Our philosophy
             <ChevronRight
               aria-hidden
@@ -85,7 +85,7 @@ export function FirmBento() {
             className="pointer-events-none absolute -right-8 -bottom-14 -z-10 w-56 -rotate-12 opacity-[0.07]"
           />
           <p className="text-lg leading-snug md:text-xl">
-            <span className="block font-semibold text-ink">The principles</span>
+            <span className="block font-semibold text-charcoal">The principles</span>
             <span className="block text-slate">that guide our practice.</span>
           </p>
           <PrincipleRotator />
@@ -109,7 +109,7 @@ export function FirmBento() {
               className="max-h-full w-auto"
             />
           </span>
-          <p className="text-lg leading-snug text-ink md:text-xl">
+          <p className="text-lg leading-snug text-charcoal md:text-xl">
             Work follows the Code of Ethics and the Standards issued by the
             Institute of Chartered Accountants of India.
           </p>
@@ -127,7 +127,7 @@ export function FirmBento() {
               className="pointer-events-none absolute -top-4 -right-6 -z-10 w-40 opacity-[0.07]"
             />
             <p className="text-xl leading-snug">
-              <span className="block font-semibold text-ink">
+              <span className="block font-semibold text-charcoal">
                 Official portals.
               </span>
               <span className="block text-slate">Where filings are made.</span>

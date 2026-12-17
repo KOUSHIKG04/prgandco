@@ -31,7 +31,7 @@ export function EngagementSteps() {
         <li>
           <Link
             href="/contact"
-            className="group relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card p-6 text-ink shadow-card transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+            className="group relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card p-6 text-charcoal shadow-card transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
             style={sceneBackground}
           >
             <span className="text-xl leading-snug font-medium">
@@ -44,11 +44,11 @@ export function EngagementSteps() {
               aria-hidden="true"
               className="pointer-events-none absolute -right-6 -bottom-6 -z-10 w-40 -rotate-12 opacity-[0.12]"
             />
-            <span className="mt-auto flex items-center gap-2 pt-6 text-label leading-relaxed text-ink">
+            <span className="mt-auto flex items-center gap-2 pt-6 text-label leading-relaxed text-charcoal">
               Enquiries by email or phone
               <span
                 aria-hidden="true"
-                className="grid size-6 shrink-0 place-items-center rounded-btn bg-white text-teal-deep"
+                className="grid size-6 shrink-0 place-items-center rounded-btn bg-white text-charcoal"
               >
                 <ChevronRight
                   size={14}
@@ -66,7 +66,7 @@ export function EngagementSteps() {
               {i + 1}
             </span>
             <div className="relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card bg-mist p-6 shadow-card">
-              <h3 className="pr-4 text-xl leading-snug font-medium text-ink">
+              <h3 className="pr-4 text-xl leading-snug font-medium text-charcoal">
                 {step.title}
               </h3>
               {/* eslint-disable-next-line @next/next/no-img-element */}

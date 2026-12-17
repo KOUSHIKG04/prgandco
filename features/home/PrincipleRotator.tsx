@@ -68,7 +68,7 @@ export function PrincipleRotator() {
             }
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="font-semibold text-ink">{current.word}</span>{" "}
+            <span className="font-semibold text-charcoal">{current.word}</span>{" "}
             <span className="text-slate">{current.rest}</span>
           </motion.p>
         </AnimatePresence>

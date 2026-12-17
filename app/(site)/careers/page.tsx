@@ -38,7 +38,7 @@ export default function CareersPage() {
           {vacancies.map((v) => (
             <li key={v.slug} className="border-b border-rule py-8">
               <h2 className="text-2xl">{v.title}</h2>
-              <p className="mt-1 text-sm text-teal-deep">{v.location}</p>
+              <p className="mt-1 text-sm text-charcoal">{v.location}</p>
               <div
                 className="prose-firm mt-4 max-w-[65ch] [&>:first-child]:mt-0"
                 dangerouslySetInnerHTML={{ __html: renderMarkdown(v.body) }}

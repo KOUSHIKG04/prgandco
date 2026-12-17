@@ -29,7 +29,7 @@ export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
                 ) : c.href ? (
                   <BreadcrumbLink
                     render={<Link href={c.href} />}
-                    className="hover:text-ink hover:underline"
+                    className="hover:text-charcoal hover:underline"
                   >
                     {c.label}
                   </BreadcrumbLink>
@@ -37,7 +37,7 @@ export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
                   <span>{c.label}</span>
                 )}
               </BreadcrumbItem>
-              {!last && <BreadcrumbSeparator className="text-teal" />}
+              {!last && <BreadcrumbSeparator className="text-slate" />}
             </Fragment>
           );
         })}

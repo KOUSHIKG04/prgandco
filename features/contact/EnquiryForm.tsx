@@ -64,7 +64,7 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
     >
       {!enabled && (
         <p className="mb-6 rounded-card border border-rule bg-mist px-4 py-3 text-sm leading-relaxed text-charcoal">
-          <strong className="font-semibold text-ink">
+          <strong className="font-semibold text-charcoal">
             The enquiry form is not yet active.
           </strong>{" "}
           Messages cannot be sent through this website at present.
@@ -102,7 +102,7 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
         />
 
         <Field data-invalid={errors.message ? true : undefined}>
-          <FieldLabel htmlFor="message" className="text-ink">
+          <FieldLabel htmlFor="message" className="text-charcoal">
             Message
           </FieldLabel>
           <FieldDescription id="message-hint">
@@ -200,7 +200,7 @@ export function EnquiryForm({ enabled }: { enabled: boolean }) {
 
       <div aria-live="polite" role="status" className="mt-6 min-h-6 text-sm">
         {message && (
-          <p className={success ? "text-primary" : "text-destructive"}>
+          <p className={success ? "text-charcoal" : "text-destructive"}>
             {message}
           </p>
         )}
@@ -228,7 +228,7 @@ function TextField({
 }) {
   return (
     <Field data-invalid={error ? true : undefined}>
-      <FieldLabel htmlFor={name} className="text-ink">
+      <FieldLabel htmlFor={name} className="text-charcoal">
         {label}{" "}
         {optional && (
           <span className="font-normal text-muted-foreground">(optional)</span>

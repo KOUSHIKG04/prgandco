@@ -29,7 +29,7 @@ export function Footer() {
                   href={site.contact.linkedin}
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="flex text-slate transition-colors hover:text-ink"
+                  className="flex text-slate transition-colors hover:text-charcoal"
                 >
                   <LinkedInIcon />
                   <span className="sr-only">
@@ -42,7 +42,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-slate transition-colors hover:text-ink"
+                  className="text-slate transition-colors hover:text-charcoal"
                 >
                   {item.label}
                 </Link>
@@ -69,7 +69,7 @@ export function Footer() {
             href="https://kousshiikg.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 align-bottom font-medium text-charcoal transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-1.5 align-bottom font-medium text-charcoal transition-colors hover:text-charcoal"
           >
             <span className="underline-offset-4 group-hover:underline">
               KOUSHIK G

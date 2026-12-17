@@ -101,7 +101,7 @@ export default async function ServicePage({
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    className="text-charcoal hover:text-ink hover:underline"
+                    className="text-charcoal hover:text-charcoal hover:underline"
                   >
                     {s.title}
                   </Link>

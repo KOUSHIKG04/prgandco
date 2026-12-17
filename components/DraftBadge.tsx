@@ -8,8 +8,8 @@ export function DraftBadge({
 }) {
   const colours =
     tone === "dark"
-      ? "border-teal text-teal"
-      : "border-teal-deep text-teal-deep";
+      ? "border-white/40 text-white"
+      : "border-charcoal text-charcoal";
   return (
     <span
       className={`inline-flex items-center border px-2 py-0.5 text-label font-medium tracking-normal ${colours} ${className}`}

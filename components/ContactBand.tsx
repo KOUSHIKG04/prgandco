@@ -25,10 +25,10 @@ export function ContactBand() {
         <div className="md:py-6">
           <h2
             id="contact-band"
-            className="max-w-xl text-h3 leading-tight font-medium tracking-[-0.02em] text-ink sm:text-h2"
+            className="max-w-xl text-h3 leading-tight font-medium tracking-[-0.02em] text-charcoal sm:text-h2"
           >
             Contact the office.
-            <span className="block text-teal-deep">
+            <span className="block text-charcoal">
               Enquiries by email or phone.
             </span>
           </h2>

@@ -132,11 +132,11 @@ export function ServiceScroller({
                         className="max-h-full w-auto"
                       />
                     </span>
-                    <span className="grid size-9 place-items-center rounded-btn bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="grid size-9 place-items-center rounded-btn bg-white text-charcoal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       <ChevronRight aria-hidden size={18} strokeWidth={1.5} />
                     </span>
                   </div>
-                  <h3 className="mt-12 text-xl font-normal text-ink">
+                  <h3 className="mt-12 text-xl font-normal text-charcoal">
                     {s.title}
                   </h3>
                   <p className="eyebrow mt-3 leading-relaxed text-slate">

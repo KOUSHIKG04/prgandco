@@ -24,7 +24,7 @@ export function PortalChip({
 }) {
   return (
     <span
-      className={`portal-chip flex items-center justify-center gap-2 rounded-btn px-3 font-medium whitespace-nowrap text-ink ${className}`}
+      className={`portal-chip flex items-center justify-center gap-2 rounded-btn px-3 font-medium whitespace-nowrap text-charcoal ${className}`}
     >
       {l.logo &&
         (l.logo.crop ? (

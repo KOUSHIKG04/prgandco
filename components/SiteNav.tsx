@@ -70,7 +70,7 @@ function SectionMenu({
             <DropdownMenuItem
               key={`${child.href}-${child.label}`}
               render={<Link href={child.href} />}
-              className={`${split && i === 0 ? "col-span-2 p-3" : split ? "px-3 py-2" : "p-3"} min-w-0 cursor-pointer flex-col items-stretch gap-1 rounded-card! text-ink hover:bg-muted focus:bg-muted focus:text-ink data-highlighted:bg-muted ${
+              className={`${split && i === 0 ? "col-span-2 p-3" : split ? "px-3 py-2" : "p-3"} min-w-0 cursor-pointer flex-col items-stretch gap-1 rounded-card! text-charcoal hover:bg-muted focus:bg-muted focus:text-charcoal data-highlighted:bg-muted ${
                 pathname === child.href ? "bg-muted" : ""
               }`}
             >
@@ -90,7 +90,7 @@ function SectionMenu({
             <DropdownMenuSeparator className="-mx-2 my-2 bg-rule" />
             <DropdownMenuItem
               render={<Link href={item.all.href} />}
-              className="cursor-pointer justify-between rounded-card! px-3 py-2.5 text-sm font-medium text-teal-deep hover:bg-muted focus:bg-muted focus:text-ink data-highlighted:bg-muted"
+              className="cursor-pointer justify-between rounded-card! px-3 py-2.5 text-sm font-medium text-charcoal hover:bg-muted focus:bg-muted focus:text-charcoal data-highlighted:bg-muted"
             >
               {item.all.label}
               <ChevronRight aria-hidden size={15} strokeWidth={1.75} />
@@ -141,8 +141,8 @@ function MobileSection({
         href={child.href}
         aria-current={current ? "page" : undefined}
         onClick={onNavigate}
-        className={`flex min-h-11 min-w-0 flex-col justify-center gap-0.5 rounded-btn ${compact ? "px-2" : "px-3"} py-2 leading-snug transition-colors hover:bg-muted hover:text-ink ${
-          current ? "bg-muted text-ink" : "text-charcoal"
+        className={`flex min-h-11 min-w-0 flex-col justify-center gap-0.5 rounded-btn ${compact ? "px-2" : "px-3"} py-2 leading-snug transition-colors hover:bg-muted hover:text-charcoal ${
+          current ? "bg-muted text-charcoal" : "text-charcoal"
         }`}
       >
         <span className="truncate text-ui">
@@ -216,8 +216,8 @@ export function SiteNav({ items }: { items: NavItem[] }) {
           .filter((item) => item.href !== "/contact")
           .map((item) => {
             const active = isActive(pathname, item.href);
-            const cls = `inline-flex items-center rounded-btn px-3 py-1 text-ui transition-colors outline-none hover:bg-muted hover:text-ink focus-visible:bg-muted focus-visible:text-ink data-popup-open:bg-muted data-popup-open:text-ink ${
-              active ? "bg-muted text-ink" : "text-slate"
+            const cls = `inline-flex items-center rounded-btn px-3 py-1 text-ui transition-colors outline-none hover:bg-muted hover:text-charcoal focus-visible:bg-muted focus-visible:text-charcoal data-popup-open:bg-muted data-popup-open:text-charcoal ${
+              active ? "bg-muted text-charcoal" : "text-slate"
             }`;
             return (
               <li key={item.href}>
@@ -258,14 +258,14 @@ export function SiteNav({ items }: { items: NavItem[] }) {
           side="right"
           className="w-[88%]! max-w-sm overflow-y-auto overscroll-contain pb-6 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
         >
-          <SheetTitle className="px-6 pt-6 pb-2 text-label font-medium text-teal-deep">
+          <SheetTitle className="px-6 pt-6 pb-2 font-sans text-label font-medium text-charcoal">
             Menu
           </SheetTitle>
           <ul className="flex flex-col gap-1 px-3">
             {items.map((item) => {
               const active = isActive(pathname, item.href);
-              const row = `flex min-h-12 w-full items-center rounded-btn px-3 text-base transition-colors outline-none hover:bg-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted ${
-                active ? "bg-muted font-medium text-ink" : "text-charcoal"
+              const row = `flex min-h-12 w-full items-center rounded-btn px-3 text-base transition-colors outline-none hover:bg-muted hover:text-charcoal focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted ${
+                active ? "bg-muted font-medium text-charcoal" : "text-charcoal"
               }`;
               return (
                 <li key={item.href}>

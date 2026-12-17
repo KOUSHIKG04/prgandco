@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 /** Office column links: underlined only on hover or keyboard focus (owner's
  * request, 14 Dec 2026); the rest of the site keeps the `.link` underline. */
 const hoverLink =
-  "text-ink decoration-teal decoration-1 underline-offset-4 outline-none hover:underline focus-visible:underline focus-visible:decoration-2";
+  "text-charcoal decoration-charcoal/30 decoration-1 underline-offset-4 outline-none hover:underline focus-visible:underline focus-visible:decoration-2";
 
 export default function ContactPage() {
   const { contact } = site;
@@ -144,7 +144,7 @@ function Detail({
 }) {
   return (
     <li className="flex gap-3">
-      <span className="mt-0.5 text-teal-deep">{icon}</span>
+      <span className="mt-0.5 text-charcoal">{icon}</span>
       <div>
         <p className="text-label text-slate">{label}</p>
         <div className="mt-1 text-charcoal">{children}</div>
