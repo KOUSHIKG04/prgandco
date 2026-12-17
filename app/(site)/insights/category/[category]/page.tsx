@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
-import { PageLayout } from "@/components/PageLayout";
-import { ArticleCard } from "@/features/insights/ArticleCard";
-import { CategoryFilter } from "@/features/insights/CategoryFilter";
+import { InsightsIndex } from "@/features/insights/InsightsIndex";
 import { activeCategories, getArticles } from "@/features/insights/insights";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,19 +34,14 @@ export default async function CategoryPage({
   const articles = getArticles().filter((a) => a.category === category.slug);
 
   return (
-    <PageLayout
+    <InsightsIndex
       title={category.label}
       crumbs={[
         { label: "Insights", href: "/insights" },
         { label: category.label },
       ]}
-    >
-      <CategoryFilter current={category.slug} />
-      <div className="grid gap-4">
-        {articles.map((a) => (
-          <ArticleCard key={a.slug} article={a} />
-        ))}
-      </div>
-    </PageLayout>
+      articles={articles}
+      current={category.slug}
+    />
   );
 }

@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
-import { PageLayout } from "@/components/PageLayout";
-import { ArticleCard } from "@/features/insights/ArticleCard";
-import { CategoryFilter } from "@/features/insights/CategoryFilter";
+import { InsightsIndex } from "@/features/insights/InsightsIndex";
 import { getArticles } from "@/features/insights/insights";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,17 +15,12 @@ export default function InsightsPage() {
   if (articles.length === 0) notFound();
 
   return (
-    <PageLayout
+    <InsightsIndex
       title="Knowledge & Insights"
-      crumbs={[{ label: "Insights" }]}
       intro="Educational articles for general information. They are not professional advice; each shows when it was last reviewed."
-    >
-      <CategoryFilter current={null} />
-      <div className="grid gap-4">
-        {articles.map((a) => (
-          <ArticleCard key={a.slug} article={a} />
-        ))}
-      </div>
-    </PageLayout>
+      crumbs={[{ label: "Insights" }]}
+      articles={articles}
+      current={null}
+    />
   );
 }
