@@ -31,7 +31,7 @@ export function ProfileCard({
       href={href}
       className={`block text-lg font-semibold outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:ring-2 ${
         variant === "below"
-          ? "text-ink focus-visible:after:ring-teal-deep"
+          ? "text-charcoal focus-visible:after:ring-teal-deep"
           : "text-white focus-visible:after:ring-white focus-visible:after:ring-inset"
       }`}
     >
@@ -39,7 +39,7 @@ export function ProfileCard({
     </Link>
   ) : (
     <span
-      className={`block text-lg font-semibold ${variant === "below" ? "text-ink" : "text-white"}`}
+      className={`block text-lg font-semibold ${variant === "below" ? "text-charcoal" : "text-white"}`}
     >
       {person.name}
     </span>
@@ -78,10 +78,10 @@ export function ProfileCard({
       className={`group relative w-full overflow-hidden rounded-card shadow-card ring-1 ring-rule ${className}`}
     >
       <Photo person={person} zoom={Boolean(href)} full />
-      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-ink/90 via-ink/50 to-transparent px-5 pt-16 pb-4">
+      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-logo/90 via-logo/50 to-transparent px-5 pt-16 pb-4">
         <span>
           {name}
-          <span className="mt-0.5 block text-sm text-teal-soft">
+          <span className="mt-0.5 block text-sm text-white/80">
             {person.role}
           </span>
         </span>
@@ -101,16 +101,18 @@ function Photo({
   zoom: boolean;
   /** Load at once with high priority (the Leadership team page cards). */
   eager?: boolean;
-  /** Home page Founder section: the uncropped photo, at its own shape, when there is one. */
+  /** Home page Founder section: the uncropped photo, at its own shape, when
+   * there is one, trimmed a little at the top and foot (3:4; owner's
+   * request, 17 Dec 2026). */
   full?: boolean;
 }) {
   if (!person.photo) {
     return (
       <div
         aria-hidden="true"
-        className="grid aspect-[4/5] w-full place-items-center bg-linear-to-b from-ink-soft to-ink"
+        className="grid aspect-[4/5] w-full place-items-center bg-ink-glow"
       >
-        <span className="font-wordmark text-display text-teal">
+        <span className="font-wordmark text-display text-white">
           {initials(person.name)}
         </span>
       </div>
@@ -132,7 +134,7 @@ function Photo({
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       decoding="async"
-      className={`${uncropped ? "h-auto" : "aspect-[4/5]"} w-full bg-mist object-cover ${zoom ? "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
+      className={`${uncropped ? "aspect-[3/4]" : "aspect-[4/5]"} w-full bg-mist object-cover ${zoom ? "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
     />
   );
 }

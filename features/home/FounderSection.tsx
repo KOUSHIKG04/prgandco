@@ -6,8 +6,8 @@ import { renderMarkdown } from "@/lib/content";
  * Home page: the founder's photo and profile (owner's request, 14 Dec 2026;
  * replaces the separate profile page). Layout after the owner's reference: a
  * large photo on the left, with the name, designation and LinkedIn on it
- * (the "overlay" profile card), and the profile on the right, under the
- * section heading as in the other home page sections. Shows the people whose
+ * (the "overlay" profile card), and the section heading and profile on the
+ * right (owner's request, 17 Dec 2026; on phones the heading comes first). Shows the people whose
  * content file has `homeProfile: true`.
  */
 export function FounderSection() {
@@ -20,20 +20,25 @@ export function FounderSection() {
       aria-labelledby="home-founder"
       className="container-page scroll-mt-24 pb-20 md:pb-28"
     >
-      <h2 id="home-founder" className="mb-8 text-h3 leading-tight md:text-h2">
-        Founder
-      </h2>
-      {people.map((person) => {
+      {people.map((person, i) => {
         return (
           <div
             key={person.slug}
-            className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+            className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"
           >
+            {i === 0 && (
+              <h2
+                id="home-founder"
+                className="text-h3 leading-tight md:text-h2 lg:col-start-2"
+              >
+                Founder
+              </h2>
+            )}
             <ProfileCard
               person={person}
-              className="self-start lg:sticky lg:top-24"
+              className="mx-auto max-w-sm lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-none"
             />
-            <div>
+            <div className="lg:col-start-2">
               {person.body && (
                 <div
                   lang="en"
