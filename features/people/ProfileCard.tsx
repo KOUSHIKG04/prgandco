@@ -101,9 +101,8 @@ function Photo({
   zoom: boolean;
   /** Load at once with high priority (the Leadership team page cards). */
   eager?: boolean;
-  /** Home page Founder section: the uncropped photo, at its own shape, when
-   * there is one, trimmed a little at the top and foot (3:4; owner's
-   * request, 17 Dec 2026). */
+  /** Home page Founder section: the full photo (3:4, white background;
+   * owner's request, 17 Dec 2026), when there is one. */
   full?: boolean;
 }) {
   if (!person.photo) {
@@ -121,13 +120,13 @@ function Photo({
   const uncropped = full && person.photoFull;
   return (
     // Plain <img>: photos are already sized (720 × 900; the full photo is
-    // 720 px wide at its own height, 720 × 1181).
+    // 720 × 960, on a white background; supplied 17 Dec 2026).
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={(uncropped ? person.photoFull : person.photo) ?? undefined}
       alt={person.photoAlt ?? ""}
       width={720}
-      height={uncropped ? 1181 : 900}
+      height={uncropped ? 960 : 900}
       // Photo cards on the Leadership team page are the page's content:
       // fetched first. Elsewhere (the home page Founder section, further
       // down) they load as they come near the screen.

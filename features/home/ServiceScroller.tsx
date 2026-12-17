@@ -14,17 +14,6 @@ function stickyTop(sectionHeight: number) {
   return Math.max(96, (window.innerHeight - sectionHeight) / 2);
 }
 
-/** The owner's hand-drawn doodles (design/doodles), one per practice area. */
-const doodles: Record<string, string> = {
-  "audit-assurance": "audit-stamp",
-  "internal-audit-risk": "review",
-  "taxation-gst": "tax-document",
-  "corporate-llp": "signature",
-  "business-advisory": "growth",
-  "accounting-mis": "ledger",
-  "payroll-employment": "coins",
-};
-
 /**
  * Horizontally scrolling service cards.
  * On desktop (fine pointer, motion allowed) the section holds still in the
@@ -104,7 +93,6 @@ export function ServiceScroller({
           className={`-mx-5 flex ${linked ? "" : "snap-x snap-mandatory"} scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 lg:scroll-px-10 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden`}
         >
           {services.map((s) => {
-            const doodle = `/doodles/${doodles[s.slug] ?? "calculator"}.svg`;
             return (
               <li
                 key={s.slug}
@@ -114,24 +102,8 @@ export function ServiceScroller({
                   href={`/services#${s.slug}`}
                   className="group relative isolate flex h-full flex-col overflow-hidden rounded-card bg-mist p-6 shadow-card transition-colors duration-300 hover:bg-teal-soft focus-visible:bg-teal-soft"
                 >
-                  {/* Large faded copy of the doodle as the card's background */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={doodle}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-8 -bottom-8 -z-10 w-44 -rotate-12 opacity-[0.12] transition-opacity group-hover:opacity-[0.18] group-focus-visible:opacity-[0.18]"
-                  />
-                  <div className="flex items-start justify-between">
-                    <span className="doodle-tile size-16 p-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={doodle}
-                        alt=""
-                        aria-hidden="true"
-                        className="max-h-full w-auto"
-                      />
-                    </span>
+                  {/* No doodles on these cards (owner's request, 17 Dec 2026). */}
+                  <div className="flex justify-end">
                     <span className="grid size-9 place-items-center rounded-btn bg-white text-charcoal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       <ChevronRight aria-hidden size={18} strokeWidth={1.5} />
                     </span>

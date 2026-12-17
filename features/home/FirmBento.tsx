@@ -1,24 +1,13 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { CaIndiaMark } from "@/components/CaIndiaMark";
-import { site } from "@/config/site";
-import { PortalChip, portalChips } from "./PortalChip";
 import { PrincipleRotator } from "./PrincipleRotator";
 
-/** The owner's hand-drawn doodles (design/doodles), spread across the top of the firm tile. */
-const DOODLES = [
-  { src: "/doodles/checklist.svg", tilt: "-rotate-6" },
-  { src: "/doodles/calculator.svg", tilt: "mt-4 rotate-3" },
-  { src: "/doodles/audit-stamp.svg", tilt: "mt-6 rotate-6" },
-  { src: "/doodles/pie-chart.svg", tilt: "-rotate-3" },
-  { src: "/doodles/coins.svg", tilt: "mt-5 rotate-3" },
-];
-
 /**
- * Home-page bento: the firm (hero), the philosophy's question and principles
- * (from the approved About text), the ICAI standards (statement) and the
- * official portals (collection). Only confirmed firm facts; no claims or figures about
- * clients or results. Each tile says one thing once.
+ * Home-page bento: the philosophy's question and principles (from the
+ * approved About text). The firm, ICAI standards and official portals tiles
+ * were removed at the owner's request (17 Dec 2026). No claims or figures
+ * about clients or results.
  */
 export function FirmBento() {
   return (
@@ -29,30 +18,21 @@ export function FirmBento() {
       <h2 id="home-firm" className="mb-8 text-h3 leading-tight md:text-h2">
         Our practice
       </h2>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {/* Hero: the firm */}
-        <div className="relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-card bg-mist p-7 shadow-card md:col-span-2 md:p-9">
-          <div
-            aria-hidden="true"
-            className="mb-auto flex items-start justify-between gap-2 pb-6"
-          >
-            {DOODLES.map((d) => (
-              <span
-                key={d.src}
-                className={`doodle-tile size-14 p-2 sm:size-20 sm:p-2.5 md:size-24 md:p-3 ${d.tilt}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={d.src} alt="" className="max-h-full w-auto" />
-              </span>
-            ))}
-          </div>
-          <p className="relative text-lg leading-snug md:text-xl">
-            <span className="text-charcoal">A Chartered Accountancy practice</span>{" "}
-            <span className="text-slate">
-              providing professional services in accordance with applicable
-              statutory and ethical requirements.
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* Philosophy: the principles (wording from content/pages/about.md) */}
+        <div className="relative isolate flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-card bg-mist p-7 shadow-card md:p-9">
+          {/* CA India mark as a large faded background (needs the firm's approval) */}
+          <CaIndiaMark
+            decorative
+            className="pointer-events-none absolute -right-8 -bottom-14 -z-10 w-56 -rotate-12 opacity-[0.07]"
+          />
+          <p className="text-lg leading-snug md:text-xl">
+            <span className="block font-semibold text-charcoal">
+              The principles
             </span>
+            <span className="block text-slate">that guide our practice.</span>
           </p>
+          <PrincipleRotator />
         </div>
 
         {/* Philosophy: the question (wording from content/pages/about.md) */}
@@ -66,7 +46,7 @@ export function FirmBento() {
           <p className="font-wordmark text-display leading-none text-white">
             Why?
           </p>
-          <p className="flex items-center gap-2 text-sm text-white/80">
+          <p className="flex items-center gap-2 self-end text-sm text-white/80">
             Our philosophy
             <ChevronRight
               aria-hidden
@@ -76,71 +56,6 @@ export function FirmBento() {
             />
           </p>
         </Link>
-
-        {/* Philosophy: the principles (wording from content/pages/about.md) */}
-        <div className="relative isolate flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-card bg-mist p-7 shadow-card md:p-9">
-          {/* CA India mark as a large faded background (needs the firm's approval) */}
-          <CaIndiaMark
-            decorative
-            className="pointer-events-none absolute -right-8 -bottom-14 -z-10 w-56 -rotate-12 opacity-[0.07]"
-          />
-          <p className="text-lg leading-snug md:text-xl">
-            <span className="block font-semibold text-charcoal">The principles</span>
-            <span className="block text-slate">that guide our practice.</span>
-          </p>
-          <PrincipleRotator />
-        </div>
-
-        {/* Statement: the standards */}
-        <div className="relative isolate flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-card border border-rule bg-white p-7 shadow-card md:p-9">
-          {/* Scales doodle on a raised tile, and a large faded copy behind */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/doodles/scales.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-8 -bottom-8 -z-10 w-48 -rotate-12 opacity-[0.12]"
-          />
-          <span className="doodle-tile size-16 p-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/doodles/scales.svg"
-              alt=""
-              className="max-h-full w-auto"
-            />
-          </span>
-          <p className="text-lg leading-snug text-charcoal md:text-xl">
-            Work follows the Code of Ethics and the Standards issued by the
-            Institute of Chartered Accountants of India.
-          </p>
-        </div>
-
-        {/* Collection: official portals */}
-        {site.usefulLinks.length > 0 && (
-          <div className="relative isolate flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-card bg-mist p-7 shadow-card md:p-9">
-            {/* Large faded GST emblem behind (same file as the GST chip) */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/portals/gst-emblem.svg"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-4 -right-6 -z-10 w-40 opacity-[0.07]"
-            />
-            <p className="text-xl leading-snug">
-              <span className="block font-semibold text-charcoal">
-                Official portals.
-              </span>
-              <span className="block text-slate">Where filings are made.</span>
-            </p>
-            <ul className="flex flex-wrap gap-2.5">
-              {portalChips.map((l) => (
-                <li key={l.url} className="flex-auto">
-                  <PortalChip portal={l} className="h-10 w-full text-sm" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
     </section>
   );

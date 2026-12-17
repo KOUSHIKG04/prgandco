@@ -18,14 +18,14 @@ export function ContactBand() {
       className="container-page pt-8 pb-16 md:pb-20"
     >
       <div
-        className="relative isolate grid items-center gap-6 overflow-hidden rounded-card border border-rule px-7 shadow-card pt-12 sm:px-12 md:grid-cols-[1fr_1.1fr] md:py-10"
+        className="relative isolate grid items-center gap-6 overflow-hidden rounded-card border border-rule px-7 shadow-card pt-12 sm:px-12 lg:grid-cols-[1.3fr_1fr] md:py-10"
         style={sceneBackground}
       >
         <SceneShapes />
         <div className="md:py-6">
           <h2
             id="contact-band"
-            className="max-w-xl text-h3 leading-tight font-medium tracking-[-0.02em] text-charcoal sm:text-h2"
+            className="max-w-xl text-xl leading-tight font-medium tracking-[-0.02em] text-charcoal sm:text-2xl lg:text-3xl"
           >
             Contact the office.
             <span className="block text-charcoal">

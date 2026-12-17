@@ -22,23 +22,26 @@ export function FounderSection() {
     >
       {people.map((person, i) => {
         return (
+          // The photo on the left, the heading and profile beside it, centred
+          // on the photo's height, with no outer card (owner's request, 17 Dec
+          // 2026, after a white and a light card were tried).
           <div
             key={person.slug}
-            className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"
+            className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[20rem_minmax(0,1fr)]"
           >
-            {i === 0 && (
-              <h2
-                id="home-founder"
-                className="text-h3 leading-tight md:text-h2 lg:col-start-2"
-              >
-                Founder
-              </h2>
-            )}
             <ProfileCard
               person={person}
-              className="mx-auto max-w-sm lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-none"
+              className="mx-auto max-w-sm lg:mx-0 lg:max-w-none"
             />
-            <div className="lg:col-start-2">
+            <div>
+              {i === 0 && (
+                <h2
+                  id="home-founder"
+                  className="mb-6 text-h3 leading-tight md:text-h2"
+                >
+                  Founder
+                </h2>
+              )}
               {person.body && (
                 <div
                   lang="en"

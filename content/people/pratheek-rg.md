@@ -7,7 +7,7 @@ group: founder
 homeProfile: true
 linkedin: https://www.linkedin.com/in/pratheek-r-g/
 photo: /images/people/pratheek-rg/photo.webp
-photoFull: /images/people/pratheek-rg/full.webp
+photoFull: /images/people/pratheek-rg/founder.webp
 photoAlt: Pratheek RG, in a navy suit and light blue shirt
 shortProfile: |-
   Pratheek R G, **Chartered Accountant** and **Founder of PRG & Co.**, has professional experience in **audit, taxation and business consultancy**.

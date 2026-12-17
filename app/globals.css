@@ -154,21 +154,6 @@
    * scene's chips and cards.
    */
   /*
-   * Raised portal chips in the home bento (ICAI, GST, MCA, Income Tax, CBIC):
-   * white with a faint vertical gradient, a light top edge, a hairline ring
-   * and a soft layered shadow, after the doodle tiles.
-   */
-  .portal-chip {
-    background: linear-gradient(180deg, #ffffff, #f8fafa);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      inset 0 -1px 0 rgb(21 21 21 / 0.03),
-      0 0 0 1px rgb(21 21 21 / 0.07),
-      0 1px 2px rgb(21 21 21 / 0.05),
-      0 8px 16px -10px rgb(21 21 21 / 0.25);
-  }
-
-  /*
    * Round "1st", "2nd", "3rd" badges on the engagement step cards: a softly
    * lit ink gradient, a light top edge, a white ring with a fine outline and
    * a layered shadow.

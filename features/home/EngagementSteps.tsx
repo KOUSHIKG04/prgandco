@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { DraftBadge } from "@/components/DraftBadge";
 import { site } from "@/config/site";
-import { sceneBackground } from "@/components/scenes/Scene";
 
 /** The owner's doodles (public/doodles), one per step. */
 const STEP_DOODLES = ["review", "checklist", "signature"];
@@ -10,7 +9,7 @@ const STEP_DOODLES = ["review", "checklist", "signature"];
 /*
  * "How an engagement begins": four simple cards in a row, after the owner's
  * reference (service cards with the title top left, a small dark mark top
- * right and the text at the bottom). One solid teal card links to Contact;
+ * right and the text at the bottom). One dark green (bg-ink-glow, white text) card links to Contact;
  * the three steps are light cards with a round "1", "2", "3" badge
  * centred on the top-right corner (half outside the card).
  */
@@ -31,20 +30,12 @@ export function EngagementSteps() {
         <li>
           <Link
             href="/contact"
-            className="group relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card p-6 text-charcoal shadow-card transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
-            style={sceneBackground}
+            className="group relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card bg-ink-glow p-6 text-white shadow-card transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
           >
             <span className="text-xl leading-snug font-medium">
               Contact the office
             </span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/doodles/advisor.svg"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -bottom-6 -z-10 w-40 -rotate-12 opacity-[0.12]"
-            />
-            <span className="mt-auto flex items-center gap-2 pt-6 text-label leading-relaxed text-charcoal">
+            <span className="mt-auto flex items-center gap-2 pt-6 text-label leading-relaxed text-white/80">
               Enquiries by email or phone
               <span
                 aria-hidden="true"
