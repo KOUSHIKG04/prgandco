@@ -36,6 +36,10 @@ const personSchema = z.object({
   /** Uncropped photo for the home page Founder section (720 px wide, any height); falls back
    * to `photo`. Owner's request, 14 Dec 2026. */
   photoFull: optionalText,
+  /** Shorter profile for the Leadership team page (Markdown; blank lines
+   * between paragraphs). Falls back to the full profile. Owner's request,
+   * 16 Dec 2026. */
+  shortProfile: optionalText,
 });
 
 export type Person = ReturnType<typeof getPeople>[number];

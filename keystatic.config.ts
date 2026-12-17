@@ -209,6 +209,12 @@ export default config({
           directory: "public/images/people",
           publicPath: "/images/people/",
         }),
+        shortProfile: fields.text({
+          label: "Short profile (Leadership team page)",
+          description:
+            "Optional. A shorter profile shown on the Leadership team page. Leave a blank line between paragraphs. Without it, the full profile below is used.",
+          multiline: true,
+        }),
         photoAlt: fields.text({
           label: "Photo description",
           description:
