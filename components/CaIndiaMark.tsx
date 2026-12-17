@@ -5,7 +5,7 @@
  * before launch (see docs/HANDOVER.md).
  */
 const palettes = {
-  mono: { stroke: "#1b2328", swoosh1: "#4b575e", swoosh2: "#9aa6ac" },
+  mono: { stroke: "#0f362a", swoosh1: "#5f5f5f", swoosh2: "#a3a3a3" },
   color: { stroke: "#16679a", swoosh1: "#f58426", swoosh2: "#6cbd45" },
 };
 

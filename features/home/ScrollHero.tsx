@@ -140,7 +140,7 @@ export function ScrollHero({
       step >= n ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
     }`;
   const gradient =
-    "bg-linear-to-b from-ink from-35% to-[#7a878d] bg-clip-text text-transparent";
+    "bg-linear-to-b from-logo from-35% to-[#7a878d] bg-clip-text text-transparent";
 
   return (
     <section
@@ -155,12 +155,12 @@ export function ScrollHero({
           ref={groupRef}
           className="relative w-full transition-transform duration-700 ease-out motion-reduce:static"
         >
-          <h1 className="font-wordmark text-h1 leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
+          <h1 className="font-wordmark text-h3 leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
             {/* Shimmers on load; stops (plain gradient) from the first scroll. */}
             {step === 0 ? (
               <ShimmerText
                 text={name}
-                className="bg-[linear-gradient(110deg,var(--color-ink)_35%,#6f7c82_50%,var(--color-ink)_65%)]"
+                className="bg-[linear-gradient(110deg,var(--color-logo)_35%,#6f7c82_50%,var(--color-logo)_65%)]"
               />
             ) : (
               <span className={gradient}>{name}</span>
@@ -173,13 +173,13 @@ export function ScrollHero({
           >
             <p
               aria-hidden="true"
-              className={`text-h1 leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
+              className={`text-h3 leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
             >
               {descriptor}.
             </p>
             {tagline && (
               <p
-                className={`mt-6 flex flex-wrap items-center justify-center gap-3 font-medium text-teal-deep ${reveal(2)}`}
+                className={`mt-6 flex flex-wrap items-center justify-center gap-3 text-lg font-medium tracking-[0.08em] text-teal-deep uppercase ${reveal(2)}`}
               >
                 {tagline}
               </p>

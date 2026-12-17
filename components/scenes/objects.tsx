@@ -41,7 +41,7 @@ export function ClientFileScene({ className }: SceneProps) {
           rx="6"
           fill={`url(#${id}-paper)`}
         />
-        <g stroke="#0b6463" strokeOpacity=".15" strokeWidth="1.2">
+        <g stroke="#135b45" strokeOpacity=".15" strokeWidth="1.2">
           <path d="M476 368H814M476 394H814M476 420H814M476 446H740" />
         </g>
         <NoteLine x={476} y={361}>

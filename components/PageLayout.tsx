@@ -30,11 +30,11 @@ export function PageLayout({
             {draft && <DraftBadge className="mb-4" />}
             {titleNote ? (
               <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-                <h1 className="text-h2 leading-[1.15] md:text-h1">{title}</h1>
+                <h1 className="text-h3 md:text-h1">{title}</h1>
                 <p className="text-lg text-slate md:text-xl">{titleNote}</p>
               </div>
             ) : (
-              <h1 className="text-h2 leading-[1.15] md:text-h1">{title}</h1>
+              <h1 className="text-h3 md:text-h1">{title}</h1>
             )}
             {intro && (
               <div className="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate">

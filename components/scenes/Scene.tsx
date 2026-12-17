@@ -42,7 +42,7 @@ export function NoteLine({
     <text
       x={x}
       y={y}
-      fill="#0b3f3e"
+      fill="#151515"
       fontSize="14"
       fontWeight="500"
       fontStyle="italic"
@@ -63,8 +63,8 @@ export const ink = {
   glow: "#6fd0c9",
   line: "#e9f5f4",
   /** On the light background around the object. */
-  text: "#1b2328",
-  textDim: "#4b575e",
+  text: "#0f362a",
+  textDim: "#5f5f5f",
 } as const;
 
 type Props = {
@@ -155,8 +155,8 @@ export function Scene({ id, chip, callout, className, children }: Props) {
           <stop offset="1" stopColor="#f0f7f6" />
         </linearGradient>
         <radialGradient id={`${id}-seal`} cx=".35" cy=".3" r=".8">
-          <stop offset="0" stopColor="#3fa9a3" />
-          <stop offset="1" stopColor="#0b6463" />
+          <stop offset="0" stopColor="#5cc497" />
+          <stop offset="1" stopColor="#135b45" />
         </radialGradient>
       </defs>
 
@@ -210,7 +210,7 @@ export function Scene({ id, chip, callout, className, children }: Props) {
       <path
         d="M488 420H280Q266 420 266 434V494"
         fill="none"
-        stroke="#0b6463"
+        stroke="#135b45"
         strokeOpacity=".7"
         strokeWidth="1.5"
       />
@@ -223,7 +223,7 @@ export function Scene({ id, chip, callout, className, children }: Props) {
           height="78"
           rx="14"
           fill={`url(#${id}-callout)`}
-          stroke="#0b6463"
+          stroke="#135b45"
           strokeOpacity=".14"
           strokeWidth="1"
         />
@@ -235,7 +235,7 @@ export function Scene({ id, chip, callout, className, children }: Props) {
           strokeLinecap="round"
         />
         {/* Small teal seal with a tick: agreed in writing */}
-        <circle cx="394" cy="530" r="11" fill="#e6f2f1" />
+        <circle cx="394" cy="530" r="11" fill="#e7f0eb" />
         <circle cx="394" cy="530" r="8.5" fill={`url(#${id}-seal)`} />
         <path
           d="M390 530.2l2.6 2.6 5-5.2"
@@ -251,15 +251,15 @@ export function Scene({ id, chip, callout, className, children }: Props) {
         cy="500"
         r="6"
         fill="#fff"
-        stroke="#0b6463"
+        stroke="#135b45"
         strokeWidth="1.5"
       />
-      <circle cx="266" cy="500" r="2.5" fill="#0b6463" />
-      <text x="138" y="540" fill={ink.text} fontSize="18" fontWeight="600">
+      <circle cx="266" cy="500" r="2.5" fill="#135b45" />
+      <text x="138" y="540" fill="#151515" fontSize="18" fontWeight="600">
         {callout.title}
       </text>
       {callout.lines.map((line, i) => (
-        <text key={line} x="138" y={565 + i * 18} fill="#0b6463" fontSize="15">
+        <text key={line} x="138" y={565 + i * 18} fill="#151515" fontSize="15">
           {line}
         </text>
       ))}
@@ -281,12 +281,12 @@ export function Scene({ id, chip, callout, className, children }: Props) {
           stroke="#fff"
           strokeWidth="1.5"
         />
-        <circle cx="22" cy="18" r="6" fill="#0b6463" />
+        <circle cx="22" cy="18" r="6" fill="#135b45" />
         <circle cx="20.5" cy="16.5" r="2" fill="#fff" fillOpacity=".6" />
         <text
           x="38"
           y="23"
-          fill={ink.text}
+          fill="#151515"
           fontSize="13"
           fontWeight="600"
           letterSpacing="1.2"
@@ -311,7 +311,7 @@ export function SceneShapes() {
       aria-hidden
       className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
     >
-      <g fill="none" stroke="#0b6463">
+      <g fill="none" stroke="#135b45">
         <circle cx="60" cy="380" r="150" strokeOpacity=".14" />
         <circle cx="60" cy="380" r="96" strokeOpacity=".1" />
         <rect
@@ -331,7 +331,7 @@ export function SceneShapes() {
           strokeLinecap="round"
         />
       </g>
-      <g fill="#0b6463" fillOpacity=".22">
+      <g fill="#135b45" fillOpacity=".22">
         {Array.from({ length: 20 }, (_, i) => (
           <circle
             key={i}

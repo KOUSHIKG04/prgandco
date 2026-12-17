@@ -23,7 +23,7 @@ export function Wordmark({
     <span className={cn("inline-flex flex-col leading-none", className)}>
       <span
         className={cn(
-          "font-wordmark tracking-[-0.01em] whitespace-nowrap text-ink",
+          "font-wordmark tracking-[-0.01em] whitespace-nowrap text-logo",
           s.name,
         )}
       >
@@ -33,7 +33,7 @@ export function Wordmark({
       <span
         aria-hidden="true"
         className={cn(
-          "flex w-0 min-w-full justify-between font-medium text-teal-deep uppercase",
+          "flex w-0 min-w-full justify-between font-medium text-logo-accent uppercase",
           s.descriptor,
         )}
       >
