@@ -10,6 +10,7 @@ import {
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/kgcraft-button";
 import { ShimmerText } from "@/components/ui/kgcraft-shimmer-text";
+import { FigureField } from "./FigureField";
 
 /** Scroll distance per revealed line, in viewport heights. */
 const STEP_VH = 40;
@@ -21,8 +22,11 @@ const STEP_LOCK_MS = 750;
 /**
  * Home hero that reveals one line per scroll step: the firm name on load, then
  * the descriptor, the tagline and the description, then holds before the page
- * moves on. The text stays pinned in view while the section scrolls past. With reduced motion everything shows at
- * once and nothing is pinned.
+ * moves on (no buttons or facts, owner's request). The text stays pinned in view
+ * while the section scrolls past, over a faint field of ledger characters
+ * (after worklist.in, owner's request 19 Dec 2026). With reduced motion
+ * everything shows at once and nothing is pinned. The drawn glass bars
+ * (`HeroBars.tsx`) are kept for later use (owner's request).
  */
 export function ScrollHero({
   name,
@@ -38,6 +42,7 @@ export function ScrollHero({
   const ref = useRef<HTMLElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const belowRef = useRef<HTMLDivElement>(null);
+  /** Descriptor, tagline, description. */
   const steps = 1 + (tagline ? 1 : 0) + (copy ? 1 : 0);
 
   const step = useSyncExternalStore(
@@ -147,50 +152,53 @@ export function ScrollHero({
       ref={ref}
       data-scroll-hero
       style={{ height: `${100 + (steps + 1) * STEP_VH}svh` }}
-      className="relative motion-reduce:h-auto!"
+      className="relative isolate bg-white motion-reduce:h-auto!"
     >
-      <div className="container-page sticky top-0 flex h-svh items-center justify-center text-center motion-reduce:static motion-reduce:h-auto motion-reduce:flex-col motion-reduce:py-28">
-        {/* The visible lines stay centred as a group as each one appears. */}
-        <div
-          ref={groupRef}
-          className="relative w-full transition-transform duration-700 ease-out motion-reduce:static"
-        >
-          <h1 className="font-wordmark text-3xl leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
-            {/* Shimmers on load; stops (plain gradient) from the first scroll. */}
-            {step === 0 ? (
-              <ShimmerText
-                text={name}
-                className="bg-[linear-gradient(110deg,var(--color-logo)_35%,#6f7c82_50%,var(--color-logo)_65%)]"
-              />
-            ) : (
-              <span className={gradient}>{name}</span>
-            )}
-            <span className="sr-only"> {descriptor}.</span>
-          </h1>
+      <div className="sticky top-0 flex h-svh flex-col motion-reduce:static motion-reduce:h-auto motion-reduce:py-20">
+        <FigureField className="absolute inset-0 -z-10 size-full" />
+        <div className="container-page flex flex-1 items-center justify-center text-center motion-reduce:flex-col">
+          {/* The visible lines stay centred as a group as each one appears. */}
           <div
-            ref={belowRef}
-            className="absolute inset-x-0 top-full motion-reduce:static"
+            ref={groupRef}
+            className="relative w-full transition-transform duration-700 ease-out motion-reduce:static"
           >
-            <p
-              aria-hidden="true"
-              className={`text-3xl leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
+            <h1 className="font-wordmark text-3xl leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
+              {/* Shimmers on load; stops (plain gradient) from the first scroll. */}
+              {step === 0 ? (
+                <ShimmerText
+                  text={name}
+                  className="bg-[linear-gradient(110deg,var(--color-logo)_35%,#6f7c82_50%,var(--color-logo)_65%)]"
+                />
+              ) : (
+                <span className={gradient}>{name}</span>
+              )}
+              <span className="sr-only"> {descriptor}.</span>
+            </h1>
+            <div
+              ref={belowRef}
+              className="absolute inset-x-0 top-full motion-reduce:static"
             >
-              {descriptor}.
-            </p>
-            {tagline && (
               <p
-                className={`mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-medium tracking-[0.08em] text-teal-deep uppercase sm:text-lg ${reveal(2)}`}
+                aria-hidden="true"
+                className={`text-3xl leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
               >
-                {tagline}
+                {descriptor}.
               </p>
-            )}
-            {copy && (
-              <p
-                className={`mx-auto mt-5 max-w-[48ch] text-lg leading-relaxed text-slate md:text-xl ${reveal(steps)}`}
-              >
-                {copy}
-              </p>
-            )}
+              {tagline && (
+                <p
+                  className={`mt-6 flex flex-wrap items-center justify-center gap-3 font-wordmark text-sm tracking-[0.08em] text-teal-deep uppercase sm:text-base ${reveal(2)}`}
+                >
+                  {tagline}
+                </p>
+              )}
+              {copy && (
+                <p
+                  className={`mx-auto mt-5 max-w-[48ch] text-lg leading-relaxed text-slate md:text-xl ${reveal(steps)}`}
+                >
+                  {copy}
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
