@@ -1,3 +1,4 @@
+import { OfficePhotos } from "@/features/home/OfficePhotos";
 import { notFound } from "next/navigation";
 import { PageLayout } from "@/components/PageLayout";
 import { site } from "@/config/site";
@@ -75,6 +76,14 @@ export default function AboutPage() {
           </aside>
         )}
       </div>
+
+      {/* The firm's own office photos (19 Dec 2026) */}
+      <section aria-labelledby="about-office" className="mt-16">
+        <h2 id="about-office" className="text-3xl leading-tight md:text-h2">
+          The office
+        </h2>
+        <OfficePhotos className="mt-8" />
+      </section>
     </PageLayout>
   );
 }
