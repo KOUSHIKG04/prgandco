@@ -15,7 +15,7 @@ export function FirmBento() {
       aria-labelledby="home-firm"
       className="container-page pb-20 md:pb-28"
     >
-      <h2 id="home-firm" className="mb-8 text-h3 leading-tight md:text-h2">
+      <h2 id="home-firm" className="mb-8 text-3xl leading-tight md:text-h2">
         Our practice
       </h2>
       <div className="grid gap-4 md:grid-cols-2">

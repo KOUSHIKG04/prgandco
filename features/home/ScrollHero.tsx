@@ -155,7 +155,7 @@ export function ScrollHero({
           ref={groupRef}
           className="relative w-full transition-transform duration-700 ease-out motion-reduce:static"
         >
-          <h1 className="font-wordmark text-h3 leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
+          <h1 className="font-wordmark text-3xl leading-[1.1] font-normal tracking-[-0.03em] sm:text-display">
             {/* Shimmers on load; stops (plain gradient) from the first scroll. */}
             {step === 0 ? (
               <ShimmerText
@@ -179,7 +179,7 @@ export function ScrollHero({
             </p>
             {tagline && (
               <p
-                className={`mt-6 flex flex-wrap items-center justify-center gap-3 text-lg font-medium tracking-[0.08em] text-teal-deep uppercase ${reveal(2)}`}
+                className={`mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-medium tracking-[0.08em] text-teal-deep uppercase sm:text-lg ${reveal(2)}`}
               >
                 {tagline}
               </p>

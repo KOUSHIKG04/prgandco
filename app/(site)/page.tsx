@@ -52,7 +52,7 @@ export default function HomePage() {
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <h2
                   id="home-services"
-                  className="text-h3 leading-tight md:text-h2"
+                  className="text-3xl leading-tight md:text-h2"
                 >
                   Services
                 </h2>
@@ -80,7 +80,7 @@ export default function HomePage() {
       {articles.length > 0 && (
         <section>
           <div className="container-page pb-16 md:pb-20">
-            <h2 className="text-h3 leading-tight md:text-h2">
+            <h2 className="text-3xl leading-tight md:text-h2">
               Knowledge &amp; Insights
             </h2>
             <div className="mt-10 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

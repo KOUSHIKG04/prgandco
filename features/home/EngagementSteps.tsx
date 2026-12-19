@@ -20,7 +20,7 @@ export function EngagementSteps() {
       className="container-page pb-20 md:pb-28"
     >
       <div className="mb-8 flex flex-wrap items-center gap-3">
-        <h2 id="home-steps" className="text-h3 leading-tight md:text-h2">
+        <h2 id="home-steps" className="text-3xl leading-tight md:text-h2">
           How an engagement begins
         </h2>
         {!site.engagementSteps.approved && <DraftBadge />}

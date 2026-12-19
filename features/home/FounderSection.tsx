@@ -24,7 +24,8 @@ export function FounderSection() {
         return (
           // The photo on the left, the heading and profile beside it, centred
           // on the photo's height, with no outer card (owner's request, 17 Dec
-          // 2026, after a white and a light card were tried).
+          // 2026, after a white and a light card were tried). On phones the
+          // heading comes first, above the photo (owner's request, 19 Dec 2026).
           <div
             key={person.slug}
             className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[20rem_minmax(0,1fr)]"
@@ -33,11 +34,11 @@ export function FounderSection() {
               person={person}
               className="mx-auto max-w-sm lg:mx-0 lg:max-w-none"
             />
-            <div>
+            <div className="contents lg:block">
               {i === 0 && (
                 <h2
                   id="home-founder"
-                  className="mb-6 text-h3 leading-tight md:text-h2"
+                  className="order-first text-3xl leading-tight md:text-h2 lg:order-none lg:mb-6"
                 >
                   Founder
                 </h2>
