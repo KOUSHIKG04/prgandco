@@ -1,5 +1,5 @@
 ---
-title: SOFTEX is officially history! 🚀
+title: 'SOFTEX is officially history! '
 summary: SOFTEX, replaced By Unified Export Declaration Form
 category: taxation-gst
 coverImage: /images/insights/softex-is-officially-history/coverImage.webp
