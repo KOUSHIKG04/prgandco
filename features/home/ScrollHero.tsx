@@ -173,7 +173,7 @@ export function ScrollHero({
           >
             <p
               aria-hidden="true"
-              className={`text-h3 leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
+              className={`text-3xl leading-[1.1] tracking-[-0.03em] sm:text-display ${gradient} ${reveal(1)}`}
             >
               {descriptor}.
             </p>

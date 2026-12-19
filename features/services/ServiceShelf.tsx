@@ -102,18 +102,20 @@ export function ServiceShelf({ services }: { services: Service[] }) {
 
   return (
     // Shelf on the left, the chosen area's details on the right, from 1280px
-    // (owner's request, 17 Dec 2026); stacked and centred on narrower screens.
+    // (owner's request, 17 Dec 2026); stacked on narrower screens. The text is
+    // left-aligned everywhere, and on phones the spines are narrower so all
+    // eight books fit without scrolling (owner's request, 19 Dec 2026).
     <div className="grid gap-10 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-center xl:gap-14">
       {/* The shelf: scrolls sideways when narrower than the spines. */}
       <div
         ref={shelf}
-        className="overflow-x-auto rounded-card bg-mist px-6 pt-10 shadow-card ring-1 ring-rule [scrollbar-width:thin]"
+        className="overflow-x-auto rounded-card bg-mist px-3 pt-10 sm:px-6 shadow-card ring-1 ring-rule [scrollbar-width:thin]"
       >
         <div
           role="tablist"
           aria-label="Areas of practice"
           aria-orientation="horizontal"
-          className="mx-auto flex w-max items-end gap-1 border-b-[6px] border-ink px-2"
+          className="mx-auto flex w-max items-end gap-0.5 border-b-[6px] border-ink px-1 sm:gap-1 sm:px-2"
         >
           {services.map((s, i) => {
             const on = i === active;
@@ -138,7 +140,7 @@ export function ServiceShelf({ services }: { services: Service[] }) {
                 onFocus={() => setActive(i)}
                 onKeyDown={(e) => move(e, i)}
                 style={style}
-                className={`relative flex w-[3.875rem] shrink-0 cursor-pointer justify-center overflow-hidden rounded-[4px] px-1.5 py-8 shadow-[2px_0_4px_rgb(0_0_0/0.25)] outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${on ? "-translate-y-4" : "hover:-translate-y-1"}`}
+                className={`relative flex w-8 shrink-0 cursor-pointer justify-center overflow-hidden rounded-[4px] px-1 py-8 sm:w-[3.875rem] sm:px-1.5 shadow-[2px_0_4px_rgb(0_0_0/0.25)] outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${on ? "-translate-y-4" : "hover:-translate-y-1"}`}
               >
                 {/* Gold rules at the head and the foot. */}
                 {["top-3 border-y", "bottom-4 border-y"].map((pos) => (
@@ -172,17 +174,17 @@ export function ServiceShelf({ services }: { services: Service[] }) {
             id={`shelf-panel-${s.slug}`}
             aria-labelledby={`shelf-tab-${s.slug}`}
             hidden={i !== active}
-            className="text-center xl:text-left"
+            className="text-left"
           >
-            {/* Centred, with the points in one column, one below the other
-              (owner's request, 17 Dec 2026). */}
+            {/* The points in one column, one below the other (owner's
+              request, 17 Dec 2026). */}
             <h3 className="text-lead leading-tight font-medium xl:text-xl xl:whitespace-nowrap">
               {s.title}
             </h3>
-            <p className="mx-auto mt-3 max-w-[60ch] text-base leading-relaxed text-slate xl:mx-0">
+            <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-slate">
               {s.summary}
             </p>
-            <ul className="mx-auto mt-4 grid w-fit max-w-full gap-y-2 text-left text-ui text-charcoal xl:mx-0">
+            <ul className="mt-4 grid max-w-full gap-y-2 text-ui text-charcoal">
               {s.scope.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span

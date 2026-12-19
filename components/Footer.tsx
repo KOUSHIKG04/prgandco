@@ -61,7 +61,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-page flex flex-col gap-1 py-4 text-xs text-slate sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:justify-between">
+      <div className="container-page flex flex-col gap-1 py-4 text-center text-xs text-slate sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:justify-between sm:text-left">
         <p>{site.frn && <>Firm Registration No. {site.frn}</>}</p>
         <p>
           © {new Date().getFullYear()} {site.name} · Designed by{" "}

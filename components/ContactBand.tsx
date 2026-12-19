@@ -18,7 +18,7 @@ export function ContactBand() {
       className="container-page pt-8 pb-16 md:pb-20"
     >
       <div
-        className="relative isolate grid items-center gap-6 overflow-hidden rounded-card border border-rule px-7 shadow-card pt-12 sm:px-12 lg:grid-cols-[1.3fr_1fr] md:py-10"
+        className="relative isolate grid items-center gap-6 overflow-hidden rounded-card border border-rule px-6 py-10 shadow-card sm:px-12 lg:grid-cols-[1.3fr_1fr] md:py-10"
         style={sceneBackground}
       >
         <SceneShapes />
