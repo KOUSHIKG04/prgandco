@@ -1,5 +1,5 @@
 ---
-title: Annual Performance Report(APR) for Overseas Direct Investment compliance🌍
+title: Annual Performance Report(APR) for Overseas Direct Investment compliance
 summary: APR for Overseas Direct Investment
 category: taxation-gst
 coverImage: >-
