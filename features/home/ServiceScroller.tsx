@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import { BOOK_COLOURS, CREAM, GILT } from "@/features/services/book-cloth";
 
 export type ServiceCard = { slug: string; title: string; summary: string };
 
@@ -92,28 +92,42 @@ export function ServiceScroller({
           ref={trackRef}
           className={`-mx-5 flex ${linked ? "" : "snap-x snap-mandatory"} scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 lg:scroll-px-10 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden`}
         >
-          {services.map((s) => {
+          {services.map((s, i) => {
+            const cloth = BOOK_COLOURS[i % BOOK_COLOURS.length];
             return (
               <li
                 key={s.slug}
-                className="w-[17.5rem] shrink-0 snap-start sm:w-[20rem]"
+                className="w-[14rem] shrink-0 snap-start sm:w-[16rem]"
               >
                 <Link
                   href={`/services#${s.slug}`}
-                  className="group relative isolate flex h-full flex-col overflow-hidden rounded-card bg-mist p-6 shadow-card transition-colors duration-300 hover:bg-teal-soft focus-visible:bg-teal-soft"
+                  style={{
+                    backgroundColor: cloth,
+                    // A little depth, like a cloth board: light from the top
+                    // left, a bevel inside the edge and a soft drop shadow.
+                    backgroundImage:
+                      "linear-gradient(145deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.28))",
+                    boxShadow:
+                      "inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.25), inset 1px 0 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.12), 0 10px 24px -8px rgb(0 0 0 / 0.35)",
+                  }}
+                  className="group relative isolate flex h-full min-h-52 flex-col overflow-hidden rounded-card p-5"
                 >
-                  {/* No doodles on these cards (owner's request, 17 Dec 2026). */}
-                  <div className="flex justify-end">
-                    <span className="grid size-9 place-items-center rounded-btn bg-white text-charcoal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <ChevronRight aria-hidden size={18} strokeWidth={1.5} />
-                    </span>
-                  </div>
-                  <h3 className="mt-12 text-xl font-normal text-charcoal">
+                  {/* In the cloth colour of the matching book on the Services
+                      shelf, with two 45° gold stripes across the top-right
+                      corner (owner's request, 19 Dec 2026). */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 right-0 size-12 origin-top-right transition-transform duration-500 ease-out group-hover:scale-150 group-focus-visible:scale-150 motion-reduce:transition-none"
+                    style={{
+                      backgroundImage: `linear-gradient(45deg, transparent 60%, ${GILT} 60% 63%, transparent 63% 71%, ${GILT} 71% 74%, transparent 74%)`,
+                    }}
+                  />
+                  <h3
+                    className="mt-auto pt-10 text-xl leading-snug font-normal"
+                    style={{ color: CREAM }}
+                  >
                     {s.title}
                   </h3>
-                  <p className="eyebrow mt-3 leading-relaxed text-slate">
-                    {s.summary}
-                  </p>
                 </Link>
               </li>
             );

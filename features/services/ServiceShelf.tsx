@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
+import { BOOK_COLOURS as COLOURS, GILT } from "./book-cloth";
 import type { Service } from "./services";
 
 /**
@@ -25,25 +26,10 @@ import type { Service } from "./services";
  * (owner's request, 17 Dec 2026); a spine also grows if its title needs more
  * room (minHeight), so the lettering never runs into the gold rules. */
 const HEIGHTS = [19, 14.25, 13.5, 15.5, 14, 16, 13.5, 14.75];
-/** Plain cloth-binding colours, like real hardbacks (owner's request, 16 Dec
- * 2026: "normal" book colours, no patterns). All dark enough for the cream
- * lettering (over 7:1). */
-const COLOURS = [
-  "#5c1d24", // oxblood
-  "#1f2f4d", // navy
-  "#24402f", // forest green
-  "#4e3420", // brown
-  "#0b4f4e", // deep teal
-  "#3b2742", // plum
-  "#2b3338", // charcoal
-  "#5a4a1f", // olive
-];
 /** Light falling on a rounded spine: dark at both edges, a soft highlight
  * just left of centre. Laid over each colour. */
 const ROUNDING =
   "linear-gradient(90deg, rgb(0 0 0 / 0.45) 0%, rgb(255 255 255 / 0.10) 16%, rgb(255 255 255 / 0.16) 30%, rgb(255 255 255 / 0.02) 55%, rgb(0 0 0 / 0.12) 80%, rgb(0 0 0 / 0.5) 100%)";
-/** Gold tooling: two thin rules near the head and the foot of each spine. */
-const GILT = "#c9a95c";
 
 export function ServiceShelf({ services }: { services: Service[] }) {
   const [active, setActive] = useState(0);
@@ -101,11 +87,12 @@ export function ServiceShelf({ services }: { services: Service[] }) {
   };
 
   return (
-    // Shelf on the left, the chosen area's details on the right, from 1280px
-    // (owner's request, 17 Dec 2026); stacked on narrower screens. The text is
+    // Shelf on the left, the chosen area's details on the right, from 1024px
+    // (owner's requests, 17 and 19 Dec 2026: laptops with display scaling are
+    // often 1024-1280px wide); stacked on narrower screens. The text is
     // left-aligned everywhere, and on phones the spines are narrower so all
     // eight books fit without scrolling (owner's request, 19 Dec 2026).
-    <div className="grid gap-10 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-center xl:gap-14">
+    <div className="grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center xl:gap-14">
       {/* The shelf: scrolls sideways when narrower than the spines. */}
       <div
         ref={shelf}
